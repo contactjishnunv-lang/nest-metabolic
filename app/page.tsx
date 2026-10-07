@@ -4,6 +4,13 @@ import { Activity, ArrowRight, Beaker, Check, HeartPulse, LockKeyhole, PackageCh
 import { FAQAccordion, FinalCTA, PricingEstimator, SectionHeading, StepTimeline } from "@/components/site-components";
 import { faqs, nestSteps } from "@/lib/content";
 
+const carePrinciples = [
+  [Stethoscope, "Doctor Guided", "Clinical evaluation before treatment."],
+  [ShieldCheck, "Prescription Only", "Treatment follows clinical assessment."],
+  [PackageCheck, "Protected Delivery", "Controlled handling where required."],
+  [LockKeyhole, "Privacy First", "Designed around responsible data handling."],
+] as const;
+
 export default function Home() {
   return <>
     <section className="hero section-shell">
@@ -22,7 +29,13 @@ export default function Home() {
     </section>
 
     <section className="trust-strip" aria-label="Care principles">
-      {[ [Stethoscope,"Doctor Guided","Clinical evaluation before treatment."], [ShieldCheck,"Prescription Only","Treatment follows clinical assessment."], [PackageCheck,"Protected Delivery","Controlled handling where required."], [LockKeyhole,"Privacy First","Designed around responsible data handling."] ].map(([Icon,title,copy]) => <div key={String(title)}><Icon size={22}/><span><b>{String(title)}</b><small>{String(copy)}</small></span></div>)}
+      <div className="trust-track">
+        {[...carePrinciples, ...carePrinciples].map(([Icon,title,copy], index) => (
+          <div className="trust-item" key={`${title}-${index}`} aria-hidden={index >= carePrinciples.length ? true : undefined}>
+            <Icon size={22}/><span><b>{title}</b><small>{copy}</small></span>
+          </div>
+        ))}
+      </div>
     </section>
 
     <section className="section-shell editorial-grid">
