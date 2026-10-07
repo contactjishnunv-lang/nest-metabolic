@@ -79,6 +79,7 @@
 .header-drawer-actions .header-cta{width:100%}
 .header-signin-mobile{min-height:46px;display:flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--brand-sage) 30%,transparent);border-radius:999px}
 .footer-wordmark{margin-bottom:1.2rem}
+.hero h1{font-size:clamp(2.75rem,5.2vw,4.7rem);line-height:1.04}
 
 @media(max-width:1080px){.header-inner{gap:1.5rem}.header-desktop-nav{display:none}.header-menu-trigger{display:inline-flex}.header-actions{gap:.75rem}}
 @media(max-width:700px){.header-inner{min-height:76px;padding-inline:1rem}.site-header.is-scrolled .header-inner{min-height:68px}.header-actions>.header-signin,.header-actions>.header-cta{display:none}.wordmark{gap:.55rem}.wordmark-name{font-size:1.48rem}.wordmark-descriptor{font-size:.61rem;letter-spacing:.2em}}
