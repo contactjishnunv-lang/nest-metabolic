@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Activity, ArrowRight, Beaker, Check, HeartPulse, LockKeyhole, PackageCheck, ShieldCheck, Sparkles, Stethoscope } from "lucide-react";
 import { FAQAccordion, FinalCTA, PricingEstimator, SectionHeading, StepTimeline } from "@/components/site-components";
+import { MetabolicEcosystem } from "@/components/metabolic-ecosystem";
 import { faqs, nestSteps } from "@/lib/content";
 
 const carePrinciples = [
@@ -38,10 +39,7 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="section-shell editorial-grid">
-      <div><p className="eyebrow">The whole picture</p><h2>Your metabolism is more complex than calories alone.</h2><p className="lede">Appetite, sleep, hormones, insulin regulation, genetics, body composition, activity, medicines and your environment can all shape metabolic health.</p><p className="pullquote">Nest looks at the whole metabolic picture.</p></div>
-      <div className="orbit" aria-label="Metabolic factors diagram"><div className="orbit-core">Metabolic<br/>health</div>{["Satiety","Sleep","Activity","Hormones","Genetics","Body composition"].map((x,i)=><span key={x} style={{"--i":i} as React.CSSProperties}>{x}</span>)}</div>
-    </section>
+    <MetabolicEcosystem />
 
     <section className="section sage-wash"><div className="section-shell"><SectionHeading eyebrow="How Nest works" title="Metabolic care, made clear." text="A considered path from understanding your health to ongoing support."/><StepTimeline steps={nestSteps}/><Link className="text-link" href="/assessment">Start My Assessment <ArrowRight size={17}/></Link></div></section>
 

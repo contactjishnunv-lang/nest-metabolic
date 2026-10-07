@@ -52,6 +52,81 @@ body{background:var(--nest-background);color:var(--nest-text)}
 @media(max-width:720px){h1{font-size:clamp(2.8rem,14vw,4.3rem)}h2{font-size:clamp(2.1rem,10vw,3.4rem)}.section-shell{padding-block:4.5rem}.nav-inner{padding-inline:1rem}.nav-actions .signin,.nav-actions>.button{display:none}.menu-button{display:grid}.mobile-menu{display:block;position:fixed;inset:76px 0 auto;background:var(--cream);padding:1rem 1.25rem 1.5rem;border-bottom:1px solid var(--line);box-shadow:0 20px 35px color-mix(in srgb,var(--nest-primary-dark) 10%,transparent)}.mobile-menu nav{display:grid}.mobile-menu a{padding:1rem 0;border-bottom:1px solid var(--line);font-weight:650}.mobile-menu .button{margin-top:1rem}.hero{padding-top:3rem}.hero-visual{min-height:460px}.image-arch{inset:0 0 1.5rem 1.5rem;border-radius:180px 180px 26px 26px}.floating-card.temperature{right:-.2rem;top:8%}.floating-card.consult{max-width:87%}.trust-strip{grid-template-columns:1fr;padding-block:1.2rem}.editorial-grid,.split-section,.platform-section,.welcome-grid,.team-home{grid-template-columns:1fr}.orbit{max-width:330px}.orbit span{transform:rotate(calc(var(--i)*60deg)) translateY(-145px) rotate(calc(var(--i)*-60deg));font-size:.68rem;padding:.3rem .45rem}.step-timeline{grid-template-columns:1fr}.step-card{padding-left:1rem;border-left:2px solid var(--sage);border-top:0}.feature-grid{grid-template-columns:1fr}.feature-card{min-height:190px}.safety-steps,.triage-grid{grid-template-columns:1fr}.team-home .button{grid-column:auto}.clinician-placeholder{grid-template-columns:90px 1fr}.content-grid{grid-template-columns:1fr}.field-grid,.option-grid{grid-template-columns:1fr}.form-card{min-height:520px}.form-actions{align-items:stretch}.form-actions .button{flex:1}.portal-grid{grid-template-columns:1fr}.portal-card.wide{grid-column:auto}.footer-top{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}.footer-bottom{display:grid;gap:.5rem}.mobile-sticky{position:fixed;display:block;bottom:0;left:0;right:0;z-index:45;background:color-mix(in srgb,var(--nest-surface-soft) 94%,transparent);backdrop-filter:blur(10px);padding:.7rem 1rem;border-top:1px solid var(--line)}.mobile-sticky .button{width:100%}.footer{padding-bottom:7rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
+/* Metabolic ecosystem */
+.metabolic-ecosystem{background:var(--nest-background);overflow:hidden}
+.metabolic-ecosystem-inner{width:min(100%,1320px);margin-inline:auto;padding:clamp(5.5rem,8vw,8rem) clamp(1.25rem,4vw,3.5rem) clamp(4.5rem,7vw,7rem)}
+.metabolic-ecosystem-heading{text-align:center;max-width:850px;margin-inline:auto}
+.metabolic-ecosystem-heading .eyebrow{margin-bottom:1rem}
+.metabolic-ecosystem-heading h2{font-size:clamp(2.5rem,5vw,5rem)}
+.metabolic-ecosystem-heading .lede{margin:1.35rem auto 0;max-width:720px}
+.metabolic-composition{position:relative;height:700px;max-width:1200px;margin:2.25rem auto 0;isolation:isolate}
+.metabolic-connectors{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible;pointer-events:none}
+.metabolic-connectors path{fill:none;stroke:var(--nest-accent);stroke-width:1.25;stroke-linecap:round;opacity:.28;vector-effect:non-scaling-stroke;transition:opacity .25s ease,stroke-width .25s ease}
+.metabolic-connectors path.is-active{opacity:.82;stroke-width:1.8}
+.metabolic-connectors circle{fill:var(--nest-accent);opacity:.38;transform-box:fill-box;transform-origin:center;transition:opacity .25s ease,transform .25s ease}
+.metabolic-connectors circle.is-active{opacity:1;transform:scale(1.65)}
+.metabolic-artwork{position:absolute;left:50%;top:50%;width:390px;height:390px;transform:translate(-50%,-50%);z-index:2;filter:drop-shadow(0 24px 42px color-mix(in srgb,var(--nest-primary-dark) 10%,transparent));animation:ecosystem-arrive .8s ease both}
+.ecosystem-layer{position:absolute;inset:12%;background:var(--nest-surface);border:1px solid color-mix(in srgb,var(--nest-primary) 10%,transparent);box-shadow:inset 10px 8px 24px color-mix(in srgb,var(--nest-surface-soft) 58%,transparent),0 8px 20px color-mix(in srgb,var(--nest-primary-dark) 7%,transparent);opacity:.86;transition:opacity .25s ease,transform .3s ease}
+.ecosystem-layer.layer-1{inset:5% 21% 15% 10%;border-radius:56% 44% 52% 48% / 38% 57% 43% 62%;background:color-mix(in srgb,var(--alpine-ice) 86%,var(--nest-surface-soft));transform:rotate(-31deg)}
+.ecosystem-layer.layer-2{inset:8% 8% 20% 25%;border-radius:42% 58% 46% 54% / 61% 39% 58% 42%;background:color-mix(in srgb,var(--alpine-mist) 30%,var(--nest-surface-soft));transform:rotate(27deg)}
+.ecosystem-layer.layer-3{inset:22% 4% 7% 23%;border-radius:63% 37% 55% 45% / 48% 61% 39% 52%;background:color-mix(in srgb,var(--alpine-clear) 18%,var(--alpine-ice));transform:rotate(52deg)}
+.ecosystem-layer.layer-4{inset:25% 21% 4% 5%;border-radius:48% 52% 39% 61% / 57% 43% 64% 36%;background:color-mix(in srgb,var(--alpine-mid) 13%,var(--alpine-ice));transform:rotate(-52deg)}
+.ecosystem-layer.layer-5{inset:5% 10% 28% 27%;border-radius:58% 42% 61% 39% / 43% 56% 44% 57%;background:color-mix(in srgb,var(--alpine-mist) 50%,var(--nest-surface-soft));transform:rotate(62deg)}
+.ecosystem-layer.layer-6{inset:27% 26% 7% 8%;border-radius:38% 62% 48% 52% / 60% 42% 58% 40%;background:color-mix(in srgb,var(--alpine-clear) 16%,var(--nest-surface));transform:rotate(21deg)}
+.ecosystem-layer.is-active{opacity:1;scale:1.018}
+.ecosystem-core{position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--nest-primary-dark);color:var(--nest-surface-soft);font:600 1.1rem/1.24 var(--font-heading),sans-serif;letter-spacing:-.015em;box-shadow:0 12px 34px color-mix(in srgb,var(--nest-primary-dark) 24%,transparent);z-index:5}
+.metabolic-factor-list{position:absolute;inset:0;z-index:4}
+.metabolic-factor{position:absolute;display:flex;align-items:center;gap:.72rem;padding:.4rem;border:0;background:transparent;color:var(--nest-text);cursor:pointer;text-align:left;transition:opacity .25s ease,color .25s ease,transform .25s ease}
+.metabolic-factor .factor-node{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--nest-surface-soft);border:1px solid color-mix(in srgb,var(--nest-accent) 36%,var(--nest-border));color:var(--nest-primary);box-shadow:0 8px 24px color-mix(in srgb,var(--nest-primary-dark) 7%,transparent);transition:transform .25s ease,border-color .25s ease,background-color .25s ease}
+.metabolic-factor .factor-title{font:600 1rem/1.2 var(--font-heading),sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.metabolic-factor:hover,.metabolic-factor:focus-visible,.metabolic-factor.is-active{color:var(--nest-primary-dark);transform:translateY(-2px)}
+.metabolic-factor:hover .factor-node,.metabolic-factor:focus-visible .factor-node,.metabolic-factor.is-active .factor-node{transform:scale(1.09);background:var(--nest-surface);border-color:var(--nest-accent)}
+.metabolic-factor:focus-visible{outline:3px solid color-mix(in srgb,var(--nest-highlight) 70%,transparent);outline-offset:5px;border-radius:999px}
+.metabolic-composition.has-active .metabolic-factor:not(.is-active){opacity:.5}
+.factor-satiety{left:50%;top:4%;transform:translateX(-50%);flex-direction:column}
+.factor-satiety:hover,.factor-satiety:focus-visible,.factor-satiety.is-active{transform:translateX(-50%) translateY(-2px)}
+.factor-sleep{right:9%;top:23%}
+.factor-activity{right:6%;top:66%}
+.factor-hormones{left:50%;bottom:2%;transform:translateX(-50%);flex-direction:column-reverse}
+.factor-hormones:hover,.factor-hormones:focus-visible,.factor-hormones.is-active{transform:translateX(-50%) translateY(-2px)}
+.factor-genetics{left:7%;top:66%;flex-direction:row-reverse}
+.factor-body-composition{left:4%;top:23%;flex-direction:row-reverse}
+.metabolic-helper{position:absolute;left:50%;top:76%;transform:translateX(-50%);z-index:3;color:var(--nest-text-muted);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
+.mobile-instruction{display:none}
+.metabolic-factor-detail{position:absolute;z-index:7;width:270px;min-height:112px;padding:1rem 1.05rem;display:flex;gap:.75rem;align-items:flex-start;background:color-mix(in srgb,var(--nest-surface-soft) 96%,transparent);border:1px solid var(--nest-border);border-radius:18px;box-shadow:0 16px 40px color-mix(in srgb,var(--nest-primary-dark) 10%,transparent);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .23s ease,transform .23s ease,visibility .23s ease;pointer-events:none}
+.metabolic-factor-detail.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+.metabolic-factor-detail .detail-icon{width:32px;height:32px;display:grid;place-items:center;flex:none;border-radius:50%;background:var(--nest-surface);color:var(--nest-primary)}
+.metabolic-factor-detail h3{font-size:1rem;margin:.05rem 0 .35rem}
+.metabolic-factor-detail p{font-size:.83rem;line-height:1.48;color:var(--nest-text-muted)}
+.detail-satiety{left:calc(50% + 72px);top:4%}
+.detail-sleep{right:4%;top:33%}
+.detail-activity{right:5%;top:48%}
+.detail-hormones{left:calc(50% + 72px);bottom:1%}
+.detail-genetics{left:4%;top:48%}
+.detail-body-composition{left:3%;top:33%}
+@keyframes ecosystem-arrive{from{opacity:0;transform:translate(-50%,-48%) scale(.97)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+
+@media(max-width:900px){
+  .metabolic-composition{height:auto;display:grid;grid-template-columns:1fr;justify-items:center;margin-top:2.5rem}
+  .metabolic-connectors{display:none}
+  .metabolic-artwork{position:relative;left:auto;top:auto;width:min(74vw,350px);height:min(74vw,350px);transform:none;grid-row:1;margin-bottom:1.2rem}
+  .metabolic-factor-list{position:relative;inset:auto;width:min(100%,680px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;grid-row:3}
+  .metabolic-factor{position:relative;inset:auto!important;transform:none!important;flex-direction:row!important;min-height:58px;padding:.45rem .7rem;border:1px solid var(--nest-border);border-radius:16px;background:color-mix(in srgb,var(--nest-surface-soft) 80%,transparent)}
+  .metabolic-factor .factor-node{width:38px;height:38px;box-shadow:none}
+  .metabolic-factor .factor-title{white-space:normal;font-size:.92rem}
+  .metabolic-helper{position:relative;inset:auto;transform:none;grid-row:2;margin:0 0 1rem}
+  .desktop-instruction{display:none}.mobile-instruction{display:inline}
+  .metabolic-factor-detail{position:relative;inset:auto!important;width:min(100%,680px);min-height:0;grid-row:4;margin-top:1rem;display:none;pointer-events:auto}
+  .metabolic-factor-detail.is-visible{display:flex}
+}
+@media(max-width:540px){
+  .metabolic-ecosystem-inner{padding-block:4.5rem}
+  .metabolic-ecosystem-heading .lede br{display:none}
+  .metabolic-artwork{width:min(82vw,320px);height:min(82vw,320px)}
+  .ecosystem-core{width:126px;height:126px;font-size:1rem}
+  .metabolic-factor-list{grid-template-columns:1fr}
+}
+
 /* Premium Nest Metabolic wordmark header */
 :root{--brand-sage:var(--nest-primary);--brand-cream:var(--nest-surface-soft);--brand-slate:var(--nest-text)}
 .site-header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--brand-cream) 86%,transparent);border-bottom:1px solid transparent;backdrop-filter:blur(16px);transition:background-color .3s ease,border-color .3s ease,box-shadow .3s ease}
