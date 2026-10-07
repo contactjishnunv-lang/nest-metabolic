@@ -43,3 +43,42 @@
 @media(max-width:1024px){.desktop-nav{display:none}.hero{grid-template-columns:1fr;min-height:auto}.hero-copy{max-width:800px}.hero-visual{min-height:560px}.trust-strip{grid-template-columns:1fr 1fr}.feature-grid{grid-template-columns:1fr 1fr}.pricing-home,.faq-section{grid-template-columns:1fr}.pricing-home .section-heading,.faq-section .section-heading{margin-bottom:0}.portal-grid{grid-template-columns:1fr 1fr}.footer-top{grid-template-columns:1.5fr repeat(2,1fr)}.footer-brand{grid-row:span 2}}
 @media(max-width:720px){h1{font-size:clamp(2.8rem,14vw,4.3rem)}h2{font-size:clamp(2.1rem,10vw,3.4rem)}.section-shell{padding-block:4.5rem}.nav-inner{padding-inline:1rem}.nav-actions .signin,.nav-actions>.button{display:none}.menu-button{display:grid}.mobile-menu{display:block;position:fixed;inset:76px 0 auto;background:var(--cream);padding:1rem 1.25rem 1.5rem;border-bottom:1px solid var(--line);box-shadow:0 20px 35px rgba(28,37,38,.1)}.mobile-menu nav{display:grid}.mobile-menu a{padding:1rem 0;border-bottom:1px solid var(--line);font-weight:650}.mobile-menu .button{margin-top:1rem}.hero{padding-top:3rem}.hero-visual{min-height:460px}.image-arch{inset:0 0 1.5rem 1.5rem;border-radius:180px 180px 26px 26px}.floating-card.temperature{right:-.2rem;top:8%}.floating-card.consult{max-width:87%}.trust-strip{grid-template-columns:1fr;padding-block:1.2rem}.editorial-grid,.split-section,.platform-section,.welcome-grid,.team-home{grid-template-columns:1fr}.orbit{max-width:330px}.orbit span{transform:rotate(calc(var(--i)*60deg)) translateY(-145px) rotate(calc(var(--i)*-60deg));font-size:.68rem;padding:.3rem .45rem}.step-timeline{grid-template-columns:1fr}.step-card{padding-left:1rem;border-left:2px solid var(--sage);border-top:0}.feature-grid{grid-template-columns:1fr}.feature-card{min-height:190px}.safety-steps,.triage-grid{grid-template-columns:1fr}.team-home .button{grid-column:auto}.clinician-placeholder{grid-template-columns:90px 1fr}.content-grid{grid-template-columns:1fr}.field-grid,.option-grid{grid-template-columns:1fr}.form-card{min-height:520px}.form-actions{align-items:stretch}.form-actions .button{flex:1}.portal-grid{grid-template-columns:1fr}.portal-card.wide{grid-column:auto}.footer-top{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/-1}.footer-bottom{display:grid;gap:.5rem}.mobile-sticky{position:fixed;display:block;bottom:0;left:0;right:0;z-index:45;background:rgba(249,246,240,.94);backdrop-filter:blur(10px);padding:.7rem 1rem;border-top:1px solid var(--line)}.mobile-sticky .button{width:100%}.footer{padding-bottom:7rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Premium Nest Metabolic wordmark header */
+:root{--brand-sage:#2E4F40;--brand-cream:#F9F6F0;--brand-slate:#1C2526}
+.site-header{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--brand-cream) 86%,transparent);border-bottom:1px solid transparent;backdrop-filter:blur(16px);transition:background-color .3s ease,border-color .3s ease,box-shadow .3s ease}
+.site-header.is-scrolled{background:color-mix(in srgb,var(--brand-cream) 97%,transparent);border-bottom-color:color-mix(in srgb,var(--brand-sage) 14%,transparent);box-shadow:0 10px 30px color-mix(in srgb,var(--brand-slate) 5%,transparent)}
+.header-inner{width:min(100%,1380px);min-height:88px;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,3.25rem);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(2rem,4vw,4.75rem);transition:min-height .3s ease}
+.site-header.is-scrolled .header-inner{min-height:72px}
+.wordmark{display:inline-flex;align-items:baseline;gap:.7rem;width:max-content;color:var(--brand-slate);line-height:1;white-space:nowrap}
+.wordmark-name{font:700 1.62rem/1 var(--font-heading),sans-serif;letter-spacing:-.055em;color:var(--brand-sage)}
+.wordmark-descriptor{font:500 .66rem/1 var(--font-body),sans-serif;letter-spacing:.23em;text-transform:uppercase;color:var(--brand-slate)}
+.wordmark:focus-visible,.header-desktop-nav a:focus-visible,.header-signin:focus-visible,.header-cta:focus-visible,.header-menu-trigger:focus-visible,.header-mobile-nav a:focus-visible{outline:3px solid color-mix(in srgb,var(--brand-sage) 35%,transparent);outline-offset:5px;border-radius:6px}
+.header-desktop-nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(1.1rem,2vw,2rem)}
+.header-desktop-nav a{position:relative;padding:.7rem 0;font:500 .875rem/1 var(--font-body),sans-serif;color:var(--brand-slate);white-space:nowrap;transition:color .2s ease}
+.header-desktop-nav a:after{content:"";position:absolute;left:0;right:0;bottom:.28rem;height:1px;background:var(--brand-sage);transform:scaleX(0);transform-origin:right;transition:transform .25s ease}
+.header-desktop-nav a:hover,.header-desktop-nav a[aria-current="page"]{color:var(--brand-sage)}
+.header-desktop-nav a:hover:after,.header-desktop-nav a[aria-current="page"]:after{transform:scaleX(1);transform-origin:left}
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:1rem}
+.header-signin{font:550 .875rem/1 var(--font-body),sans-serif;color:var(--brand-slate);white-space:nowrap;transition:color .2s ease}
+.header-signin:hover{color:var(--brand-sage)}
+.header-cta{min-height:46px;padding:.78rem 1.25rem;border:1px solid var(--brand-sage);border-radius:999px;background:var(--brand-sage);color:var(--brand-cream);display:inline-flex;align-items:center;justify-content:center;font:650 .875rem/1.2 var(--font-body),sans-serif;white-space:nowrap;box-shadow:0 6px 18px color-mix(in srgb,var(--brand-sage) 14%,transparent);transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease}
+.header-cta:hover{background:color-mix(in srgb,var(--brand-sage) 90%,black);transform:translateY(-1px);box-shadow:0 9px 22px color-mix(in srgb,var(--brand-sage) 20%,transparent)}
+.header-menu-trigger{display:none;width:44px;height:44px;padding:0;border:1px solid color-mix(in srgb,var(--brand-sage) 20%,transparent);border-radius:999px;background:transparent;color:var(--brand-sage);align-items:center;justify-content:center;transition:background-color .2s ease,border-color .2s ease}
+.header-menu-trigger:hover{background:color-mix(in srgb,var(--brand-sage) 7%,var(--brand-cream));border-color:color-mix(in srgb,var(--brand-sage) 35%,transparent)}
+.header-menu-trigger svg{width:20px;height:20px}
+.header-drawer{width:min(88vw,390px)!important;max-width:none!important;padding:0!important;gap:0!important;background:var(--brand-cream)!important;color:var(--brand-slate)!important;border-color:color-mix(in srgb,var(--brand-sage) 16%,transparent)!important;box-shadow:-24px 0 70px color-mix(in srgb,var(--brand-slate) 16%,transparent)!important}
+.header-drawer-heading{padding:2rem 1.5rem 1.65rem!important;border-bottom:1px solid color-mix(in srgb,var(--brand-sage) 12%,transparent)}
+.header-drawer-title{font:inherit!important}
+.header-drawer [data-slot="sheet-close"]{top:1.55rem;right:1.3rem;width:40px;height:40px;display:grid;place-items:center;border-radius:999px;color:var(--brand-sage);opacity:1}
+.header-drawer [data-slot="sheet-close"]:hover{background:color-mix(in srgb,var(--brand-sage) 7%,var(--brand-cream))}
+.header-mobile-nav{display:grid;padding:1.25rem 1.5rem}
+.header-mobile-nav a{min-height:52px;display:flex;align-items:center;border-bottom:1px solid color-mix(in srgb,var(--brand-sage) 11%,transparent);font:550 1rem/1.3 var(--font-body),sans-serif;color:var(--brand-slate)}
+.header-mobile-nav a[aria-current="page"]{color:var(--brand-sage)}
+.header-drawer-actions{margin-top:auto;padding:1.5rem;display:grid;gap:.75rem;border-top:1px solid color-mix(in srgb,var(--brand-sage) 12%,transparent)}
+.header-drawer-actions .header-cta{width:100%}
+.header-signin-mobile{min-height:46px;display:flex;align-items:center;justify-content:center;border:1px solid color-mix(in srgb,var(--brand-sage) 30%,transparent);border-radius:999px}
+.footer-wordmark{margin-bottom:1.2rem}
+
+@media(max-width:1080px){.header-inner{gap:1.5rem}.header-desktop-nav{display:none}.header-menu-trigger{display:inline-flex}.header-actions{gap:.75rem}}
+@media(max-width:700px){.header-inner{min-height:76px;padding-inline:1rem}.site-header.is-scrolled .header-inner{min-height:68px}.header-actions>.header-signin,.header-actions>.header-cta{display:none}.wordmark{gap:.55rem}.wordmark-name{font-size:1.48rem}.wordmark-descriptor{font-size:.61rem;letter-spacing:.2em}}
