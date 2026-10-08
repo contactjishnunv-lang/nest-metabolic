@@ -32,11 +32,11 @@ type ScienceTopic = {
 
 const topics: ScienceTopic[] = [
   { title: "Appetite regulation", copy: "Hunger is shaped by biological signals alongside routine, environment, medicines and lived experience.", image: "/glp1-appetite-editorial.png", alt: "An abstract editorial illustration of signals involved in appetite", icon: Brain },
-  { title: "Satiety", copy: "Signals between the gut, brain and other systems contribute to the feeling of fullness after eating.", image: "/glp1-pathway-editorial.png", alt: "A calm abstract illustration of connected signalling pathways", icon: Sparkles },
+  { title: "Satiety", copy: "Signals between the gut, brain and other systems contribute to the feeling of fullness after eating.", image: "/science-satiety-editorial.png", alt: "A calm person experiencing comfortable fullness after a nourishing meal", icon: Sparkles },
   { title: "Insulin regulation", copy: "Insulin supports glucose movement and storage. Patterns vary with health, food, activity and other factors.", image: "/science-insulin-editorial.png", alt: "Translucent forms moving through a softly layered blue pathway", icon: CircleGauge },
   { title: "Body composition", copy: "Weight alone does not show the balance of fat, muscle, bone and fluid in the body.", image: "/science-composition-editorial.png", alt: "A layered paper figure alongside nourishing food and movement", icon: HeartPulse },
-  { title: "Protein and muscle", copy: "Nutrition and appropriately planned activity can support lean mass during changes in weight.", image: "/science-composition-editorial.png", alt: "A calm editorial composition representing nutrition and movement", icon: Dumbbell },
-  { title: "Sleep and activity", copy: "Sleep, movement, stress and recovery are part of the wider metabolic picture.", image: "/glp1-titration-editorial.png", alt: "Layered blue forms suggesting rhythm, recovery and gradual change", icon: MoonStar },
+  { title: "Protein and muscle", copy: "Nutrition and appropriately planned activity can support lean mass during changes in weight.", image: "/science-protein-muscle-editorial.png", alt: "A man using a resistance band alongside protein-rich nourishment", icon: Dumbbell },
+  { title: "Sleep and activity", copy: "Sleep, movement, stress and recovery are part of the wider metabolic picture.", image: "/science-sleep-activity-editorial.png", alt: "An illustration connecting restorative sleep with daytime walking and activity", icon: MoonStar },
 ];
 
 const ecosystem = [
@@ -143,7 +143,7 @@ export default function SciencePage() {
           </div>
           <div className="science-deeper-grid">
             <article className="science-editorial-card">
-              <div className="science-editorial-image"><Image src="/glp1-pathway-editorial.png" alt="An abstract representation of connected hormone signals" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
+              <div className="science-editorial-image"><Image src="/science-glp1-physiology-editorial.png" alt="An elegant biological pathway connecting digestive, appetite and glucose signals" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
               <div className="science-editorial-copy">
                 <p className="eyebrow">01 · GLP-1 physiology</p>
                 <h3>One signal within a wider system.</h3>
@@ -152,7 +152,7 @@ export default function SciencePage() {
               </div>
             </article>
             <article className="science-editorial-card science-editorial-card-reverse">
-              <div className="science-editorial-image"><Image src="/science-insulin-editorial.png" alt="Softly layered forms moving through a connected pathway" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
+              <div className="science-editorial-image"><Image src="/science-clinical-context-editorial.png" alt="A male clinician reviewing a patient's wider health context during a consultation" fill sizes="(max-width: 800px) 100vw, 50vw" /></div>
               <div className="science-editorial-copy">
                 <p className="eyebrow">02 · Clinical context</p>
                 <h3>Measurements need interpretation.</h3>
