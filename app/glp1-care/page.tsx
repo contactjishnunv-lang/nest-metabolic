@@ -5,12 +5,7 @@ import {
   Activity,
   ArrowRight,
   CheckCircle2,
-  ClipboardCheck,
   HeartPulse,
-  Info,
-  LockKeyhole,
-  Search,
-  ShieldCheck,
   Stethoscope,
 } from "lucide-react";
 import { FAQAccordion } from "@/components/site-components";
@@ -79,20 +74,6 @@ const educationGroups = [
   },
 ] as const;
 
-const pathwaySteps = [
-  [ClipboardCheck, "Assessment", "Share your health history, goals and relevant treatment information."],
-  [Stethoscope, "Clinician review", "A qualified clinician reviews your information and discusses appropriate options."],
-  [Search, "Treatment suitability", "Your individual risks, needs and clinical context are considered."],
-  [Activity, "Monitoring", "Symptoms, progress and relevant measurements may be reviewed over time."],
-  [HeartPulse, "Follow-up", "Ongoing care supports review, guidance and treatment decisions."],
-] as const;
-
-const trustItems = [
-  [LockKeyhole, "Prescription-only care"],
-  [Stethoscope, "Clinician reviewed"],
-  [Activity, "Monitoring matters"],
-] as const;
-
 const faqs = [
   { q: "Is GLP-1 care suitable for everyone?", a: "No. Suitability varies and depends on an individual clinical assessment, health history and other relevant factors." },
   { q: "Why is treatment started gradually?", a: "When prescribed, a clinician may adjust treatment gradually so they can review tolerability and response." },
@@ -101,13 +82,24 @@ const faqs = [
   { q: "Will I need ongoing monitoring?", a: "Monitoring needs vary. Care may include symptom reviews, progress checks, relevant measurements and clinical follow-up." },
 ];
 
-function EducationalCard({ card, index }: { card: (typeof educationGroups)[number]["cards"][number]; index: number }) {
+function EducationalCard({
+  card,
+  index,
+  cinematic,
+}: {
+  card: (typeof educationGroups)[number]["cards"][number];
+  index: number;
+  cinematic?: boolean;
+}) {
   const Icon = card.icon;
   return (
-    <article className="glp1-education-card">
-      <div className="glp1-card-image">
-        <Image src={card.image} alt={card.alt} fill sizes="(max-width: 720px) 100vw, 33vw" />
-        <span className="glp1-card-number">0{index + 1}</span>
+    <article className={`glp1-education-card${cinematic ? " glp1-education-card-cinematic" : ""}`}>
+      <div
+        className={`glp1-card-image${cinematic ? ` glp1-card-image-reference glp1-card-image-reference-${index + 1}` : ""}`}
+        {...(cinematic ? { role: "img", "aria-label": card.alt } : {})}
+      >
+        {!cinematic && <Image src={card.image} alt={card.alt} fill sizes="(max-width: 720px) 100vw, 33vw" />}
+        {!cinematic && <span className="glp1-card-number">0{index + 1}</span>}
       </div>
       <div className="glp1-card-copy">
         <span className="glp1-card-icon"><Icon size={19} strokeWidth={1.7} /></span>
@@ -122,78 +114,50 @@ function EducationalCard({ card, index }: { card: (typeof educationGroups)[numbe
 export default function Page() {
   return (
     <main className="glp1-page">
-      <section className="glp1-hero">
+      <section className="glp1-hero" aria-labelledby="glp1-hero-title">
+        <div className="glp1-hero-media">
+          <Image
+            src="/glp1-care-pathway-hero.png"
+            alt="Illustration showing connected brain, stomach and digestive pathways"
+            fill
+            priority
+            sizes="100vw"
+          />
+        </div>
+        <div className="glp1-hero-scrim" aria-hidden="true" />
         <div className="section-shell glp1-hero-grid">
           <div className="glp1-hero-copy reveal">
             <p className="eyebrow">GLP-1 care</p>
-            <h1>Understand the pathway before considering treatment.</h1>
+            <h1 id="glp1-hero-title">Understand the pathway before considering treatment.</h1>
             <p className="lede">A plain-language guide to how GLP-1 signalling works, why clinical review matters and what supported care may involve.</p>
-            <div className="button-row">
-              <a className="button primary" href="#how-it-works">Understand How It Works</a>
-              <Link className="button secondary" href="/assessment">Check My Eligibility</Link>
-            </div>
-            <p className="microcopy"><ShieldCheck size={15} /> Education first. Prescription treatment is never guaranteed.</p>
           </div>
-          <div className="glp1-hero-visual reveal delay-1">
-            <Image src="/glp1-pathway-editorial.png" alt="An abstract illustration of connected body pathways" fill priority sizes="(max-width: 900px) 100vw, 48vw" />
-            <div className="glp1-hero-caption"><Activity size={20} /><span><b>One connected pathway</b><small>Hunger · Fullness · Digestion</small></span></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="glp1-trust-row" aria-label="Care principles">
-        <div className="section-shell">
-          {trustItems.map(([Icon, label]) => <div key={label}><Icon size={20} /><span>{label}</span></div>)}
-        </div>
-      </section>
-
-      <section className="glp1-intro section" id="how-it-works">
-        <div className="section-shell glp1-intro-grid">
-          <p className="eyebrow">Start with the whole picture</p>
-          <p className="glp1-intro-statement">GLP-1 care is not simply about a prescription. It begins with understanding your health, considering suitability and planning how care would be monitored.</p>
         </div>
       </section>
 
       {educationGroups.map((group, groupIndex) => (
-        <section className={`glp1-education-section section glp1-group-${groupIndex + 1}`} key={group.title}>
+        <section
+          className={`glp1-education-section section glp1-group-${groupIndex + 1}`}
+          id={groupIndex === 0 ? "how-it-works" : undefined}
+          key={group.title}
+        >
           <div className="section-shell">
             <div className="glp1-section-heading">
               <div><p className="eyebrow">{group.eyebrow}</p><h2>{group.title}</h2></div>
               <p className="lede">{group.text}</p>
             </div>
             <div className="glp1-card-grid">
-              {group.cards.map((card, index) => <EducationalCard card={card} index={index} key={card.title} />)}
+              {group.cards.map((card, index) => (
+                <EducationalCard
+                  card={card}
+                  index={index}
+                  cinematic={groupIndex === 0}
+                  key={card.title}
+                />
+              ))}
             </div>
           </div>
         </section>
       ))}
-
-      <section className="glp1-pathway section" aria-labelledby="glp1-pathway-title">
-        <div className="section-shell">
-          <div className="glp1-section-heading">
-            <div><p className="eyebrow">From assessment to follow-up</p><h2 id="glp1-pathway-title">How the care pathway works</h2></div>
-            <p className="lede">A clear view of the steps that can surround prescription treatment.</p>
-          </div>
-          <div className="glp1-pathway-track">
-            {pathwaySteps.map(([Icon, title, copy], index) => (
-              <article className="glp1-pathway-step" key={title}>
-                <div className="glp1-step-top"><span><Icon size={20} /></span><small>0{index + 1}</small></div>
-                <h3>{title}</h3><p>{copy}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="glp1-notice-wrap section">
-        <div className="section-shell">
-          <div className="glp1-notice">
-            <span className="glp1-notice-icon"><Info size={24} /></span>
-            <div><p className="eyebrow">Important to know</p><h2>Prescription-only care</h2><p>A qualified clinician must determine whether any prescription treatment is suitable after individual assessment.</p></div>
-            <ShieldCheck className="glp1-notice-mark" aria-hidden="true" />
-          </div>
-        </div>
-      </section>
 
       <section className="section glp1-faq">
         <div className="section-shell glp1-faq-grid">

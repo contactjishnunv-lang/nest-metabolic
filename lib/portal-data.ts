@@ -1,1 +1,36 @@
-export const portalDemo={name:"Ananya",plan:"Metabolic foundations",nextCheckIn:"19 Oct",progress:"−3.8 kg",bodyComposition:"Review pending",symptoms:"Check-in due",medication:"Clinical review",diagnostics:"No new results",nutrition:"Protein guide",shipment:{status:"In transit",temperature:"4.1°C",note:"Within demo transport range"},messages:"1 unread",costForecast:"₹4,049+"} as const;
+export const portalDemo = {
+  name: "Ananya",
+  plan: "No active membership",
+  planDuration: "Consultation complete",
+  nextCheckIn: "Not scheduled",
+  progress: "Illustrative trend",
+  bodyComposition: "Review pending",
+  symptoms: "No check-in due",
+  medication: "Clinical review",
+  diagnostics: "No new results",
+  nutrition: "Not started",
+  messages: "1 unread",
+  costForecast: "No balance due",
+  initialConsultation: {
+    reference: "CONS-DEMO-1842",
+    bookingStatus: "Completed",
+    appointmentDate: "14 Oct 2026",
+    documentation: "Summary available",
+    creditStatus: "Pending assessment completion - simulated",
+    creditExpiry: "Starts only after assessment completion",
+    creditHistory: "Not redeemed",
+  },
+  continuingCare: {
+    verifiedCredit: 999,
+    startBalance: 3000,
+    progressBalance: 10000,
+    membershipStatus: "Not selected",
+  },
+  prescriptionRequest: {
+    reference: "DEMO-1042",
+    status: "Pharmacy review pending",
+    preference: "Exact prescribed product",
+    quote: "Not available",
+    fulfillment: "Not started",
+  },
+} as const;

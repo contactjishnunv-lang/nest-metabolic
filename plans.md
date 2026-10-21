@@ -123,3 +123,102 @@ Routes inspected: home, How It Works, GLP-1 Care, Science, Medical Team, Pricing
 - [x] Confirm the route-owned stylesheet appears in compiled CSS — emitted once in a dedicated 6.3KB CSS chunk.
 - [x] Recheck How It Works at 390px, 768px, 1024px, and 1440px — grids, card radius, stylesheet presence, and document width passed at every size.
 - [ ] Review the production alias only after a separately authorized deployment.
+
+---
+
+## Homepage premium transformation checkpoint
+
+### Scope lock
+
+- Phase 1 covers the homepage and homepage-scoped visual rules only.
+- Preserve every existing route, navigation label, clinical statement, price, workflow, image asset, accessibility label, and conversion path.
+- Do not redesign assessment, pricing, portal, dashboard, or other pages in this phase.
+- Do not deploy. Review and approval happen against the local build.
+
+### Protected baseline
+
+- Repository baseline: commit `5cea50a` (`fix how-it-works journey styling regression`).
+- The working tree already contains substantial user-owned changes and remains intact.
+- Homepage order remains: hero, care principles, starting pathways, care journey, metabolic ecosystem, GLP-1 education, Nest difference, portal preview, safe progression, welcome experience, medical-team standard, patient-experience standard, care-plan preview, FAQ, final CTA.
+- Primary conversion paths remain `/initial-consultation`, `/pricing`, and `/prescription-assistance`.
+
+### Design read
+
+- Preservation-led healthcare homepage for prospective Indian patients.
+- Premium editorial and trust-first language within the existing Nest design system.
+- Design variance: 5 of 10.
+- Motion intensity: 2 of 10.
+- Visual density: 4 of 10.
+
+### Reference translation
+
+- Use Lyxaa's editorial pacing, narrow readable measures, human-first photography, and confident asymmetric composition as directional inspiration.
+- Use MEDVi's direct conversion hierarchy and immediately understandable care-path framing as directional inspiration.
+- Do not copy layouts, assets, claims, guarantees, medication promotion, or US prescribing language.
+
+### Implemented refinements
+
+- Added a homepage-only `.home-premium` scope so visual changes do not leak into other routes.
+- Rebalanced the hero into a quieter asymmetric editorial composition and reduced its display scale.
+- Replaced the moving care-principles marquee with a stable horizontal trust rail.
+- Gave the two patient entry pathways distinct visual hierarchy while preserving both routes and all copy.
+- Reworked the four care-path items into an editorial mosaic using the existing photography.
+- Converted the Nest-difference cards into a ruled, numbered list.
+- Improved contrast and rhythm across the science, portal, progression, welcome, clinical-trust, patient-experience, pricing, FAQ, and final-CTA sequence.
+- Fixed a pre-existing mobile bug where the metabolic artwork animation overrode its responsive centering transform.
+- Preserved the honest clinician and patient-experience placeholders without inventing identities or testimonials.
+
+### Homepage verification
+
+- [x] 390px mobile visual review and overflow check.
+- [x] 768px tablet visual review.
+- [x] 1024px transitional-layout visual review and overflow check.
+- [x] 1440px desktop visual review.
+- [x] Reduced-motion rules retained and homepage motion minimized.
+- [x] Targeted ESLint passed for homepage and related components.
+- [x] Next.js production build passed, including application TypeScript and all 27 routes.
+- [ ] Production review remains intentionally pending because deployment is not authorized.
+
+---
+
+## Nest Metabolic 3.0 creative director checkpoint
+
+### Decision
+
+- Three local browser-rendered directions now exist at `/creative-directions`: Editorial Healthcare, Cinematic Digital Health, and Modern Welcoming Clinical.
+- Selected direction: Modern Welcoming Clinical, strengthened by one cinematic full-bleed hero gesture.
+- The existing root homepage remains unchanged and available for direct comparison.
+- The complete selected candidate is isolated at `/homepage-candidate` and is not linked into the production navigation.
+
+### Audit summary
+
+- The current homepage is coherent and clinically calm, but repeated pale surfaces and familiar card patterns reduce section-to-section momentum.
+- Its hero communicates safety but has less visual distinction than the strongest Lyxaa and MEDVi moments.
+- Existing clinical boundaries, two patient entry routes, transparent assessment price, portal preview, and honest unverified-profile placeholders are valuable and were preserved.
+
+### Candidate implementation
+
+- Added an original, non-branded editorial hero image featuring an adult Indian man reviewing health information privately at home.
+- Added explicit illustrative-image labels so photographed people are not represented as Nest patients or clinicians.
+- Created a full-bleed responsive hero with the ₹999 standalone assessment, primary CTA, secondary education CTA, and clinical safeguards above the fold.
+- Reframed the two patient entry routes as clearly separate decisions.
+- Built an editorial care journey, whole-picture metabolic section, restrained GLP-1 explainer, clinical-trust principles, protected portal presentation, verified-profile policy, pricing preview, FAQ, and final assessment CTA.
+- Preserved existing prices, medical copy, care-plan component, routes, business logic and workflows.
+- Added a system-design document at `artifacts/Nest-Metabolic-3-Creative-Direction-System-Design.docx`.
+
+### Video recommendation
+
+- Do not autoplay video in the current phase.
+- If commissioned later, use a silent 8 to 12 second ambient sequence: morning home context, private health-plan review, clinician conversation detail, and a return to calm domestic space.
+- Keep a static poster as the default for reduced motion, constrained bandwidth and accessibility. No treatment imagery, product packaging or dramatic transformation narrative.
+
+### Verification
+
+- [x] Visual iteration one identified and corrected a below-fold tablet CTA.
+- [x] Visual iteration two confirmed the revised hero at 390px, 768px and the normal local browser viewport.
+- [x] Targeted ESLint passed.
+- [x] TypeScript `--noEmit` passed.
+- [x] Next.js 16 production build passed with webpack, including all 29 static and dynamic routes.
+- [x] Local preview restored on `http://127.0.0.1:5177`.
+- [ ] DOCX visual rendering is pending because LibreOffice and Word rendering are unavailable in this environment; section, style and placeholder audits passed.
+- [ ] No Vercel deployment or configuration change was performed.

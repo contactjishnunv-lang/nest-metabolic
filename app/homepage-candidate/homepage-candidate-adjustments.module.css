@@ -1,0 +1,16 @@
+.hero {
+  align-items: center;
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    min-height: max(600px, calc(100vh - 112px));
+  }
+}
+
+@media (max-width: 620px) {
+  .hero {
+    align-items: end;
+    min-height: 760px;
+  }
+}

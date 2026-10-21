@@ -71,6 +71,9 @@ function ScienceTopicCard({ topic, index }: { topic: ScienceTopic; index: number
         <div className="science-topic-icon"><Icon size={19} aria-hidden="true" /></div>
         <h3>{topic.title}</h3>
         <p>{topic.copy}</p>
+        <Link className="science-topic-link" href="#metabolic-ecosystem">
+          Learn more <ArrowRight size={16} aria-hidden="true" />
+        </Link>
       </div>
     </article>
   );
@@ -115,7 +118,7 @@ export default function SciencePage() {
         </div>
       </section>
 
-      <section className="science-ecosystem-section">
+      <section className="science-ecosystem-section" id="metabolic-ecosystem">
         <div className="section-shell science-ecosystem-grid">
           <div className="science-ecosystem-copy">
             <p className="eyebrow">The metabolic ecosystem</p>

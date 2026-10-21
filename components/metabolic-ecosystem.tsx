@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import {
   Activity,
   Dna,
@@ -102,7 +103,7 @@ export function MetabolicEcosystem() {
           <h2 id="metabolic-ecosystem-title">Your metabolism is an ecosystem</h2>
           <p className="lede">
             Multiple factors work together to influence your metabolic health.<br />
-            At Nest, we look at the full picture — so you can feel your best, for the long term.
+            At Nest, we look at the full picture, so you can feel your best for the long term.
           </p>
         </header>
 
@@ -123,6 +124,7 @@ export function MetabolicEcosystem() {
           </svg>
 
           <div className="metabolic-artwork" aria-hidden="true">
+            <Image className="metabolic-artwork-image" src="/nest-metabolic-ecosystem-v2.png" alt="" fill sizes="390px" />
             {metabolicFactors.map((factor, index) => (
               <span
                 className={`ecosystem-layer layer-${index + 1}${activeId === factor.id ? " is-active" : ""}`}

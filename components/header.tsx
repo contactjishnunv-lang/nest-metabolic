@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Menu } from "lucide-react";
 import {
   Sheet,
@@ -56,8 +56,8 @@ export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
 
 export function PrimaryButton({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <Link className="header-cta" href="/assessment" onClick={onNavigate}>
-      Check My Eligibility
+    <Link className="header-cta" href="/initial-consultation" onClick={onNavigate}>
+      Book Assessment
     </Link>
   );
 }
@@ -98,17 +98,19 @@ export function MobileMenu() {
 }
 
 export function Header() {
-  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
 
-  useEffect(() => {
-    const updateScrollState = () => setScrolled(window.scrollY > 12);
-    updateScrollState();
-    window.addEventListener("scroll", updateScrollState, { passive: true });
-    return () => window.removeEventListener("scroll", updateScrollState);
-  }, []);
+  if (pathname === "/assessment") {
+    return <header className="assessment-header">
+      <div className="assessment-header-inner">
+        <Wordmark />
+        <Link href="/" className="assessment-exit-link">Exit assessment</Link>
+      </div>
+    </header>;
+  }
 
   return (
-    <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
+    <header className="site-header">
       <div className="header-inner">
         <Wordmark />
         <nav className="header-desktop-nav" aria-label="Primary navigation">

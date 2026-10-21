@@ -81,8 +81,8 @@ export function ClinicianTrustSection() {
       <div className="section-shell clinician-trust-grid">
         <div className="clinician-trust-visual">
           <Image
-            src="/nest-clinician-editorial.png"
-            alt="A clinician providing attentive care through a private video consultation"
+            src="/nest-medical-team-consultation-v1.png"
+            alt="A doctor discussing care with a patient during an attentive consultation"
             fill
             sizes="(max-width: 800px) 100vw, 48vw"
           />
