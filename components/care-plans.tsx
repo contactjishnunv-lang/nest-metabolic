@@ -10,7 +10,7 @@ const initialAssessmentInclusions = [
   "Clear next-step guidance",
 ];
 
-export function CarePlanCards({ compact = false, showEligibleCredit = false, homepage = false }: { compact?: boolean; showEligibleCredit?: boolean; homepage?: boolean }) {
+export function CarePlanCards({ compact = false, showEligibleCredit = false, homepage = false, pricingShowcase = false }: { compact?: boolean; showEligibleCredit?: boolean; homepage?: boolean; pricingShowcase?: boolean }) {
   if (homepage) {
     return (
       <div className="care-plan-wrap care-plan-homepage">
@@ -48,6 +48,49 @@ export function CarePlanCards({ compact = false, showEligibleCredit = false, hom
               </article>
             );
           })}
+        </div>
+      </div>
+    );
+  }
+
+  if (pricingShowcase) {
+    return (
+      <div className="care-plan-showcase-wrap">
+        <div className="care-plan-showcase-grid">
+          <article className="care-plan-showcase-card">
+            <span className="care-plan-showcase-icon" aria-hidden="true"><ClipboardPlus size={25} /></span>
+            <h3>Initial Assessment</h3>
+            <p className="care-plan-showcase-duration">One time</p>
+            <div className="care-plan-showcase-price"><strong>₹{initialConsultation.price}</strong></div>
+            <p>A doctor-led metabolic review to understand your health profile and appropriate next steps.</p>
+            <ul>
+              {initialAssessmentInclusions.slice(0, 3).map((item) => <li key={item}><Check size={15} aria-hidden="true" />{item}</li>)}
+            </ul>
+            <Link className="button secondary" href="/initial-consultation">Get Started <ArrowRight size={16} aria-hidden="true" /></Link>
+          </article>
+
+          {carePlans.map((plan) => {
+            const isPopular = plan.id === "start";
+            return (
+              <article className={`care-plan-showcase-card${isPopular ? " is-popular" : ""}`} key={plan.id}>
+                {isPopular ? <span className="care-plan-showcase-badge">Most popular</span> : null}
+                <span className="care-plan-showcase-icon" aria-hidden="true">{isPopular ? <Sprout size={25} /> : <Leaf size={25} />}</span>
+                <h3>{plan.name}</h3>
+                <p className="care-plan-showcase-duration">{plan.duration}</p>
+                <div className="care-plan-showcase-price"><strong>₹{plan.price.toLocaleString("en-IN")}</strong><span>/ {plan.duration}</span></div>
+                <p>{plan.summary}</p>
+                <ul>
+                  {plan.inclusions.slice(0, 4).map((item) => <li key={item}><Check size={15} aria-hidden="true" />{item}</li>)}
+                </ul>
+                {showEligibleCredit ? <p className="care-plan-showcase-credit">After an eligible ₹{initialConsultation.price} credit: <strong>₹{getEligibleBalance(plan).toLocaleString("en-IN")}</strong></p> : null}
+                <Link className={`button ${isPopular ? "primary" : "secondary"}`} href="/initial-consultation">{isPopular ? "Start Nest Start" : "Continue With Nest Progress"} <ArrowRight size={16} aria-hidden="true" /></Link>
+              </article>
+            );
+          })}
+        </div>
+        <div className="care-plan-showcase-note">
+          <p>Credit requires a verified completed consultation and an unused, eligible billing record.</p>
+          <p><ShieldCheck size={16} aria-hidden="true" />A care membership does not guarantee that a GLP-1 medicine or any other prescription treatment will be recommended.</p>
         </div>
       </div>
     );
@@ -107,7 +150,7 @@ export function PatientJourneyChoice() {
       <div className="section-shell">
         <div className="patient-journey-heading">
           <div><p className="eyebrow">Choose your starting point</p><h2 id="patient-journeys-title">Two needs. Two clear pathways.</h2></div>
-          <p className="lede">Whether you need a clinical assessment or already hold a prescription, you can begin without being routed into the wrong service.</p>
+          <p className="lede">Whether you need a clinical assessment or already hold a prescription, you can start with us today and be guided to the right service from the very first step.</p>
         </div>
         <div className="patient-journey-grid">
           <article className="patient-journey-card care-journey">

@@ -13,6 +13,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { PricingNavPreview } from "@/components/pricing-nav-preview";
 
 const NAV_ITEMS = [
   { label: "How It Works", href: "/how-it-works" },
@@ -35,21 +36,28 @@ export function Wordmark({ className = "" }: { className?: string }) {
   );
 }
 
-export function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
+export function NavLinks({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate?: () => void }) {
   const pathname = usePathname();
 
   return (
     <>
-      {NAV_ITEMS.map((item) => (
-        <Link
-          href={item.href}
+      {NAV_ITEMS.map((item) => item.href === "/pricing" ? (
+        <PricingNavPreview
+          active={pathname === item.href}
           key={item.href}
-          aria-current={pathname === item.href ? "page" : undefined}
-          onClick={onNavigate}
-        >
-          {item.label}
-        </Link>
-      ))}
+          mobile={mobile}
+          onNavigate={onNavigate}
+        />
+      ) : (
+          <Link
+            href={item.href}
+            key={item.href}
+            aria-current={pathname === item.href ? "page" : undefined}
+            onClick={onNavigate}
+          >
+            {item.label}
+          </Link>
+        ))}
     </>
   );
 }
@@ -82,7 +90,7 @@ export function MobileMenu() {
           </SheetDescription>
         </SheetHeader>
         <nav className="header-mobile-nav" aria-label="Mobile primary navigation">
-          <NavLinks onNavigate={() => setOpen(false)} />
+          <NavLinks mobile onNavigate={() => setOpen(false)} />
         </nav>
         <div className="header-drawer-actions">
           <SheetClose asChild>

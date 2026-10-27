@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown, FileCheck2, ReceiptIndianRupee, ShieldCheck } from "lucide-react";
+import Image from "next/image";
 import { useState, type CSSProperties } from "react";
 
 type MedicinePriceRow = {
@@ -64,11 +65,10 @@ export function MedicinePriceComparison() {
       <section className="medicine-price-card" aria-labelledby="medicine-comparison-title">
         <header className="medicine-price-card-head">
           <div><p className="eyebrow">Reference table</p><h3 id="medicine-comparison-title">GLP-1 Medicine Price Comparison</h3></div>
-          <p id="medicine-price-source"><ShieldCheck />Historical reference figures from DermaVue, April–May 2026. Not live quotes.</p>
         </header>
 
         <div className="medicine-price-table-wrap">
-          <table className="medicine-price-table" aria-describedby="medicine-price-source medicine-price-safety-note">
+          <table className="medicine-price-table" aria-describedby="medicine-price-safety-note">
             <caption>Historical weekly and four-week GLP-1 medicine cost references</caption>
             <thead><tr><th scope="col">Medicine</th><th scope="col">Active ingredient</th><th scope="col">Manufacturer</th><th scope="col">Weekly cost <small>Approx.</small></th><th scope="col">4-week cost <small>Approx.</small></th></tr></thead>
             <tbody>{medicinePriceRows.map((row, index) => <tr key={row.medicine} style={{ "--medicine-row": index } as CSSProperties}>
@@ -107,10 +107,26 @@ export function MedicineCostCalculator() {
     ? "One 4-week medicine reference"
     : `${selectedCare.medicinePeriods} × 4-week medicine references`;
 
-  return <section className="medicine-price-section medicine-calculator-section" aria-labelledby="medicine-budget-example-title">
-    <div className="section-shell medicine-price-shell">
-      <div className="medicine-budget-example">
-        <header><p className="eyebrow">Illustrative cost calculator</p><h3 id="medicine-budget-example-title">Estimate care and medicine together</h3><p>Choose a Nest care option and a historical four-week medicine reference. For Nest Progress, the medicine estimate covers three four-week periods.</p></header>
+  return <section className="medicine-price-section medicine-calculator-section" aria-labelledby="medicine-budget-example-title" style={{ position: "relative", isolation: "isolate", overflow: "hidden", borderTop: 0, background: "#0d353a" }}>
+    <Image className="medicine-calculator-background" src="/pricing-calculator-background.png" alt="" fill sizes="100vw" style={{ zIndex: 0, objectFit: "cover", objectPosition: "center" }} />
+    <div className="medicine-calculator-overlay" aria-hidden="true" />
+    <div className="section-shell medicine-price-shell" style={{ position: "relative", zIndex: 2 }}>
+      <div
+        className="medicine-budget-example"
+        style={{
+          background: "rgba(255, 255, 255, .3)",
+          boxShadow: "0 30px 80px rgba(3, 29, 34, .25), inset 0 1px 0 rgba(255, 255, 255, .72)",
+          backdropFilter: "blur(10px) saturate(120%)",
+          WebkitBackdropFilter: "blur(10px) saturate(120%)",
+        }}
+      >
+        <header>
+          <p className="eyebrow">Illustrative cost calculator</p>
+          <h3 id="medicine-budget-example-title">Estimate care and medicine together</h3>
+          <p suppressHydrationWarning>
+            Choose a Nest care option and a historical four-week medicine reference. For Nest Progress, the medicine estimate covers three four-week periods.
+          </p>
+        </header>
         <div className="medicine-budget-equation" aria-label="Illustrative care and medicine cost calculator">
           <div className="medicine-budget-term is-care">
             <span>Nest care option</span>

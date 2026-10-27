@@ -36,11 +36,6 @@ export default function Home() {
       <div className="hero-copy reveal">
         <p className="eyebrow">Doctor-led metabolic care</p>
         <h1>Metabolic care, <em>built around you.</em></h1>
-        <p className="lede">Start with a ₹999 doctor-led assessment, or choose prescription assistance if you already have a valid prescription.</p>
-        <div className="button-row">
-          <Link className="button primary" href="/initial-consultation">Book Assessment <ArrowRight size={17}/></Link>
-          <Link className="button secondary" href="/prescription-assistance"><LockKeyhole size={16}/>Prescription Assistance</Link>
-        </div>
       </div>
       <div className="hero-visual reveal delay-1">
         <div className="image-arch"><Image className="hero-scene-image" src="/nest-metabolic-hero-kitchen-v6.png" alt="A woman smiling while measuring her waist in a bright kitchen with fresh food" fill priority sizes="100vw"/></div>

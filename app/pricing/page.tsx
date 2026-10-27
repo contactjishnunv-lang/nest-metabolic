@@ -10,13 +10,32 @@ export const metadata: Metadata = { title: "Pricing" };
 
 export default function Page() {
   return <>
-    <section className="section-shell page-hero pricing-page-hero">
-      <p className="eyebrow">Transparent care pricing</p>
-      <h1>Begin With an Assessment. Continue With Care That Fits You.</h1>
-      <p className="lede">Pay for the standalone Initial Metabolic Assessment first. Choose ongoing care only after the appropriate clinical steps are complete.</p>
+    <section className="page-hero pricing-page-hero">
+      <Image
+        className="pricing-page-hero-image"
+        src="/pricing-care-hero-clean.png"
+        alt="A person resting after exercise in a bright, calm wellness space"
+        fill
+        priority
+        sizes="100vw"
+      />
+      <div className="pricing-page-hero-overlay" aria-hidden="true" />
+      <div className="section-shell pricing-page-hero-inner">
+        <p className="eyebrow">Transparent care pricing</p>
+        <h1>Begin With an Assessment. Continue With Care That Fits You.</h1>
+        <p className="lede">Pay for the standalone Initial Metabolic Assessment first. Choose ongoing care only after the appropriate clinical steps are complete.</p>
+      </div>
     </section>
 
     <section className="section pricing-consultation-section" aria-labelledby="initial-consultation-title">
+      <Image
+        className="pricing-consultation-background"
+            src="/pricing-assessment-telemedicine-clean.png"
+        alt=""
+        fill
+        sizes="100vw"
+      />
+      <div className="pricing-consultation-overlay" aria-hidden="true" />
       <div className="section-shell pricing-consultation-grid">
         <article className="pricing-consultation-card">
           <div className="pricing-step-label">Begin here</div>
@@ -39,12 +58,14 @@ export default function Page() {
     <MedicineCostCalculator />
 
     <section className="section pricing-plans-section" aria-labelledby="care-plans-title">
-      <div className="section-shell">
+      <Image className="pricing-plans-background" src="/pricing-care-options-background.png" alt="" fill sizes="100vw" />
+      <div className="pricing-plans-overlay" aria-hidden="true" />
+      <div className="section-shell pricing-plans-shell">
         <div className="pricing-section-heading">
           <div><p className="eyebrow">Optional continuing care</p><h2 id="care-plans-title">Choose a support period after consultation.</h2></div>
           <p className="lede">Full program prices remain visible. The breakdowns below demonstrate the balance after a verified eligible consultation credit.</p>
         </div>
-        <CarePlanCards showEligibleCredit />
+        <CarePlanCards showEligibleCredit pricingShowcase />
       </div>
     </section>
 
