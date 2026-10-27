@@ -6,6 +6,7 @@ import { MetabolicEcosystem } from "@/components/metabolic-ecosystem";
 import { CarePathSection, ClinicianTrustSection, SocialProofSection } from "@/components/home-editorial";
 import { Glp1PathwayVisual } from "@/components/glp1-pathway-visual";
 import { CarePlanCards, PatientJourneyChoice } from "@/components/care-plans";
+import { ProgrammesPreview } from "@/components/programmes-preview";
 import { faqs } from "@/lib/content";
 
 const carePrinciples = [
@@ -101,6 +102,8 @@ export default function Home() {
     </div>
 
     <ClinicianTrustSection />
+
+    <ProgrammesPreview />
 
     <SocialProofSection />
 

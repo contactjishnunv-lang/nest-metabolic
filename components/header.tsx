@@ -21,6 +21,7 @@ const NAV_ITEMS = [
   { label: "Science", href: "/science" },
   { label: "Medical Team", href: "/medical-team" },
   { label: "Pricing", href: "/pricing" },
+  { label: "Programmes", href: "/programmes" },
 ] as const;
 
 export function Wordmark({ className = "" }: { className?: string }) {
