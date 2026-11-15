@@ -56,7 +56,7 @@ export const footerPages: Record<string, FooterPage> = {
       { title: "No reports is a valid starting point", body: "You can continue to the initial assessment without laboratory reports. The doctor may decide that no tests, selected tests, outside records or another care setting is appropriate." },
       { title: "Clinician-directed investigations", body: "Only appropriately authorized practitioners should request specific investigations, explain why they are needed and define preparation and review." },
       { title: "Your laboratory choice", body: "Use your own suitable laboratory. A future partner option will appear only after a contracted integration, verified pricing and approved booking process exist." },
-      { title: "Limited results review", body: "Where clinically appropriate, one review of tests requested at the initial consultation is represented within the proposed ₹999 service. A further full consultation may still be needed." },
+      { title: "Results-review scope", body: "The former ₹999 service referenced a limited results review. That benefit has not been transferred to the ₹499 consultation and requires separate founder and clinical approval." },
       { title: "Protected handling", body: "Real reports require authenticated access, consent, secure storage, role permissions, retention rules and audit logs. No medical file is accepted by this demonstration." },
     ], action: { label: "Preview the assessment journey", href: "/post-consultation" },
   },

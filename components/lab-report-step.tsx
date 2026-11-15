@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Building2, CalendarDays, Check, CircleHelp, ExternalLink, FileCheck2, FileClock, FileText, FlaskConical, LockKeyhole } from "lucide-react";
+import { Building2, CalendarDays, Check, ExternalLink, FileCheck2, FileText, FlaskConical, LockKeyhole } from "lucide-react";
 import { configuredLaboratoryProviders } from "@/lib/laboratory-services";
 
-export type ReportChoice = "have" | "none" | "later" | "help" | "";
+export type ReportChoice = "have" | "none" | "";
 export type LaboratoryPathwayChoice = "own" | "partner" | "later" | "";
 
 export type LabReportPreparation = {
@@ -18,8 +18,6 @@ export type LabReportPreparation = {
 const choices = [
   { id: "have", title: "I already have laboratory reports", copy: "Add report details and preview the future submission experience.", icon: FileCheck2 },
   { id: "none", title: "I don't have laboratory reports", copy: "That is okay. Your doctor can advise whether investigations are needed.", icon: FileText },
-  { id: "later", title: "I have reports but will provide them later", copy: "Continue now and use an approved secure route before your appointment.", icon: FileClock },
-  { id: "help", title: "I need help accessing my reports", copy: "Continue to consultation and ask for appropriate assistance.", icon: CircleHelp },
 ] as const;
 
 const laboratoryPathways = [
@@ -47,6 +45,7 @@ export function LabReportStep({ value, onChange }: { value: LabReportPreparation
         <i className="report-choice-radio" aria-hidden="true"><Check size={14}/></i>
       </label>)}
     </fieldset>
+    <p className="report-support-prompt">Need help accessing your reports? <Link href="/contact">Contact support</Link>.</p>
 
     {value.choice === "have" && <section className="report-detail-panel" aria-labelledby="existing-report-title">
       <div className="report-detail-heading"><div><p className="eyebrow">Existing records</p><h2 id="existing-report-title">Your existing lab reports</h2></div><span><LockKeyhole size={17}/> Demonstration only</span></div>
@@ -64,8 +63,6 @@ export function LabReportStep({ value, onChange }: { value: LabReportPreparation
     </section>}
 
     {value.choice === "none" && <div className="report-path-note"><FileText/><div><h2>That&apos;s okay.</h2><p>Your doctor can advise whether any investigations are needed. Missing reports do not prevent you from continuing to the initial assessment.</p></div></div>}
-    {value.choice === "later" && <div className="report-path-note"><CalendarDays/><div><h2>You can provide them later.</h2><p>Continue now. A production service would offer an approved secure submission route before the appointment without asking you to restart.</p></div></div>}
-    {value.choice === "help" && <div className="report-path-note"><CircleHelp/><div><h2>Help can be arranged.</h2><p>Continue to the consultation. Administrative support may help with access or readability, while only the doctor interprets clinical relevance.</p></div></div>}
 
     <section className="assessment-lab-pathway" aria-labelledby="laboratory-pathway-title">
       <div className="assessment-lab-pathway-heading">

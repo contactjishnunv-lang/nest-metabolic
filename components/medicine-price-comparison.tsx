@@ -26,7 +26,7 @@ const medicinePriceRows: MedicinePriceRow[] = [
 ];
 
 const careOptions = [
-  { id: "assessment", name: "Initial Assessment", detail: "One-time assessment", priceRupees: 999, medicinePeriods: 1 },
+  { id: "assessment", name: "Initial Assessment", detail: "One-time assessment", priceRupees: 499, medicinePeriods: 1 },
   { id: "nest-start", name: "Nest Start", detail: "1-month care program", priceRupees: 3999, medicinePeriods: 1 },
   { id: "nest-progress", name: "Nest Progress", detail: "3-month care program", priceRupees: 10999, medicinePeriods: 3 },
 ] as const;

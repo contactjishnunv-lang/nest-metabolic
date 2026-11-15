@@ -25,7 +25,7 @@ export default function Page() {
     <section className="section consultation-credit-band">
       <div className="section-shell consultation-credit-inner">
         <span><ReceiptIndianRupee/></span>
-        <div><h2>Your assessment stands on its own.</h2><p>The ₹999 service includes an initial doctor consultation and one limited review of clinician-directed investigation results where applicable and within approved scope. Laboratory charges are separate.</p></div>
+        <div><h2>Your consultation stands on its own.</h2><p>The ₹499 service is an independent doctor consultation. Laboratory charges, additional appointments and any later results-review service are separate unless a future approved policy explicitly states otherwise.</p></div>
       </div>
     </section>
 
@@ -64,7 +64,7 @@ export default function Page() {
           <div className="section-heading"><p className="eyebrow">Booking preview</p><h2 id="consultation-process-title">A clear path to the appointment</h2><p className="lede">Scheduling and payment are not connected in this prototype. No doctor availability or confirmed booking is invented.</p></div>
           <ol className="consultation-process-list">
             <li><span aria-hidden="true">1</span><div><h3>Complete preliminary information</h3><p>Share relevant history, current medicines and whether laboratory reports are available.</p></div></li>
-            <li><span aria-hidden="true">2</span><div><h3>Review the ₹999 service</h3><p>See what is included, what is separate and the limits of a results review.</p></div></li>
+            <li><span aria-hidden="true">2</span><div><h3>Review the ₹499 service</h3><p>See what is included and which investigations, follow-up appointments or other services remain separate.</p></div></li>
             <li><span aria-hidden="true">3</span><div><h3>Choose verified availability</h3><p>Times appear only after an approved scheduling service and verified practitioner availability are connected.</p></div></li>
             <li><span aria-hidden="true">4</span><div><h3>Review terms and payment</h3><p>Operational booking requires approved consent, privacy, cancellation, refund and payment processes.</p></div></li>
             <li><span aria-hidden="true">5</span><div><h3>Prepare for the appointment</h3><p>Keep useful records nearby if available. Missing reports do not automatically prevent consultation.</p></div></li>
@@ -82,7 +82,7 @@ export default function Page() {
       <div><h2>Important service notes</h2><p>Cancellation, rescheduling, refund, consent and privacy terms require final legal and operational approval before a live booking service is enabled.</p></div>
       <div className="consultation-term-list">
         <p><b>Professional information</b><span>Practitioner identity, registration and availability will be shown only after verification.</span></p>
-        <p><b>Credit timing</b><span>The proposed 14-day period starts only after the assessment episode is completed, which may be later than the appointment date.</span></p>
+        <p><b>Legacy policy review</b><span>No membership credit or included results-review policy has been approved for the ₹499 consultation. The former ₹999 arrangements require a separate founder decision.</span></p>
         <p><b>Privacy</b><span>This prototype does not submit or retain health information, appointment details or payment data.</span></p>
       </div>
     </section>

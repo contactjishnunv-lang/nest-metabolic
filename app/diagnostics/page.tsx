@@ -21,7 +21,7 @@ export default function DiagnosticsPage() {
 
     <section className="section diagnostics-starting-points"><div className="section-shell diagnostics-starting-grid">
       <article><FileCheck2/><p className="eyebrow">Reports available</p><h2>Use what you already have.</h2><p>Reports from any suitable qualified laboratory may be considered. Age or non-partner origin does not automatically make a report unsuitable.</p></article>
-      <article><Stethoscope/><p className="eyebrow">No reports available</p><h2>Start with the consultation.</h2><p>Missing reports do not block the ₹999 Initial Metabolic Assessment. Your doctor may decide that no tests, selected tests or another care setting is appropriate.</p></article>
+      <article><Stethoscope/><p className="eyebrow">No reports available</p><h2>Start with the consultation.</h2><p>Missing reports do not block the ₹499 Initial Metabolic Assessment. Your doctor may decide that no tests, selected tests or another care setting is appropriate.</p></article>
     </div></section>
 
     <section className="section-shell diagnostics-modes" aria-labelledby="diagnostics-modes-title">

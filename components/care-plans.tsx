@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, ClipboardPlus, FileText, Info, Leaf, ShieldCheck, Sprout } from "lucide-react";
-import { carePlanExclusions, carePlans, getEligibleBalance, initialConsultation } from "@/lib/care-plans";
+import { ArrowRight, Check, ClipboardPlus, FileText, Info, Leaf, Pill, ShieldCheck, Sprout, Stethoscope } from "lucide-react";
+import { carePlanExclusions, carePlans, initialConsultation } from "@/lib/care-plans";
 
 const initialAssessmentInclusions = [
   "Doctor-led review of your health",
@@ -10,7 +10,41 @@ const initialAssessmentInclusions = [
   "Clear next-step guidance",
 ];
 
-export function CarePlanCards({ compact = false, showEligibleCredit = false, homepage = false, pricingShowcase = false }: { compact?: boolean; showEligibleCredit?: boolean; homepage?: boolean; pricingShowcase?: boolean }) {
+const patientPathways = [
+  {
+    id: "glp1-review",
+    tone: "review",
+    icon: Pill,
+    title: "GLP1 Expert Review",
+    price: "₹99",
+    description: "Guided health questionnaire and a short pharmacist discussion to help you understand medication-related considerations before a medical consultation.",
+    supportingText: "Prepare for your next step.",
+    href: "/glp1-review",
+    cta: "Explore GLP-1 Review",
+  },
+  {
+    id: "doctor-consultation",
+    tone: "doctor",
+    icon: Stethoscope,
+    title: "Initial Doctor Consultation",
+    price: "₹499",
+    description: "Independent doctor-led consultation for metabolic and endocrine health concerns.",
+    supportingText: "Speak directly with a doctor.",
+    href: "/initial-consultation",
+    cta: "Book Doctor Consultation",
+  },
+  {
+    id: "prescription-assistance",
+    tone: "prescription",
+    icon: FileText,
+    title: "I already have a prescription",
+    description: "Get independent licensed-pharmacy review and quotation support for a valid prescription, without purchasing a Nest care membership.",
+    href: "/prescription-assistance",
+    cta: "Explore Prescription Assistance",
+  },
+] as const;
+
+export function CarePlanCards({ compact = false, homepage = false, pricingShowcase = false }: { compact?: boolean; homepage?: boolean; pricingShowcase?: boolean }) {
   if (homepage) {
     return (
       <div className="care-plan-wrap care-plan-homepage">
@@ -82,14 +116,13 @@ export function CarePlanCards({ compact = false, showEligibleCredit = false, hom
                 <ul>
                   {plan.inclusions.slice(0, 4).map((item) => <li key={item}><Check size={15} aria-hidden="true" />{item}</li>)}
                 </ul>
-                {showEligibleCredit ? <p className="care-plan-showcase-credit">After an eligible ₹{initialConsultation.price} credit: <strong>₹{getEligibleBalance(plan).toLocaleString("en-IN")}</strong></p> : null}
                 <Link className={`button ${isPopular ? "primary" : "secondary"}`} href="/initial-consultation">{isPopular ? "Start Nest Start" : "Continue With Nest Progress"} <ArrowRight size={16} aria-hidden="true" /></Link>
               </article>
             );
           })}
         </div>
         <div className="care-plan-showcase-note">
-          <p>Credit requires a verified completed consultation and an unused, eligible billing record.</p>
+          <p>No consultation credit is assumed. Any future credit policy requires separate founder, legal and accounting approval.</p>
           <p><ShieldCheck size={16} aria-hidden="true" />A care membership does not guarantee that a GLP-1 medicine or any other prescription treatment will be recommended.</p>
         </div>
       </div>
@@ -113,14 +146,6 @@ export function CarePlanCards({ compact = false, showEligibleCredit = false, hom
             </div>
             {plan.id === "progress" && (
               <p className="care-plan-equivalent">Equivalent to ₹{plan.monthlyEquivalent.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} per month</p>
-            )}
-            {showEligibleCredit && (
-              <div className="care-plan-credit" aria-label={`${plan.name} simulated credit calculation`}>
-                <span><small>Total program price</small><b>₹{plan.price.toLocaleString("en-IN")}</b></span>
-                <span><small>Eligible consultation credit</small><b>-₹{initialConsultation.price.toLocaleString("en-IN")}</b></span>
-                <span className="care-plan-balance"><small>Remaining balance</small><strong>₹{getEligibleBalance(plan).toLocaleString("en-IN")}</strong></span>
-                <p>Simulation only. Credit requires a verified completed consultation and an unused, eligible billing record.</p>
-              </div>
             )}
             {!compact && (
               <ul className="care-plan-inclusions">
@@ -146,23 +171,31 @@ export function CarePlanCards({ compact = false, showEligibleCredit = false, hom
 
 export function PatientJourneyChoice() {
   return (
-    <section className="section patient-journeys" aria-labelledby="patient-journeys-title">
+    <section id="getting-started" className="section patient-journeys patient-pathways" aria-labelledby="patient-journeys-title">
       <div className="section-shell">
-        <div className="patient-journey-heading">
-          <div><p className="eyebrow">Choose your starting point</p><h2 id="patient-journeys-title">Two needs. Two clear pathways.</h2></div>
-          <p className="lede">Whether you need a clinical assessment or already hold a prescription, you can start with us today and be guided to the right service from the very first step.</p>
+        <div className="patient-pathways-intro">
+          <p className="eyebrow">Nest Metabolic · Getting Started</p>
+          <h2 id="patient-journeys-title">Not sure where to begin?</h2>
+          <p className="lede">Start with a GLP-1-focused pharmacist review, speak directly with a qualified doctor, or get support if you already have a prescription.</p>
         </div>
-        <div className="patient-journey-grid">
-          <article className="patient-journey-card care-journey">
-            <span className="patient-journey-index"><Leaf size={16} aria-hidden="true" />Care journey</span>
-            <div><h3>I want clinically guided metabolic care</h3><p>Begin with preliminary information, then book the standalone ₹999 Initial Metabolic Assessment before deciding about continuing care.</p></div>
-            <Link className="button primary" href="/initial-consultation">View Initial Assessment <ArrowRight size={17} /></Link>
-          </article>
-          <article className="patient-journey-card prescription-journey">
-            <span className="patient-journey-index"><FileText size={16} aria-hidden="true" />Existing prescription</span>
-            <div><h3>I already have a prescription</h3><p>Explore the independent pharmacy-review pathway without purchasing a Nest care membership.</p></div>
-            <Link className="button secondary" href="/prescription-assistance">Explore Prescription Assistance <ArrowRight size={17} /></Link>
-          </article>
+        <div className="patient-pathways-grid">
+          {patientPathways.map((pathway) => {
+            const Icon = pathway.icon;
+            return (
+              <article className={`patient-pathway-card patient-pathway-card--${pathway.tone}`} key={pathway.id}>
+                <span className="patient-pathway-icon" aria-hidden="true"><Icon size={34} strokeWidth={1.7} /></span>
+                <div className="patient-pathway-copy">
+                  <h3>{pathway.title}</h3>
+                  {"price" in pathway ? <strong className="patient-pathway-price">{pathway.price}</strong> : null}
+                  <p>{pathway.description}</p>
+                  {"supportingText" in pathway ? <small>{pathway.supportingText}</small> : null}
+                </div>
+                <Link className="button patient-pathway-cta" href={pathway.href}>
+                  <span>{pathway.cta}</span><ArrowRight size={18} aria-hidden="true" />
+                </Link>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -65,8 +65,8 @@ export function NavLinks({ mobile = false, onNavigate }: { mobile?: boolean; onN
 
 export function PrimaryButton({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <Link className="header-cta" href="/initial-consultation" onClick={onNavigate}>
-      Book Assessment
+    <Link className="header-cta" href="/#getting-started" onClick={onNavigate}>
+      Get Started
     </Link>
   );
 }
@@ -95,7 +95,7 @@ export function MobileMenu() {
         </nav>
         <div className="header-drawer-actions">
           <SheetClose asChild>
-            <Link className="header-signin header-signin-mobile" href="/portal/dashboard">
+            <Link className="header-signin header-signin-mobile" href="/portal">
               Sign In
             </Link>
           </SheetClose>
@@ -108,6 +108,9 @@ export function MobileMenu() {
 
 export function Header() {
   const pathname = usePathname();
+
+  if (pathname.startsWith("/portal")) return null;
+  if (pathname === "/glp1-review") return null;
 
   if (pathname === "/assessment") {
     return <header className="assessment-header">
@@ -126,7 +129,7 @@ export function Header() {
           <NavLinks />
         </nav>
         <div className="header-actions">
-          <Link className="header-signin" href="/portal/dashboard">
+          <Link className="header-signin" href="/portal">
             Sign In
           </Link>
           <PrimaryButton />

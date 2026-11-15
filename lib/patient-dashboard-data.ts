@@ -29,7 +29,7 @@ export const patientProfiles: Record<PatientProfileId, PatientProfile> = {
     id: "consultation", shortLabel: "Consultation", label: "Initial consultation only",
     plan: "Initial Metabolic Assessment", status: "Assessment episode open",
     summary: "Your appointment is complete. Fictional laboratory results are awaiting the treating doctor's review.",
-    credit: "Pending", creditNote: "Credit begins only after approved assessment completion",
+    credit: "Not approved", creditNote: "No membership credit is assumed for the ₹499 consultation",
     nextAppointment: null,
     metrics: [
       { value: "Complete", label: "Appointment", note: "Sample record" },
@@ -55,7 +55,7 @@ export const patientProfiles: Record<PatientProfileId, PatientProfile> = {
     id: "start", shortLabel: "Nest Start", label: "Nest Start patient",
     plan: "Nest Start", status: "One-month program active",
     summary: "Your care team has mapped the first month of coordinated support.",
-    credit: "Applied", creditNote: "Initial ₹999 consultation counted toward membership",
+    credit: "Not applied", creditNote: "Membership shown at full price; legacy credit policy is unresolved",
     nextAppointment: { day: "18", month: "OCT", time: "10:30 AM", title: "Dietitian consultation", clinician: "Care team demo" },
     metrics: [
       { value: "1 of 1", label: "Doctor consultation", note: "Included and counted" },
@@ -81,7 +81,7 @@ export const patientProfiles: Record<PatientProfileId, PatientProfile> = {
     id: "progress", shortLabel: "Nest Progress", label: "Nest Progress patient",
     plan: "Nest Progress", status: "Three-month program active",
     summary: "Your twelve-week care timeline is active with coordinated reviews.",
-    credit: "Applied", creditNote: "Initial consultation counted, two doctor consultations remain",
+    credit: "Not applied", creditNote: "Membership shown at full price; consultations follow the active plan allowance",
     nextAppointment: { day: "21", month: "OCT", time: "4:00 PM", title: "Doctor consultation", clinician: "Care team demo" },
     metrics: [
       { value: "2", label: "Doctor consultations", note: "Remaining" },
@@ -107,7 +107,7 @@ export const patientProfiles: Record<PatientProfileId, PatientProfile> = {
     id: "prescription", shortLabel: "Prescription", label: "Prescription assistance only",
     plan: "Prescription assistance", status: "Independent pharmacy review",
     summary: "Track a permitted request without a Nest membership or initial consultation.",
-    credit: "Not required", creditNote: "No membership or ₹999 consultation requirement",
+    credit: "Not required", creditNote: "No membership or ₹499 consultation requirement",
     nextAppointment: { day: "19", month: "OCT", time: "11:45 AM", title: "Pharmacist follow-up", clinician: "Independent pharmacy demo" },
     metrics: [
       { value: "Submitted", label: "Request", note: "DEMO-RX-1042" },

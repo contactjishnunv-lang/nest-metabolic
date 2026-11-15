@@ -46,7 +46,7 @@ export function AssessmentEpisodeDemo() {
       <div className="clinician-outcome-grid">{outcomes.map(({ id, label, icon: Icon }) => <button key={id} type="button" className={outcome === id ? "is-active" : ""} aria-pressed={outcome === id} onClick={() => chooseOutcome(id)}><Icon/><span>{label}</span></button>)}</div>
       <details className="clinician-capabilities"><summary><ShieldCheck/> Authorized clinician capabilities</summary><div>
         <article><h3>Investigation and review</h3><p>View authorized reports, request specific investigations, ask for clarification and document whether further tests are needed.</p></article>
-        <article><h3>Clinical responsibility</h3><p>Complete the limited review, arrange another consultation, record referral, escalate urgent findings and close the assessment when appropriate.</p></article>
+        <article><h3>Clinical responsibility</h3><p>Arrange any appropriate follow-up, record referral, escalate urgent findings and close the assessment when appropriate.</p></article>
       </div><small>Production permissions must be enforced on the backend with verified professional identity and complete audit logs.</small></details>
     </section>
 
@@ -57,11 +57,11 @@ export function AssessmentEpisodeDemo() {
       <div className="results-progress" aria-live="polite">
         <ol>{stages.map((item, index) => <li key={item.id} className={index === stageIndex ? "is-current" : index < stageIndex ? "is-complete" : ""}><span>{index < stageIndex ? <Check/> : index + 1}</span><b>{item.label}</b></li>)}</ol>
         <div className="results-next-action">
-          {stage === "request" && <><Clock3/><div><b>Laboratory decision pending</b><p>The fictional clinician request is ready. Laboratory charges remain separate from the ₹999 assessment.</p></div><button type="button" disabled>Awaiting choice</button></>}
+          {stage === "request" && <><Clock3/><div><b>Laboratory decision pending</b><p>The fictional clinician request is ready. Laboratory charges remain separate from the ₹499 assessment.</p></div><button type="button" disabled>Awaiting choice</button></>}
           {stage === "awaiting" && <><FlaskConical/><div><b>Complete the requested tests</b><p>No report is stored here. Continue only to preview the future submission state.</p></div><button type="button" onClick={() => setStage("submitted")}>Preview results submitted</button></>}
           {stage === "submitted" && <><FileCheck2/><div><b>Awaiting the treating doctor&apos;s review</b><p>Administrative staff may check readability, but they do not interpret results.</p></div><button type="button" onClick={() => setStage("review")}>Preview doctor review</button></>}
-          {stage === "review" && <><Stethoscope/><div><b>Limited results review in progress</b><p>One clinically appropriate review of tests requested at the initial consultation is represented within the ₹999 service. It is not another full consultation.</p></div><button type="button" onClick={() => setStage("completed")}>Preview assessment completion</button></>}
-          {stage === "completed" && <><Check/><div><b>Assessment episode completed</b><p>A fictional ₹999 membership credit may now become eligible. Membership remains optional and medication is not guaranteed.</p></div><Link href="/post-consultation#membership">Review choices <ArrowRight/></Link></>}
+          {stage === "review" && <><Stethoscope/><div><b>Follow-up scope requires confirmation</b><p>The former limited results-review policy has not been transferred to the ₹499 consultation. Any follow-up must use an approved clinical and commercial policy.</p></div><button type="button" onClick={() => setStage("completed")}>Preview assessment completion</button></>}
+          {stage === "completed" && <><Check/><div><b>Assessment episode completed</b><p>No membership credit is created in this demonstration. Membership remains optional and medication is not guaranteed.</p></div><Link href="/post-consultation#membership">Review choices <ArrowRight/></Link></>}
         </div>
       </div>
     </section>}

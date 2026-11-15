@@ -27,7 +27,7 @@ function EditorialHero() {
         <div className="how-hero-copy reveal">
           <p className="eyebrow">How Nest works</p>
           <h1 id="how-hero-title">Start with understanding. Progress with medical guidance.</h1>
-          <p className="lede">A clear ₹999 assessment journey that accepts existing reports, supports patients without reports and keeps testing clinician-directed.</p>
+          <p className="lede">A clear ₹499 assessment journey that accepts existing reports, supports patients without reports and keeps testing clinician-directed.</p>
           <div className="button-row">
             <Link className="button primary" href="/assessment">Check My Eligibility <ArrowRight size={17} /></Link>
             <Link className="button secondary" href="/glp1-care">Learn About GLP-1 Care</Link>

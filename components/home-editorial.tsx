@@ -6,6 +6,7 @@ import {
   Beaker,
   ClipboardCheck,
   HeartHandshake,
+  Info,
   ShieldCheck,
   Stethoscope,
 } from "lucide-react";
@@ -70,6 +71,11 @@ export function CarePathSection() {
             </article>
           ))}
         </div>
+        <aside className="patient-pathways-disclosure" aria-label="Clinical service information">
+          <Info size={25} aria-hidden="true" />
+          <p>The ₹99 GLP-1 pharmacist review provides medication-related information and preparation for a medical consultation. It does not determine treatment eligibility, provide a prescription or guarantee access to medication. Doctor consultations and prescription assistance are independent pathways.</p>
+          <small>Public GLP-1-focused marketing copy requires Indian healthcare regulatory review before production publication.</small>
+        </aside>
       </div>
     </section>
   );

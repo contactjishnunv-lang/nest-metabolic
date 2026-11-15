@@ -1,4 +1,38 @@
-# vinext-starter
+# Nest Metabolic
+
+## Nest Metabolic local setup
+
+Use Node.js 22.13 or newer and pnpm 11.25.0 (declared in `package.json`).
+This checkout uses `pnpm-lock.yaml`; use pnpm consistently to preserve the
+installed dependency links.
+
+Clone `https://github.com/contactjishnunv-lang/nest-metabolic.git`, then copy
+`.env.example` to `.env.local` and fill in the Supabase public configuration.
+Request those values from the project owner; do not commit real environment files.
+
+```powershell
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Verification commands:
+
+```powershell
+pnpm typecheck
+pnpm lint
+pnpm build
+pnpm build:next
+node scripts/verify-bmi.mjs
+node scripts/verify-medicine-costs.mjs
+```
+
+`pnpm build` checks the original Vinext runtime. `pnpm build:next` checks
+the Next.js production build configured for Vercel and needs network access
+to fetch the Google Fonts used in `app/layout.tsx`. `pnpm typecheck`
+regenerates Next.js route types before checking TypeScript.
+
+The starter documentation below also describes its original npm-based setup.
+For this checkout, follow the pnpm commands above.
 
 A clean full-stack starter running on [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and Drizzle support.
 

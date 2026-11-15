@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Activity, Apple, Bell, CalendarDays, ChartNoAxesCombined, Check, ChevronRight,
   CircleDollarSign, ClipboardList, CreditCard, Dumbbell, FileText, HeartHandshake, LayoutDashboard,
@@ -27,6 +28,14 @@ const navItems = [
   ["billing", "Billing and Credits", WalletCards], ["messages", "Messages", MessageSquare],
   ["settings", "Settings", Settings],
 ] as const;
+
+const navGroups: Array<{ label: string; items: typeof navItems[number][] }> = [
+  { label: "Home", items: navItems.filter(([id]) => id === "overview") },
+  { label: "My care", items: navItems.filter(([id]) => ["initial-assessment", "investigations", "lab-reports", "appointments", "care-plan", "progress"].includes(id)) },
+  { label: "Pharmacy", items: navItems.filter(([id]) => ["prescriptions", "pharmacy-quote", "expenses"].includes(id)) },
+  { label: "Support", items: navItems.filter(([id]) => ["nutrition", "fitness", "pharmacist", "messages"].includes(id)) },
+  { label: "Account", items: navItems.filter(([id]) => ["billing", "settings"].includes(id)) },
+];
 
 const viewCopy: Record<Exclude<ViewId, "overview">, { title: string; intro: string }> = {
   "initial-assessment": { title: "My Initial Assessment", intro: "Appointment and assessment episode statuses remain separate so your next clinical step stays clear." },
@@ -75,12 +84,14 @@ export function PatientDashboard({ status = "ready" }: { status?: DashboardStatu
     </header>
 
     <aside id="patient-navigation" className={`${styles.sidebar} ${mobileNavOpen ? styles.sidebarOpen : ""}`}>
-      <Wordmark className={styles.brand} />
-      <p className={styles.navLabel}>Patient portal</p>
+      <div className={styles.desktopBrand}><span aria-hidden="true">N</span><Wordmark className={styles.brand} /></div>
       <nav aria-label="Patient portal navigation">
-        {navItems.map(([id, label, Icon]) => <button key={id} type="button" className={view === id ? styles.activeNav : ""} aria-current={view === id ? "page" : undefined} onClick={() => chooseView(id)}>
-          <Icon aria-hidden="true" /><span>{label}</span>{id === "messages" && <em>1</em>}
-        </button>)}
+        {navGroups.map((group) => <div className={styles.navGroup} key={group.label}>
+          <p className={styles.navLabel}>{group.label}</p>
+          {group.items.map(([id, label, Icon]) => <button key={id} type="button" title={label} className={view === id ? styles.activeNav : ""} aria-current={view === id ? "page" : undefined} onClick={() => chooseView(id)}>
+            <Icon aria-hidden="true" /><span>{label}</span>{id === "messages" && <em>1</em>}
+          </button>)}
+        </div>)}
       </nav>
       <div className={styles.sidebarHelp}><ShieldCheck /><div><b>Need help?</b><p>Use emergency services for urgent symptoms.</p><Link href="/safety">Safety guidance</Link></div></div>
       <Link className={styles.backToSite} href="/">Back to Nest website</Link>
@@ -110,9 +121,18 @@ export function PatientDashboard({ status = "ready" }: { status?: DashboardStatu
 function Overview({ profile, onNavigate }: { profile: PatientProfile; onNavigate: (view: ViewId) => void }) {
   return <div className={styles.overview}>
     <section className={styles.planHero}>
-      <div><span>{profile.status}</span><h2>{profile.plan}</h2><p>{profile.summary}</p></div>
-      <button type="button" onClick={() => onNavigate(profile.id === "prescription" ? "prescriptions" : "care-plan")}>View details <ChevronRight /></button>
-      <div className={styles.creditLine}><CreditCard /><span><small>Consultation credit</small><b>{profile.credit}</b><em>{profile.creditNote}</em></span></div>
+      <Image className={styles.heroImage} src="/patient-dashboard-hero-v1.png" alt="A fictional patient reviewing her care plan on a tablet at home" fill priority sizes="(max-width: 700px) 100vw, (max-width: 1180px) 70vw, 52vw" />
+      <div className={styles.heroShade} />
+      <div className={styles.heroCopy}><span>{profile.status}</span><h2>{profile.plan}</h2><p>{profile.summary}</p>
+        <button type="button" onClick={() => onNavigate(profile.id === "prescription" ? "prescriptions" : "care-plan")}>View care details <ChevronRight /></button>
+      </div>
+    </section>
+
+    <section className={styles.clinicalStatus} aria-labelledby="clinical-status-title">
+      <div className={styles.statusHeading}><span><ShieldCheck /></span><div><small>Clinical status</small><h2 id="clinical-status-title">{profile.status}</h2></div></div>
+      <p>{profile.summary}</p>
+      <div className={styles.statusSteps}>{profile.metrics.slice(0, 3).map((metric, index) => <div key={metric.label} className={index === 0 ? styles.currentStep : ""}><span>{index + 1}</span><p><b>{metric.label}</b><small>{metric.value} · {metric.note}</small></p></div>)}</div>
+      <button type="button" onClick={() => onNavigate(profile.id === "consultation" ? "initial-assessment" : "care-plan")}>Review status <ChevronRight /></button>
     </section>
 
     <section className={styles.metricGrid} aria-label="Care summary">
@@ -129,6 +149,8 @@ function Overview({ profile, onNavigate }: { profile: PatientProfile; onNavigate
       </div> : <EmptyProgress onNavigate={() => onNavigate("progress")} />}
     </section>
 
+    <section className={styles.creditPanel}><div><CreditCard /><span><small>Consultation credit</small><b>{profile.credit}</b></span></div><p>{profile.creditNote}</p><button type="button" onClick={() => onNavigate("billing")}>View billing <ChevronRight /></button></section>
+
     <section className={styles.servicesPanel}><div className={styles.panelHeading}><div><h2>{profile.id === "prescription" ? "Request pathway" : "Your care schedule"}</h2><p>Fictional service status for interface demonstration.</p></div></div>
       <div className={styles.serviceList}>{profile.services.map((service) => <button type="button" key={service.title} onClick={() => onNavigate(profile.id === "prescription" ? "prescriptions" : service.title.toLowerCase().includes("invest") ? "investigations" : service.title.toLowerCase().includes("lab report") ? "lab-reports" : service.title.toLowerCase().includes("fitness") ? "fitness" : service.title.toLowerCase().includes("diet") ? "nutrition" : service.title.toLowerCase().includes("pharmac") ? "pharmacist" : "care-plan")}><span><b>{service.title}</b><small>{service.detail}</small></span><em>{service.state}</em><ChevronRight /></button>)}</div>
     </section>
@@ -143,10 +165,10 @@ function DetailView({ view, profile }: { view: Exclude<ViewId, "overview">; prof
       { title: "Existing reports", detail: profile.id === "consultation" ? "Two fictional examples listed" : "Reviewed during assessment", state: "Recorded" },
       { title: "New investigations", detail: profile.id === "consultation" ? "Specific fictional request issued by clinician" : "No open request", state: profile.id === "consultation" ? "Requested" : "Complete" },
       { title: "Laboratory choice", detail: profile.id === "consultation" ? "Patient selected own suitable laboratory" : "Assessment record", state: profile.id === "consultation" ? "Own laboratory" : "Complete" },
-      { title: "Results review", detail: profile.id === "consultation" ? "Awaiting the treating doctor's limited review" : "Appropriate review completed", state: profile.id === "consultation" ? "Review pending" : "Reviewed" },
+      { title: "Follow-up scope", detail: profile.id === "consultation" ? "Any results review requires an approved separate policy" : "Follow the active care plan", state: profile.id === "consultation" ? "Policy pending" : "Plan specific" },
       { title: "Further consultation", detail: profile.id === "consultation" ? "Not determined until clinician review" : "Follow the active care plan", state: "Clinician decision" },
       { title: "Assessment episode", detail: profile.id === "consultation" ? "Appointment complete; clinical episode remains open" : "Appropriately completed before plan activation", state: profile.id === "consultation" ? "Awaiting doctor review" : "Completed" },
-      { title: "Membership credit", detail: profile.id === "consultation" ? "The proposed 14-day period has not started while this episode remains open" : "Eligibility depends on the verified completion record", state: profile.id === "consultation" ? "Not started" : "Check record" },
+      { title: "Membership credit", detail: "No credit is assumed. The former ₹999 arrangement remains under founder review.", state: "Not approved" },
     ];
     if (view === "investigations") return profile.id === "prescription" ? [] : profile.id === "consultation" ? [
       { title: "Investigation request", detail: `${fictionalInvestigationSnapshot.requestedItems} fictional items requested by the treating clinician`, state: "Clinician requested" },
@@ -175,12 +197,12 @@ function DetailView({ view, profile }: { view: Exclude<ViewId, "overview">; prof
     if (view === "expenses") return [
       { title: "Medicine Cost Summary", detail: "No verified licensed-pharmacy quote is connected", state: "Not available" },
       { title: "Laboratory Cost Summary", detail: profile.id === "consultation" ? "Testing, if clinically directed, is billed independently by the selected laboratory" : "No verified laboratory invoice is connected", state: "Separate expense" },
-      { title: "Combined Care Expense", detail: "A production total would combine the full Nest program price with authorized external invoices without counting the ₹999 assessment twice", state: "Calculation gated" },
+      { title: "Combined Care Expense", detail: "A production total would combine the full Nest program price with authorized external invoices without counting the ₹499 assessment twice", state: "Calculation gated" },
     ];
     if (view === "nutrition") return profile.services.filter((item) => item.title.toLowerCase().includes("diet"));
     if (view === "fitness") return profile.services.filter((item) => item.title.toLowerCase().includes("fitness"));
     if (view === "pharmacist") return profile.services.filter((item) => item.title.toLowerCase().includes("pharmac"));
-    if (view === "billing") return [{ title: "Assessment credit", detail: profile.creditNote, state: profile.credit }, { title: "Eligible plans", detail: "Nest Start and Nest Progress only", state: "Policy preview" }, { title: "Current balance", detail: "No verified payment data is connected.", state: "Demo only" }];
+    if (view === "billing") return [{ title: "Assessment credit", detail: profile.creditNote, state: profile.credit }, { title: "Membership prices", detail: "Nest Start ₹3,999 and Nest Progress ₹10,999. No credit assumed.", state: "Full price" }, { title: "Current balance", detail: "No verified payment data is connected.", state: "Demo only" }];
     if (view === "messages") return [];
     return [{ title: "Communication preferences", detail: "Email and portal notifications", state: "Not connected" }, { title: "Privacy controls", detail: "Account access and consent settings", state: "Not connected" }];
   }, [profile, view]);

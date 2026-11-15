@@ -32,7 +32,7 @@ export default function HomepageCandidatePage() {
       <div className={styles.heroContent}>
         <p className={styles.eyebrow}>Doctor-led metabolic care</p>
         <h1>A calmer way to begin metabolic care.</h1>
-        <p>Start with a standalone ₹999 Initial Metabolic Assessment. Understand your options before deciding whether continuing care is right for you.</p>
+        <p>Start with a standalone ₹499 Initial Metabolic Assessment. Understand your options before deciding whether continuing care is right for you.</p>
         <div className={styles.actions}><Link className={styles.primary} href="/initial-consultation">View Initial Assessment <ArrowRight size={17}/></Link><Link className={styles.secondary} href="/how-it-works">See how care works</Link></div>
         <div className={styles.heroFoot}><LockKeyhole size={15}/><span>Private screening</span><i/><ShieldCheck size={15}/><span>Independent clinical judgement</span></div>
       </div>
@@ -46,7 +46,7 @@ export default function HomepageCandidatePage() {
     <section className={styles.pathways}>
       <div className={styles.sectionIntro}><p className={styles.eyebrow}>Choose the right first step</p><h2>Start from where you are.</h2><p>Two distinct routes keep assessment separate from prescription support.</p></div>
       <div className={styles.pathGrid}>
-        <article className={styles.mainPath}><span>New to Nest</span><h3>Begin with a clinical assessment.</h3><p>Share your goals, history, current medicines and existing reports. A clinician determines what, if anything, should happen next.</p><div className={styles.price}><b>₹999</b><small>Standalone assessment</small></div><Link href="/initial-consultation">Explore the assessment <ArrowRight size={16}/></Link></article>
+        <article className={styles.mainPath}><span>New to Nest</span><h3>Begin with a clinical assessment.</h3><p>Share your goals, history, current medicines and existing reports. A clinician determines what, if anything, should happen next.</p><div className={styles.price}><b>₹499</b><small>Standalone assessment</small></div><Link href="/initial-consultation">Explore the assessment <ArrowRight size={16}/></Link></article>
         <article className={styles.altPath}><span>Already have a prescription</span><h3>Use the assistance pathway.</h3><p>Request help with an existing, valid prescription without repeating the initial Nest assessment route.</p><Link href="/prescription-assistance">View prescription assistance <ArrowRight size={16}/></Link></article>
       </div>
     </section>
@@ -88,7 +88,7 @@ export default function HomepageCandidatePage() {
     </section>
 
     <section className={styles.pricing}>
-      <div className={styles.sectionIntro}><p className={styles.eyebrow}>Transparent care plans</p><h2>Assess first. Continue only if care fits.</h2><p>Begin with the standalone ₹999 assessment, then choose whether ongoing coordinated care is right for you.</p></div>
+      <div className={styles.sectionIntro}><p className={styles.eyebrow}>Transparent care plans</p><h2>Assess first. Continue only if care fits.</h2><p>Begin with the standalone ₹499 assessment, then choose whether ongoing coordinated care is right for you.</p></div>
       <CarePlanCards compact/>
       <Link className={styles.inlineLink} href="/pricing">Compare plan details <ArrowRight size={16}/></Link>
     </section>
@@ -96,7 +96,7 @@ export default function HomepageCandidatePage() {
     <section className={styles.faq}><div className={styles.sectionIntro}><p className={styles.eyebrow}>Questions, answered</p><h2>Clarity before you begin.</h2></div><FAQAccordion items={faqs}/></section>
 
     <section className={styles.final}>
-      <div><p className={styles.eyebrow}>Begin with understanding</p><h2>Your first step is an assessment, not a promise.</h2><p>A standalone ₹999 service, with no obligation to join continuing care.</p><Link className={styles.primary} href="/initial-consultation">View Initial Assessment <ArrowRight size={17}/></Link></div>
+      <div><p className={styles.eyebrow}>Begin with understanding</p><h2>Your first step is an assessment, not a promise.</h2><p>A standalone ₹499 service, with no obligation to join continuing care.</p><Link className={styles.primary} href="/initial-consultation">View Initial Assessment <ArrowRight size={17}/></Link></div>
       <div className={styles.finalPoints}><span><LockKeyhole/>Private screening</span><span><Stethoscope/>Independent clinical judgement</span><span><ShieldCheck/>No treatment guaranteed</span></div>
     </section>
   </div>;

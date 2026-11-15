@@ -41,16 +41,16 @@ export default function Page() {
           <div className="pricing-step-label">Begin here</div>
           <div><p className="eyebrow">Initial Metabolic Assessment</p><h2 id="initial-consultation-title">A genuine standalone medical service.</h2><p>Review your history, current medicines, available reports and metabolic-health needs with an appropriately registered medical practitioner.</p></div>
           <div className="pricing-consultation-price"><strong>₹{initialConsultation.price}</strong><span>One time</span></div>
-          <ul><li><Check/>Initial doctor consultation</li><li><Check/>One limited review of clinician-directed results where applicable</li><li><Check/>No membership obligation or treatment guarantee</li></ul>
+          <ul><li><Check/>Initial doctor consultation</li><li><Check/>Independent clinical assessment and next-step guidance</li><li><Check/>No membership obligation or treatment guarantee</li></ul>
           <Link className="button primary" href="/initial-consultation">View Assessment <ArrowRight size={17}/></Link>
         </article>
         <div className="pricing-credit-explainer">
           <span><ReceiptIndianRupee/></span>
-          <h3>How the proposed membership credit works</h3>
-          <p>After the qualifying assessment episode is completed, an eligible ₹999 credit may be applied once to Nest Start or Nest Progress within the proposed 14-day window.</p>
-          <p>The initial doctor consultation counts toward the plan&apos;s included doctor-consultation allowance. The limited results review does not count as another full consultation.</p>
-          <p>The continuing-care period begins on the agreed membership service start date, so an earlier consultation does not silently shorten paid support.</p>
-          <small>Commercial, invoicing, GST, refund and credit mechanics remain subject to legal, accounting and operational approval.</small>
+          <h3>Legacy policies are under review</h3>
+          <p>The former ₹999 service referenced a membership credit and a limited results review. Those policies have not been transferred automatically to the ₹499 doctor consultation.</p>
+          <p>No credit, discount or included results-review service should be assumed unless the founder, clinical, legal and accounting teams approve and publish a new policy.</p>
+          <p>The ₹99 pharmacist review is always separate and is never credited toward this consultation or a care membership.</p>
+          <small>Pricing is visible for planning. Unapproved legacy benefits are not included in the calculations below.</small>
         </div>
       </div>
     </section>
@@ -63,9 +63,9 @@ export default function Page() {
       <div className="section-shell pricing-plans-shell">
         <div className="pricing-section-heading">
           <div><p className="eyebrow">Optional continuing care</p><h2 id="care-plans-title">Choose a support period after consultation.</h2></div>
-          <p className="lede">Full program prices remain visible. The breakdowns below demonstrate the balance after a verified eligible consultation credit.</p>
+          <p className="lede">Full program prices remain visible. No consultation or pharmacist-review credit is assumed.</p>
         </div>
-        <CarePlanCards showEligibleCredit pricingShowcase />
+        <CarePlanCards pricingShowcase />
       </div>
     </section>
 

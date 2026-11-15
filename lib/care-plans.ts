@@ -13,22 +13,13 @@ export type CarePlan = {
 };
 
 export const initialConsultation = {
-  price: 999,
-  creditWindowDays: 14,
+  price: 499,
   name: "Initial Metabolic Assessment",
+  legacyPolicyReview: {
+    membershipCredit: "pending-founder-approval",
+    limitedResultsReview: "pending-founder-and-clinical-approval",
+  },
 } as const;
-
-export type ConsultationCredit = {
-  amount: number;
-  consultationCompleted: boolean;
-  status: "eligible" | "expired" | "redeemed" | "cancelled";
-};
-
-export const simulatedEligibleCredit: ConsultationCredit = {
-  amount: initialConsultation.price,
-  consultationCompleted: true,
-  status: "eligible",
-};
 
 export const carePlans: CarePlan[] = [
   {
@@ -80,20 +71,3 @@ export function getCarePlan(id?: string) {
   return carePlans.find((plan) => plan.id === id);
 }
 
-export function getEligibleBalance(plan: CarePlan) {
-  return getMembershipQuote(plan, simulatedEligibleCredit).balanceDue;
-}
-
-export function getMembershipQuote(plan: CarePlan, credit: ConsultationCredit) {
-  const canApply = credit.consultationCompleted && credit.status === "eligible";
-  const creditApplied = canApply ? Math.min(plan.price, Math.max(0, credit.amount)) : 0;
-  return {
-    totalProgramPrice: plan.price,
-    creditApplied,
-    balanceDue: Math.max(0, plan.price - creditApplied),
-    initialConsultationCounted: canApply,
-    remainingDoctorConsultations: canApply
-      ? plan.remainingDoctorConsultationsAfterInitial
-      : plan.totalDoctorConsultations,
-  } as const;
-}

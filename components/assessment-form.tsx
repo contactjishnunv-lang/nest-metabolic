@@ -25,6 +25,10 @@ export function AssessmentForm({ initialPlan, consultationMode = false }: { init
     setData(current => ({...current,[key]:value}));
     if(error) setError("");
   };
+  const setReportPreparation = (next: LabReportPreparation) => {
+    setReports(next);
+    if(error) setError("");
+  };
   const valid = () => {
     const required:(keyof FormData)[][] = [["age","sex","height","weight"],["goal","concerns"],["history","medications"],[],["diet","activity","sleep"],[],[],[]];
     if(required[step].some(key => !data[key])){setError("Please complete each field before continuing.");return false;}
@@ -36,7 +40,7 @@ export function AssessmentForm({ initialPlan, consultationMode = false }: { init
       const bmiResult = getBmiResult(data.age,data.height,data.weight);
       if(bmiResult.state==="invalid"){setError(bmiResult.message);return false;}
     }
-    if(step===5&&!reports.choice){setError("Choose the option that best describes your laboratory reports.");return false;}
+    if(step===5&&!reports.choice){setError("First choose whether you already have laboratory reports.");return false;}
     setError("");return true;
   };
   const next = () => {
@@ -75,9 +79,9 @@ export function AssessmentForm({ initialPlan, consultationMode = false }: { init
       { value:"Not applicable / prefer to discuss", description:"I would prefer to discuss this privately.", icon:CircleHelp },
     ])}</div></div>,
     <div key="lifestyle"><h1>Your day-to-day pattern.</h1><p className="lede">This helps make future guidance more relevant to your life in India.</p><div className="field-grid"><div className="field"><label htmlFor="diet">Food pattern</label><select id="diet" value={data.diet} onChange={event=>set("diet",event.target.value)}><option value="">Select</option>{["Vegetarian","Non-vegetarian","Vegan","Mixed diet","Other / prefer to discuss"].map(item=><option key={item}>{item}</option>)}</select></div><div className="field"><label htmlFor="activity">Usual activity</label><select id="activity" value={data.activity} onChange={event=>set("activity",event.target.value)}><option value="">Select</option>{["Mostly seated","Light activity","Moderate activity","High activity"].map(item=><option key={item}>{item}</option>)}</select></div><div className="field"><label htmlFor="sleep">Typical sleep</label><select id="sleep" value={data.sleep} onChange={event=>set("sleep",event.target.value)}><option value="">Select</option>{["Under 5 hours","5-6 hours","7-8 hours","Over 8 hours","Varies significantly"].map(item=><option key={item}>{item}</option>)}</select></div></div></div>,
-    <LabReportStep key="reports" value={reports} onChange={setReports}/>,
-    <div key="review"><h1>Review your answers.</h1><p className="lede">You can go back to make changes before continuing from this demo assessment.</p><div className="review-grid">{(Object.keys(data) as (keyof FormData)[]).map(key=><div className="review-row" key={key}><b>{labels[key]}</b><span>{data[key]||"Not provided"}</span></div>)}<div className="review-row"><b>Laboratory reports</b><span>{reports.choice === "have" ? "Available now" : reports.choice === "none" ? "None available" : reports.choice === "later" ? "Will provide later" : reports.choice === "help" ? "Help requested" : "Not provided"}</span></div><div className="review-row"><b>Future laboratory preference</b><span>{reports.laboratoryPathway === "own" ? "Use a qualified laboratory I choose" : reports.laboratoryPathway === "partner" ? "Explore a verified partner when available" : reports.laboratoryPathway === "later" ? "Decide after clinician consultation" : "Not selected"}</span></div></div></div>,
-    <div className="assessment-complete" key="complete"><CheckCircle2 size={54}/><h1>Preliminary screening complete.</h1><p className="lede">This demo has not sent or stored your information. Review the ₹999 Initial Metabolic Assessment and the non-operational booking stages next.</p><div className="assessment-complete-actions"><Link className="button primary" href="/initial-consultation#booking">Review Assessment &amp; Booking <ArrowRight size={17}/></Link><Link className="button secondary" href="/pricing">Explore Care Plans</Link></div><p className="price-disclaimer">No report, appointment, payment, clinical decision or membership credit has been created.</p></div>,
+    <LabReportStep key="reports" value={reports} onChange={setReportPreparation}/>,
+    <div key="review"><h1>Review your answers.</h1><p className="lede">You can go back to make changes before continuing from this demo assessment.</p><div className="review-grid">{(Object.keys(data) as (keyof FormData)[]).map(key=><div className="review-row" key={key}><b>{labels[key]}</b><span>{data[key]||"Not provided"}</span></div>)}<div className="review-row"><b>Laboratory reports</b><span>{reports.choice === "have" ? "Available now" : reports.choice === "none" ? "None available" : "Not provided"}</span></div><div className="review-row"><b>Future laboratory preference</b><span>{reports.laboratoryPathway === "own" ? "Use a qualified laboratory I choose" : reports.laboratoryPathway === "partner" ? "Explore a verified partner when available" : reports.laboratoryPathway === "later" ? "Decide after clinician consultation" : "Not selected"}</span></div></div></div>,
+    <div className="assessment-complete" key="complete"><CheckCircle2 size={54}/><h1>Preliminary screening complete.</h1><p className="lede">This demo has not sent or stored your information. Review the ₹499 Initial Metabolic Assessment and the non-operational booking stages next.</p><div className="assessment-complete-actions"><Link className="button primary" href="/initial-consultation#booking">Review Assessment &amp; Booking <ArrowRight size={17}/></Link><Link className="button secondary" href="/pricing">Explore Care Plans</Link></div><p className="price-disclaimer">No report, appointment, payment, clinical decision or membership credit has been created.</p></div>,
   ];
 
   const progressValue = step===3 ? step+(safetyQuestion+1)/2 : step+1;
@@ -87,7 +91,7 @@ export function AssessmentForm({ initialPlan, consultationMode = false }: { init
   const visualTheme = step===0 ? " is-personal" : step===3 ? (safetyQuestion===0 ? " is-clinical-safety" : " is-reproductive") : [1,4].includes(step) ? " is-warm" : " is-clinical";
 
   return <section className={`section-shell assessment-shell${isWideStep?" is-wide":""}${step===3?" is-safety":""}${visualTheme}`}>
-    {(consultationMode||initialPlan)&&<div className="assessment-plan-context"><span><ShieldCheck size={18}/></span><div><small>{initialPlan?"Care plan interest":"Intended next step"}</small><b>{initialPlan?`${initialPlan.name} at ₹${initialPlan.price.toLocaleString("en-IN")}`:"Initial Metabolic Assessment at ₹999"}</b><p>This context is informational. Screening does not guarantee appointment availability, treatment or create a payment.</p></div></div>}
+    {(consultationMode||initialPlan)&&<div className="assessment-plan-context"><span><ShieldCheck size={18}/></span><div><small>{initialPlan?"Care plan interest":"Intended next step"}</small><b>{initialPlan?`${initialPlan.name} at ₹${initialPlan.price.toLocaleString("en-IN")}`:"Initial Metabolic Assessment at ₹499"}</b><p>This context is informational. Screening does not guarantee appointment availability, treatment or create a payment.</p></div></div>}
     <div className="form-card" ref={top} tabIndex={-1}>
       <div className="assessment-progress-head"><div><small>Metabolic assessment</small><b>{stepLabels[step]}</b></div><span>{step===3?`Step 4 of 8 · Question ${safetyQuestion+1} of 2`:`Step ${Math.min(step+1,8)} of 8 · ${progressPercent}%`}</span></div>
       <div className="progress-bar" role="progressbar" aria-label={`Assessment progress, ${stepLabels[step]}, step ${step+1} of 8`} aria-valuemin={0} aria-valuemax={8} aria-valuenow={progressValue}><span style={{width:`${progressPercent}%`}}/></div>

@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Calculator, Check, FlaskConical, LockKeyhole, PackageCheck, Pill, ReceiptIndianRupee, ShieldCheck, Truck } from "lucide-react";
-import { carePlans, initialConsultation, type CarePlanId } from "@/lib/care-plans";
+import { Calculator, FlaskConical, LockKeyhole, PackageCheck, Pill, ReceiptIndianRupee, ShieldCheck, Truck } from "lucide-react";
+import { carePlans, type CarePlanId } from "@/lib/care-plans";
 import { calculateCareBudget, formatPaise, rupeesToPaise } from "@/lib/medicine-costs";
 
 type CostMode = "none" | "hypothetical" | "verified";
@@ -14,7 +14,6 @@ function safeNumber(value: string) {
 
 export function TotalCareBudgetCalculator() {
   const [planId, setPlanId] = useState<CarePlanId>("start");
-  const [assessmentPaid, setAssessmentPaid] = useState(true);
   const [medicineMode, setMedicineMode] = useState<CostMode>("none");
   const [medicineBudget, setMedicineBudget] = useState("");
   const [laboratoryMode, setLaboratoryMode] = useState<CostMode>("none");
@@ -27,12 +26,12 @@ export function TotalCareBudgetCalculator() {
   const budget = useMemo(() => calculateCareBudget({
     programPricePaise: rupeesToPaise(plan.price),
     programPeriods: periods,
-    qualifyingAssessmentPaid: assessmentPaid,
-    assessmentCreditPaise: rupeesToPaise(initialConsultation.price),
+    qualifyingAssessmentPaid: false,
+    assessmentCreditPaise: 0,
     hypotheticalMedicinePerFourWeeksPaise: medicineMode === "hypothetical" ? rupeesToPaise(safeNumber(medicineBudget)) : 0,
     laboratoryEstimatePaise: laboratoryMode === "hypothetical" ? rupeesToPaise(safeNumber(laboratoryBudget)) : 0,
     deliveryEstimatePaise: deliveryMode === "hypothetical" ? rupeesToPaise(safeNumber(deliveryBudget)) : 0,
-  }), [assessmentPaid, deliveryBudget, deliveryMode, laboratoryBudget, laboratoryMode, medicineBudget, medicineMode, periods, plan.price]);
+  }), [deliveryBudget, deliveryMode, laboratoryBudget, laboratoryMode, medicineBudget, medicineMode, periods, plan.price]);
 
   return <div className="care-budget-calculator">
     <div className="budget-calculator-form">
@@ -46,7 +45,7 @@ export function TotalCareBudgetCalculator() {
         </label>)}
       </fieldset>
 
-      <label className="budget-credit-toggle"><input type="checkbox" checked={assessmentPaid} onChange={(event) => setAssessmentPaid(event.target.checked)}/><span><b>I have paid the qualifying ₹999 assessment</b><small>Applies the proposed credit once. It does not reduce the total program price.</small></span><Check/></label>
+      <p className="budget-credit-toggle"><span><b>No consultation credit assumed</b><small>The former ₹999 credit policy has not been transferred to the ₹499 consultation. The ₹99 pharmacist review is always separate.</small></span></p>
 
       <div className="budget-expense-list">
         <ExpenseControl icon={Pill} title="Medicine expense" description={periods === 3 ? "Enter a hypothetical cost per 4 weeks. The tool holds it constant for three periods only as a budgeting assumption." : "Enter a hypothetical cost for 4 weeks."} mode={medicineMode} setMode={setMedicineMode} value={medicineBudget} setValue={setMedicineBudget}/>
@@ -59,7 +58,6 @@ export function TotalCareBudgetCalculator() {
       <div className="budget-breakdown-heading"><span><Calculator/></span><div><small>Transparent estimate</small><h3>{plan.name}</h3></div></div>
       <dl>
         <div><dt>Total program expense</dt><dd>{formatPaise(budget.programPricePaise)}</dd></div>
-        {assessmentPaid && <div className="is-credit"><dt>Amount already paid</dt><dd>−{formatPaise(budget.amountAlreadyPaidPaise)}</dd></div>}
         <div><dt>Remaining membership balance</dt><dd>{formatPaise(budget.remainingMembershipBalancePaise)}</dd></div>
         <div><dt>Medicine estimate</dt><dd>{formatPaise(budget.medicineEstimatePaise)}</dd></div>
         <div><dt>Laboratory estimate</dt><dd>{formatPaise(budget.laboratoryEstimatePaise)}</dd></div>

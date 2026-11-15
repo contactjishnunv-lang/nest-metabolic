@@ -4,3 +4,5 @@ dist
 .wrangler
 nest-metabolic-site.tar.gz
 node_modules
+artifacts
+.env*
