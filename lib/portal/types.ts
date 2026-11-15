@@ -218,12 +218,14 @@ export type PortalState = {
 export type PortalSession = {
   role: PortalRole;
   user: DemoUser;
+  canSwitchDemoRoles: boolean;
 };
 
 export type PortalSnapshot = Omit<PortalState, "users"> & {
   currentUser: DemoUser;
   visibleUsers: DemoUser[];
   permissions: string[];
+  canSwitchDemoRoles: boolean;
 };
 
 export const roleLabels: Record<PortalRole, string> = {

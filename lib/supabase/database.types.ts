@@ -1,0 +1,908 @@
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
+
+export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "14.18"
+  }
+  public: {
+    Tables: {
+      portal_accounts: {
+        Row: {
+          active: boolean
+          auth_user_id: string
+          can_switch_demo_roles: boolean
+          created_at: string
+          portal_user_id: string
+        }
+        Insert: {
+          active?: boolean
+          auth_user_id: string
+          can_switch_demo_roles?: boolean
+          created_at?: string
+          portal_user_id: string
+        }
+        Update: {
+          active?: boolean
+          auth_user_id?: string
+          can_switch_demo_roles?: boolean
+          created_at?: string
+          portal_user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_accounts_portal_user_id_fkey"
+            columns: ["portal_user_id"]
+            isOneToOne: false
+            referencedRelation: "portal_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portal_appointments: {
+        Row: {
+          data: Json
+          id: string
+          patient_id: string | null
+          position: number
+          professional_id: string | null
+          status: string | null
+          updated_at: string
+        }
+        Insert: {
+          data: Json
+          id: string
+          patient_id?: string | null
+          position?: number
+          professional_id?: string | null
+          status?: string | null
+          updated_at?: string
+        }
+        Update: {
+          data?: Json
+          id?: string
+          patient_id?: string | null
+          position?: number
+          professional_id?: string | null
+          status?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_appointments_patient_id_fk"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "portal_patients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "portal_appointments_professional_id_fk"
+            columns: ["professional_id"]
+            isOneToOne: false
+            referencedRelation: "portal_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portal_assignments: {
+        Row: {
+          data: Json
+          id: string
+          patient_id: string | null
+          position: number
+          professional_id: string | null
+          role: string | null
+          status: string | null
+          updated_at: string
+        }
+        Insert: {
+          data: Json
+          id: string
+          patient_id?: string | null
+          position?: number
+          professional_id?: string | null
+          role?: string | null
+          status?: string | null
+          updated_at?: string
+        }
+        Update: {
+          data?: Json
+          id?: string
+          patient_id?: string | null
+          position?: number
+          professional_id?: string | null
+          role?: string | null
+          status?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_assignments_patient_id_fk"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "portal_patients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "portal_assignments_professional_id_fk"
+            columns: ["professional_id"]
+            isOneToOne: false
+            referencedRelation: "portal_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portal_audit_events: {
+        Row: {
+          actor_id: string | null
+          data: Json
+          id: string
+          position: number
+          updated_at: string
+        }
+        Insert: {
+          actor_id?: string | null
+          data: Json
+          id: string
+          position?: number
+          updated_at?: string
+        }
+        Update: {
+          actor_id?: string | null
+          data?: Json
+          id?: string
+          position?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      portal_consents: {
+        Row: {
+          data: Json
+          id: string
+          patient_id: string | null
+          position: number
+          status: string | null
+          updated_at: string
+        }
+        Insert: {
+          data: Json
+          id: string
+          patient_id?: string | null
+          position?: number
+          status?: string | null
+          updated_at?: string
+        }
+        Update: {
+          data?: Json
+          id?: string
+          patient_id?: string | null
+          position?: number
+          status?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_consents_patient_id_fk"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "portal_patients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portal_consultations: {
+        Row: {
+          appointment_id: string | null
+          data: Json
+          doctor_id: string | null
+          id: string
+          patient_id: string | null
+          position: number
+          status: string | null
+          updated_at: string
+        }
+        Insert: {
+          appointment_id?: string | null
+          data: Json
+          doctor_id?: string | null
+          id: string
+          patient_id?: string | null
+          position?: number
+          status?: string | null
+          updated_at?: string
+        }
+        Update: {
+          appointment_id?: string | null
+          data?: Json
+          doctor_id?: string | null
+          id?: string
+          patient_id?: string | null
+          position?: number
+          status?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_consultations_appointment_id_fk"
+            columns: ["appointment_id"]
+            isOneToOne: false
+            referencedRelation: "portal_appointments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "portal_consultations_doctor_id_fk"
+            columns: ["doctor_id"]
+            isOneToOne: false
+            referencedRelation: "portal_users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "portal_consultations_patient_id_fk"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "portal_patients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portal_fitness_plans: {
+        Row: {
+          data: Json
+          id: string
+          patient_id: string | null
+          position: number
+          status: string | null
+          trainer_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          data: Json
+          id: string
+          patient_id?: string | null
+          position?: number
+          status?: string | null
+          trainer_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          data?: Json
+          id?: string
+          patient_id?: string | null
+          position?: number
+          status?: string | null
+          trainer_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_fitness_plans_patient_id_fk"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "portal_patients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "portal_fitness_plans_trainer_id_fk"
+            columns: ["trainer_id"]
+            isOneToOne: false
+            referencedRelation: "portal_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portal_memberships: {
+        Row: {
+          data: Json
+          id: string
+          patient_id: string | null
+          position: number
+          status: string | null
+          updated_at: string
+        }
+        Insert: {
+          data: Json
+          id: string
+          patient_id?: string | null
+          position?: number
+          status?: string | null
+          updated_at?: string
+        }
+        Update: {
+          data?: Json
+          id?: string
+          patient_id?: string | null
+          position?: number
+          status?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_memberships_patient_id_fk"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "portal_patients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portal_meta: {
+        Row: {
+          id: number
+          is_demo: boolean
+          revision: number
+          updated_at: string
+        }
+        Insert: {
+          id: number
+          is_demo?: boolean
+          revision?: number
+          updated_at?: string
+        }
+        Update: {
+          id?: number
+          is_demo?: boolean
+          revision?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      portal_nutrition_plans: {
+        Row: {
+          data: Json
+          id: string
+          nutritionist_id: string | null
+          patient_id: string | null
+          position: number
+          status: string | null
+          updated_at: string
+        }
+        Insert: {
+          data: Json
+          id: string
+          nutritionist_id?: string | null
+          patient_id?: string | null
+          position?: number
+          status?: string | null
+          updated_at?: string
+        }
+        Update: {
+          data?: Json
+          id?: string
+          nutritionist_id?: string | null
+          patient_id?: string | null
+          position?: number
+          status?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_nutrition_plans_nutritionist_id_fk"
+            columns: ["nutritionist_id"]
+            isOneToOne: false
+            referencedRelation: "portal_users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "portal_nutrition_plans_patient_id_fk"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "portal_patients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portal_patients: {
+        Row: {
+          data: Json
+          id: string
+          name: string | null
+          position: number
+          updated_at: string
+        }
+        Insert: {
+          data: Json
+          id: string
+          name?: string | null
+          position?: number
+          updated_at?: string
+        }
+        Update: {
+          data?: Json
+          id?: string
+          name?: string | null
+          position?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      portal_pharmacist_reviews: {
+        Row: {
+          data: Json
+          id: string
+          patient_id: string | null
+          pharmacist_id: string | null
+          position: number
+          status: string | null
+          updated_at: string
+        }
+        Insert: {
+          data: Json
+          id: string
+          patient_id?: string | null
+          pharmacist_id?: string | null
+          position?: number
+          status?: string | null
+          updated_at?: string
+        }
+        Update: {
+          data?: Json
+          id?: string
+          patient_id?: string | null
+          pharmacist_id?: string | null
+          position?: number
+          status?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_pharmacist_reviews_patient_id_fk"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "portal_patients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "portal_pharmacist_reviews_pharmacist_id_fk"
+            columns: ["pharmacist_id"]
+            isOneToOne: false
+            referencedRelation: "portal_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portal_prescription_requests: {
+        Row: {
+          data: Json
+          id: string
+          patient_id: string | null
+          pharmacy_organization: string | null
+          position: number
+          status: string | null
+          updated_at: string
+        }
+        Insert: {
+          data: Json
+          id: string
+          patient_id?: string | null
+          pharmacy_organization?: string | null
+          position?: number
+          status?: string | null
+          updated_at?: string
+        }
+        Update: {
+          data?: Json
+          id?: string
+          patient_id?: string | null
+          pharmacy_organization?: string | null
+          position?: number
+          status?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_prescription_requests_patient_id_fk"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "portal_patients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portal_questionnaire_submissions: {
+        Row: {
+          data: Json
+          id: string
+          patient_id: string | null
+          position: number
+          updated_at: string
+        }
+        Insert: {
+          data: Json
+          id: string
+          patient_id?: string | null
+          position?: number
+          updated_at?: string
+        }
+        Update: {
+          data?: Json
+          id?: string
+          patient_id?: string | null
+          position?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_questionnaire_submissions_patient_id_fk"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "portal_patients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portal_quotations: {
+        Row: {
+          data: Json
+          id: string
+          position: number
+          request_id: string | null
+          status: string | null
+          updated_at: string
+        }
+        Insert: {
+          data: Json
+          id: string
+          position?: number
+          request_id?: string | null
+          status?: string | null
+          updated_at?: string
+        }
+        Update: {
+          data?: Json
+          id?: string
+          position?: number
+          request_id?: string | null
+          status?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_quotations_request_id_fk"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "portal_prescription_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portal_referrals: {
+        Row: {
+          assigned_to: string | null
+          consultation_id: string | null
+          created_by: string | null
+          data: Json
+          id: string
+          patient_id: string | null
+          position: number
+          status: string | null
+          updated_at: string
+        }
+        Insert: {
+          assigned_to?: string | null
+          consultation_id?: string | null
+          created_by?: string | null
+          data: Json
+          id: string
+          patient_id?: string | null
+          position?: number
+          status?: string | null
+          updated_at?: string
+        }
+        Update: {
+          assigned_to?: string | null
+          consultation_id?: string | null
+          created_by?: string | null
+          data?: Json
+          id?: string
+          patient_id?: string | null
+          position?: number
+          status?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_referrals_assigned_to_fk"
+            columns: ["assigned_to"]
+            isOneToOne: false
+            referencedRelation: "portal_users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "portal_referrals_consultation_id_fk"
+            columns: ["consultation_id"]
+            isOneToOne: false
+            referencedRelation: "portal_consultations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "portal_referrals_created_by_fk"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "portal_users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "portal_referrals_patient_id_fk"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "portal_patients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portal_safety_escalations: {
+        Row: {
+          assigned_doctor_id: string | null
+          data: Json
+          id: string
+          patient_id: string | null
+          position: number
+          raised_by: string | null
+          status: string | null
+          updated_at: string
+        }
+        Insert: {
+          assigned_doctor_id?: string | null
+          data: Json
+          id: string
+          patient_id?: string | null
+          position?: number
+          raised_by?: string | null
+          status?: string | null
+          updated_at?: string
+        }
+        Update: {
+          assigned_doctor_id?: string | null
+          data?: Json
+          id?: string
+          patient_id?: string | null
+          position?: number
+          raised_by?: string | null
+          status?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_safety_escalations_assigned_doctor_id_fk"
+            columns: ["assigned_doctor_id"]
+            isOneToOne: false
+            referencedRelation: "portal_users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "portal_safety_escalations_patient_id_fk"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "portal_patients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "portal_safety_escalations_raised_by_fk"
+            columns: ["raised_by"]
+            isOneToOne: false
+            referencedRelation: "portal_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portal_service_payments: {
+        Row: {
+          data: Json
+          id: string
+          patient_id: string | null
+          position: number
+          status: string | null
+          updated_at: string
+        }
+        Insert: {
+          data: Json
+          id: string
+          patient_id?: string | null
+          position?: number
+          status?: string | null
+          updated_at?: string
+        }
+        Update: {
+          data?: Json
+          id?: string
+          patient_id?: string | null
+          position?: number
+          status?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_service_payments_patient_id_fk"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "portal_patients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portal_users: {
+        Row: {
+          data: Json
+          id: string
+          name: string | null
+          patient_id: string | null
+          position: number
+          role: string | null
+          updated_at: string
+        }
+        Insert: {
+          data: Json
+          id: string
+          name?: string | null
+          patient_id?: string | null
+          position?: number
+          role?: string | null
+          updated_at?: string
+        }
+        Update: {
+          data?: Json
+          id?: string
+          name?: string | null
+          patient_id?: string | null
+          position?: number
+          role?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_users_patient_id_fk"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "portal_patients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      portal_mutate: { Args: { mutation: Json; p_role: string }; Returns: Json }
+      portal_session: { Args: { p_role?: string }; Returns: Json }
+      portal_snapshot: { Args: { p_role?: string }; Returns: Json }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+}
+
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
+      }
+      ? R
+      : never
+    : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I
+      }
+      ? I
+      : never
+    : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U
+      }
+      ? U
+      : never
+    : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never
+
+export const Constants = {
+  public: {
+    Enums: {},
+  },
+} as const

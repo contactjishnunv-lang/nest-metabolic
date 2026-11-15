@@ -1,14 +1,16 @@
-const baseUrl = process.argv[2] ?? "http://127.0.0.1:3000";
+const baseUrl = process.argv.slice(2).find((argument) => !argument.startsWith("--")) ?? "http://127.0.0.1:5173";
 const verifyOnly = process.argv.includes("--verify-only");
+const authCookie = process.env.NEST_TEST_AUTH_COOKIE;
+if (!authCookie) throw new Error("Set NEST_TEST_AUTH_COOKIE to a signed-in test account's Supabase cookie header. Credentials are never printed. Use --verify-only to avoid resetting fictional records.");
 
 async function login(role) {
   const response = await fetch(`${baseUrl}/api/portal/demo-session`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", Cookie: authCookie },
     body: JSON.stringify({ role }),
   });
   if (!response.ok) throw new Error(`Login failed for ${role}: ${response.status}`);
-  return response.headers.get("set-cookie")?.split(";", 1)[0] ?? "";
+  return authCookie + "; " + (response.headers.get("set-cookie")?.split(";", 1)[0] ?? "");
 }
 
 async function state(cookie, body) {

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { getPortalSession, isPortalDemoEnabled } from "@/lib/portal/demo-session";
+import { getPortalSession } from "@/lib/portal/demo-session";
 import { mutatePortalState } from "@/lib/portal/demo-store";
 import { PortalAccessError } from "@/lib/portal/permissions";
 import { getPortalSnapshot } from "@/lib/portal/snapshot";
@@ -40,22 +40,25 @@ function sameOrigin(request: Request) {
 }
 
 export async function GET() {
-  if (!isPortalDemoEnabled()) return Response.json({ error: "The portal demo is disabled in this environment." }, { status: 404 });
-  const session = await getPortalSession();
-  if (!session) return Response.json({ error: "Choose a demo role first." }, { status: 401 });
-  return Response.json(getPortalSnapshot(session), { headers: { "Cache-Control": "no-store" } });
+  try {
+    const session = await getPortalSession();
+    if (!session) return Response.json({ error: "Sign in with an assigned portal account and choose your workspace." }, { status: 401 });
+    return Response.json(await getPortalSnapshot(session), { headers: { "Cache-Control": "no-store" } });
+  } catch (error) {
+    if (error instanceof PortalAccessError) return Response.json({ error: error.message }, { status: error.status });
+    throw error;
+  }
 }
 
 export async function POST(request: Request) {
-  if (!isPortalDemoEnabled()) return Response.json({ error: "The portal demo is disabled in this environment." }, { status: 404 });
   if (!sameOrigin(request)) return Response.json({ error: "Cross-origin portal actions are not allowed." }, { status: 403 });
-  const session = await getPortalSession();
-  if (!session) return Response.json({ error: "Choose a demo role first." }, { status: 401 });
-  const parsed = mutationSchema.safeParse(await request.json());
-  if (!parsed.success) return Response.json({ error: "The requested demo action is invalid.", details: parsed.error.flatten() }, { status: 400 });
   try {
-    mutatePortalState(session, parsed.data);
-    return Response.json(getPortalSnapshot(session), { headers: { "Cache-Control": "no-store" } });
+    const session = await getPortalSession();
+    if (!session) return Response.json({ error: "Sign in with an assigned portal account and choose your workspace." }, { status: 401 });
+    const parsed = mutationSchema.safeParse(await request.json().catch(() => null));
+    if (!parsed.success) return Response.json({ error: "The requested portal action is invalid.", details: parsed.error.flatten() }, { status: 400 });
+    const snapshot = await mutatePortalState(session, parsed.data);
+    return Response.json(snapshot, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     if (error instanceof PortalAccessError) return Response.json({ error: error.message }, { status: error.status });
     throw error;

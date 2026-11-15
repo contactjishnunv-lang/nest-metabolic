@@ -1,5 +1,8 @@
 # Portal verification and production-readiness plan
 
+> Historical prototype milestone. Database and access details are superseded by
+> [Supabase portal storage](supabase-portal.md).
+
 ## Automated checks
 
 - TypeScript: `node node_modules/typescript/bin/tsc --noEmit`

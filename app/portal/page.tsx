@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { DemoLogin } from "@/components/portal/demo-login";
-import { isPortalDemoEnabled } from "@/lib/portal/demo-session";
+import { getPortalAccount, isPortalDemoEnabled, rolePath } from "@/lib/portal/demo-session";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = { title: "Care operations portal demo", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 
-export default function PortalEntryPage() {
-  return <DemoLogin enabled={isPortalDemoEnabled()}/>;
+export default async function PortalEntryPage() {
+  const account = await getPortalAccount();
+  if (account && (!account.canSwitchDemoRoles || !isPortalDemoEnabled())) redirect(rolePath(account.role));
+  return <DemoLogin enabled={isPortalDemoEnabled() && Boolean(account?.canSwitchDemoRoles)} unassigned={!account}/>;
 }

@@ -1,0 +1,22 @@
+-- Raw tables are never a client API: deny every direct row operation.
+create policy portal_rpc_only on public.portal_users for all to anon, authenticated using(false) with check(false);
+create policy portal_rpc_only on public.portal_patients for all to anon, authenticated using(false) with check(false);
+create policy portal_rpc_only on public.portal_assignments for all to anon, authenticated using(false) with check(false);
+create policy portal_rpc_only on public.portal_appointments for all to anon, authenticated using(false) with check(false);
+create policy portal_rpc_only on public.portal_pharmacist_reviews for all to anon, authenticated using(false) with check(false);
+create policy portal_rpc_only on public.portal_consents for all to anon, authenticated using(false) with check(false);
+create policy portal_rpc_only on public.portal_questionnaire_submissions for all to anon, authenticated using(false) with check(false);
+create policy portal_rpc_only on public.portal_consultations for all to anon, authenticated using(false) with check(false);
+create policy portal_rpc_only on public.portal_referrals for all to anon, authenticated using(false) with check(false);
+create policy portal_rpc_only on public.portal_nutrition_plans for all to anon, authenticated using(false) with check(false);
+create policy portal_rpc_only on public.portal_fitness_plans for all to anon, authenticated using(false) with check(false);
+create policy portal_rpc_only on public.portal_prescription_requests for all to anon, authenticated using(false) with check(false);
+create policy portal_rpc_only on public.portal_quotations for all to anon, authenticated using(false) with check(false);
+create policy portal_rpc_only on public.portal_memberships for all to anon, authenticated using(false) with check(false);
+create policy portal_rpc_only on public.portal_service_payments for all to anon, authenticated using(false) with check(false);
+create policy portal_rpc_only on public.portal_safety_escalations for all to anon, authenticated using(false) with check(false);
+create policy portal_rpc_only on public.portal_audit_events for all to anon, authenticated using(false) with check(false);
+create policy portal_rpc_only on public.portal_meta for all to anon, authenticated using(false) with check(false);
+create policy portal_rpc_only on nest_private.portal_seed for all to anon, authenticated using(false) with check(false);
+create policy portal_rpc_only on nest_private.portal_collections for all to anon, authenticated using(false) with check(false);
+revoke all on all tables in schema nest_private from public, anon, authenticated;

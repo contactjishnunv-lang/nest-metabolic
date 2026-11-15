@@ -47,6 +47,7 @@ next-env.d.ts
 /work/
 /*.tar.gz
 /.data/
+/supabase/.temp/
 
 .vercel
 .env*

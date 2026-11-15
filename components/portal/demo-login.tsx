@@ -22,7 +22,7 @@ const icons: Record<PortalRole, typeof ShieldCheck> = {
   pharmacy: Store,
 };
 
-export function DemoLogin({ enabled }: { enabled: boolean }) {
+export function DemoLogin({ enabled, unassigned = false }: { enabled: boolean; unassigned?: boolean }) {
   return <div className={styles.loginPage}>
     <header className={styles.loginHeader}>
       <Link className={styles.portalWordmark} href="/" aria-label="Nest Metabolic home"><b>Nest</b><span>Metabolic</span></Link>
@@ -37,7 +37,7 @@ export function DemoLogin({ enabled }: { enabled: boolean }) {
         <h1>Explore the Nest Metabolic Portal</h1>
         <p>Choose a fictional user role to explore how Nest coordinates care.</p>
       </section>
-      {!enabled ? <section className={styles.disabledPanel}><ShieldCheck/><div><h2>Demo access is disabled</h2><p>Set the server-only <code>NEST_PORTAL_DEMO_ENABLED=true</code> environment variable in an isolated test environment.</p></div></section> : <div className={styles.roleGrid}>
+      {!enabled ? <section className={styles.disabledPanel}><ShieldCheck/><div><h2>{unassigned ? "Your account is awaiting access" : "Demo access is disabled"}</h2><p>{unassigned ? "You are signed in. Contact the project owner to assign your patient or professional workspace." : "The demonstration is unavailable in this environment."}</p></div></section> : <div className={styles.roleGrid}>
         {portalRoles.map((role) => {
           const Icon = icons[role];
           return <article className={styles.roleCard} key={role}>

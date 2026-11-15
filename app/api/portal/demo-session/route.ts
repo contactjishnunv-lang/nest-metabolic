@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
-import { DEMO_ROLE_COOKIE, isPortalDemoEnabled, isPortalRole, rolePath } from "@/lib/portal/demo-session";
+import { DEMO_ROLE_COOKIE, getPortalAccount, isPortalDemoEnabled, isPortalRole, rolePath } from "@/lib/portal/demo-session";
 import { getVerifiedClaims } from "@/lib/supabase/server";
+import { PortalAccessError } from "@/lib/portal/permissions";
 
 export const dynamic = "force-dynamic";
 
@@ -23,11 +24,21 @@ export async function POST(request: Request) {
   if (!sameOrigin(request)) return NextResponse.json({ error: "Cross-origin demo session requests are not allowed." }, { status: 403 });
 
   const contentType = request.headers.get("content-type") ?? "";
+  const payload = contentType.includes("application/json")
+    ? await request.json().catch(() => null) as { role?: unknown } | null
+    : null;
   const role = contentType.includes("application/json")
-    ? String((await request.json() as { role?: unknown }).role ?? "")
+    ? String(payload?.role ?? "")
     : String((await request.formData()).get("role") ?? "");
 
   if (!isPortalRole(role)) return NextResponse.json({ error: "Unknown demo role." }, { status: 400 });
+  try {
+    const account = await getPortalAccount(role);
+    if (!account?.canSwitchDemoRoles) return NextResponse.json({ error: "Your account is not permitted to switch demo roles." }, { status: 403 });
+  } catch (error) {
+    if (error instanceof PortalAccessError) return NextResponse.json({ error: error.message }, { status: error.status });
+    throw error;
+  }
 
   const response = contentType.includes("application/json")
     ? NextResponse.json({ ok: true, destination: rolePath(role) })

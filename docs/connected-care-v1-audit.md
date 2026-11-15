@@ -1,5 +1,8 @@
 # Nest Connected Care Demo V1 audit
 
+> Historical prototype milestone. Database and access details are superseded by
+> [Supabase portal storage](supabase-portal.md).
+
 ## Recoverable checkpoint
 
 - Created and reapplied `stash@{0}: checkpoint before connected care demo v1 2026-11-03` before implementation edits.

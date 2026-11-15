@@ -1,5 +1,8 @@
 # Nest Metabolic portal audit
 
+> Historical prototype milestone. Database and access details are superseded by
+> [Supabase portal storage](supabase-portal.md).
+
 ## Existing system
 
 - The repository is a Next.js 16 App Router application using React 19, TypeScript, CSS modules and existing shadcn/Base UI primitives.

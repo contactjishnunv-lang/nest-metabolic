@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
-import { createInitialPortalState } from "@/lib/portal/demo-data";
 import { portalRoles, type PortalRole, type PortalSession } from "@/lib/portal/types";
-import { getVerifiedClaims } from "@/lib/supabase/server";
+import { createClient, getVerifiedClaims } from "@/lib/supabase/server";
+import { databaseError } from "@/lib/portal/demo-store";
 
 export const DEMO_ROLE_COOKIE = "nest_portal_demo_role";
 
@@ -14,12 +14,19 @@ export function isPortalRole(value: string): value is PortalRole {
 }
 
 export async function getPortalSession(): Promise<PortalSession | null> {
-  if (!isPortalDemoEnabled()) return null;
   if (!await getVerifiedClaims()) return null;
   const role = (await cookies()).get(DEMO_ROLE_COOKIE)?.value;
-  if (!role || !isPortalRole(role)) return null;
-  const user = createInitialPortalState().users.find((candidate) => candidate.role === role);
-  return user ? { role, user } : null;
+  const account = await getPortalAccount(isPortalDemoEnabled() && role && isPortalRole(role) ? role : undefined);
+  if (account?.canSwitchDemoRoles && isPortalDemoEnabled() && !role) return null;
+  return account ? { ...account, canSwitchDemoRoles: account.canSwitchDemoRoles && isPortalDemoEnabled() } : null;
+}
+
+export async function getPortalAccount(role?: PortalRole): Promise<PortalSession | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("portal_session", role ? { p_role: role } : {});
+  if (error?.code === "42501") return null;
+  if (error) databaseError(error);
+  return data as unknown as PortalSession;
 }
 
 export function rolePath(role: PortalRole) {

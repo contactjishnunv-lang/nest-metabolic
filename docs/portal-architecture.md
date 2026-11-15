@@ -1,5 +1,8 @@
 # Nest Metabolic care operations platform architecture
 
+> Historical prototype milestone. Database and access details are superseded by
+> [Supabase portal storage](supabase-portal.md).
+
 ## Runtime layout
 
 ```text

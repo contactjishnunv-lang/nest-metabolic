@@ -27,7 +27,7 @@ import {
   X,
 } from "lucide-react";
 import { roleLabels, type PortalRole, type PortalSnapshot } from "@/lib/portal/types";
-import type { PortalMutation } from "@/lib/portal/demo-store";
+import type { PortalMutation } from "@/lib/portal/mutations";
 import styles from "@/components/portal/portal-system.module.css";
 
 type NavItem = { id: string; label: string; icon: typeof Activity };
@@ -119,9 +119,17 @@ export function PortalWorkspace({ initialSnapshot }: { initialSnapshot: PortalSn
   }
 
   async function changeRole(nextRole: PortalRole) {
-    const response = await fetch("/api/portal/demo-session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ role: nextRole }) });
-    const payload = await response.json() as { destination?: string };
-    if (response.ok && payload.destination) window.location.assign(payload.destination);
+    setBusy("role.switch");
+    setError(null);
+    try {
+      const response = await fetch("/api/portal/demo-session", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ role: nextRole }) });
+      const payload = await response.json() as { destination?: string; error?: string };
+      if (!response.ok || !payload.destination) throw new Error(payload.error ?? "The workspace could not be opened.");
+      window.location.assign(payload.destination);
+    } catch (roleError) {
+      setError(roleError instanceof Error ? roleError.message : "The workspace could not be opened.");
+      setBusy(null);
+    }
   }
 
   const selectSection = (id: string) => {
@@ -151,13 +159,13 @@ export function PortalWorkspace({ initialSnapshot }: { initialSnapshot: PortalSn
           <Icon aria-hidden="true"/><span>{label}</span>
         </button>)}
       </nav>
-      <div className={styles.roleSwitcher}>
+      {snapshot.canSwitchDemoRoles && <div className={styles.roleSwitcher}>
         <label htmlFor="demo-role-select">Switch fictional role</label>
-        <select id="demo-role-select" value={role} onChange={(event) => changeRole(event.target.value as PortalRole)}>
+        <select id="demo-role-select" value={role} disabled={!!busy} onChange={(event) => changeRole(event.target.value as PortalRole)}>
           {Object.entries(roleLabels).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
         </select>
-      </div>
-      <Link className={styles.backLink} href="/portal">All demo roles</Link>
+      </div>}
+      <Link className={styles.backLink} href="/portal">Portal home</Link>
     </aside>
 
     <main className={styles.workspace} id="portal-content">
@@ -252,7 +260,7 @@ function QueueContent({ snapshot, patientName, busy, perform }: WorkspaceProps) 
 
 function ModuleActions({ section, snapshot, busy, perform }: Omit<WorkspaceProps, "patientName"> & { section: string }) {
   const role = snapshot.currentUser.role;
-  if (role === "admin" && section === "quality") return <button className={styles.primaryAction} disabled={!!busy} onClick={() => perform({ action: "demo.reset" }, "Shared demo data reset to the fictional seed state.")}>Reset shared demo data</button>;
+  if (role === "admin" && section === "quality" && snapshot.canSwitchDemoRoles) return <button className={styles.primaryAction} disabled={!!busy} onClick={() => perform({ action: "demo.reset" }, "Shared demo data reset to the fictional seed state.")}>Reset shared demo data</button>;
   if (role === "fitness-trainer" && section === "safety" && snapshot.patients[0]) return <button className={styles.primaryAction} disabled={!!busy} onClick={() => perform({ action: "escalation.create", patientId: snapshot.patients[0].id, concern: "Fictional patient reported dizziness during planned activity. Session stopped and clinician review requested." }, "Safety concern sent to the assigned doctor and recorded in the audit trail.")}>Create demo safety escalation</button>;
   if (role === "doctor" && section === "escalations" && snapshot.escalations[0]?.status === "open") return <button className={styles.primaryAction} disabled={!!busy} onClick={() => perform({ action: "escalation.acknowledge", escalationId: snapshot.escalations[0].id, response: "Fictional clinician acknowledgement recorded. Patient advised to follow appropriate medical guidance." }, "Escalation acknowledged and shared with the care team.")}>Acknowledge escalation</button>;
   return null;
