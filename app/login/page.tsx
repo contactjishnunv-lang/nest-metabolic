@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Activity, ShieldCheck } from "lucide-react";
 import { login, signup } from "@/app/login/actions";
+import { safeAuthDestination } from "@/lib/auth-destination";
 import styles from "@/components/portal/portal-system.module.css";
 
 export const metadata: Metadata = {
@@ -16,7 +17,7 @@ export default async function LoginPage({
   searchParams: Promise<{ error?: string; message?: string; next?: string }>;
 }) {
   const { error, message, next } = await searchParams;
-  const destination = next?.startsWith("/portal") && !next.startsWith("//") ? next : "/portal";
+  const destination = safeAuthDestination(next);
 
   return <div className={styles.loginPage}>
     <header className={styles.loginHeader}>
@@ -41,6 +42,7 @@ export default async function LoginPage({
           <input id="email" name="email" type="email" autoComplete="email" required/>
           <label htmlFor="password">Password</label>
           <input id="password" name="password" type="password" minLength={8} maxLength={72} autoComplete="current-password" required/>
+          <Link href="/forgot-password">Forgot password?</Link>
           {error ? <p className={styles.authError} role="alert">{error}</p> : null}
           {message ? <p className={styles.authMessage} role="status">{message}</p> : null}
           <div className={styles.authActions}>

@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 import type { Database } from "@/lib/supabase/database.types";
+import { safeAuthDestination } from "@/lib/auth-destination";
 
 function copyCookies(source: NextResponse, target: NextResponse) {
   source.cookies.getAll().forEach((cookie) => target.cookies.set(cookie));
@@ -28,8 +29,8 @@ export async function updateSession(request: NextRequest) {
   const { data, error } = await supabase.auth.getClaims();
   const authenticated = !error && Boolean(data?.claims);
   const pathname = request.nextUrl.pathname;
-  const protectedRoute = pathname === "/portal" || pathname.startsWith("/portal/");
-  const protectedApi = pathname === "/api/portal" || pathname.startsWith("/api/portal/");
+  const protectedRoute = pathname === "/portal" || pathname.startsWith("/portal/") || pathname === "/assessment" || pathname === "/onboarding";
+  const protectedApi = pathname === "/api/portal" || pathname.startsWith("/api/portal/") || pathname === "/api/onboarding" || pathname === "/api/assessments";
 
   if (!authenticated && protectedApi) {
     return copyCookies(
@@ -47,7 +48,7 @@ export async function updateSession(request: NextRequest) {
   }
 
   if (authenticated && pathname === "/login") {
-    return copyCookies(response, NextResponse.redirect(new URL("/portal", request.url)));
+    return copyCookies(response, NextResponse.redirect(new URL(safeAuthDestination(request.nextUrl.searchParams.get("next")), request.url)));
   }
 
   return response;

@@ -6,7 +6,7 @@ import { databaseError } from "@/lib/portal/demo-store";
 export const DEMO_ROLE_COOKIE = "nest_portal_demo_role";
 
 export function isPortalDemoEnabled() {
-  return process.env.NODE_ENV !== "production" || process.env.NEST_PORTAL_DEMO_ENABLED === "true";
+  return process.env.NEST_PORTAL_DEMO_ENABLED === "true";
 }
 
 export function isPortalRole(value: string): value is PortalRole {
