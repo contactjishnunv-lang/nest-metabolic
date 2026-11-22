@@ -1,3 +1,5 @@
+import type { IntakeRecord } from "@/lib/intake";
+
 export const portalRoles = [
   "admin",
   "patient",
@@ -226,6 +228,7 @@ export type PortalSnapshot = Omit<PortalState, "users"> & {
   visibleUsers: DemoUser[];
   permissions: string[];
   canSwitchDemoRoles: boolean;
+  intakeAssessments: IntakeRecord[];
 };
 
 export const roleLabels: Record<PortalRole, string> = {

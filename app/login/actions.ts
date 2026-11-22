@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { safeAuthDestination } from "@/lib/auth-destination";
 
 const credentialsSchema = z.object({
   email: z.string().trim().email(),
@@ -15,8 +16,7 @@ function loginPath(kind: "error" | "message", value: string) {
 }
 
 function safeNext(value: FormDataEntryValue | null) {
-  const path = typeof value === "string" ? value : "";
-  return path.startsWith("/portal") && !path.startsWith("//") ? path : "/portal";
+  return safeAuthDestination(value);
 }
 
 async function publicOrigin() {
@@ -50,9 +50,9 @@ export async function signup(formData: FormData) {
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
     ...parsed.data,
-    options: origin ? { emailRedirectTo: `${origin}/auth/confirm?next=/portal` } : undefined,
+    options: origin ? { emailRedirectTo: `${origin}/auth/confirm?next=${encodeURIComponent(safeNext(formData.get("next")))}` } : undefined,
   });
   if (error) redirect(loginPath("error", "We could not create your account. Please try again."));
-  if (data.session) redirect("/portal");
+  if (data.session) redirect(safeNext(formData.get("next")));
   redirect(loginPath("message", "Check your email to confirm your account, then sign in."));
 }

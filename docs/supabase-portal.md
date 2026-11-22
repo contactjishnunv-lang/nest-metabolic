@@ -1,17 +1,26 @@
 # Supabase portal storage
 
+Current onboarding/intake behavior and UI tests are documented in
+[Backend stage 1](backend-stage-1-manual-tests.md). New confirmed accounts can now
+create their own patient profiles. Normal workspaces use `portal_live_snapshot`,
+which excludes fixture patients and unregistered professionals. The legacy demo
+workflow described below requires explicit demo mode and an approved demo account.
+
 Supabase Postgres is the active portal database. Authentication uses the same
 Supabase project. No portal request imports Node SQLite, opens a local database,
 or falls back to seeded memory when the database is unavailable.
 
 ## Tables
 
-There are 17 entity tables: `portal_users`, `portal_patients`,
+The original care entity tables are: `portal_users`, `portal_patients`,
 `portal_assignments`, `portal_appointments`, `portal_pharmacist_reviews`,
 `portal_consents`, `portal_questionnaire_submissions`, `portal_consultations`,
 `portal_referrals`, `portal_nutrition_plans`, `portal_fitness_plans`,
 `portal_prescription_requests`, `portal_quotations`, `portal_memberships`,
 `portal_service_payments`, `portal_safety_escalations` and `portal_audit_events`.
+
+The onboarding/intake stage adds four typed tables: `portal_patient_profiles`,
+`portal_assessments`, `portal_assessment_consents` and `portal_assessment_reviews`.
 
 Each record is a separate row, with an ID, typed JSONB `data` payload,
 stable ordering and update timestamp. Generated patient/professional/request
@@ -98,9 +107,9 @@ Manual browser check:
 5. Refresh and confirm the revision and record remain.
 6. In Supabase Table Editor, inspect the corresponding entity and audit rows.
 
-The public multi-step assessment and GLP-1 questionnaire remain separate
-non-submitting demonstrations. This storage migration connects the existing
-portal workflows; it does not activate public booking, payment or document upload.
+The multi-step assessment now saves submissions and consent through `/api/assessments`.
+The separate GLP-1 questionnaire remains a non-submitting demonstration. Public booking,
+payment and document upload are not activated.
 
 ## Production limits
 

@@ -1,8 +1,9 @@
 # Nest Metabolic
 
 Metabolic care website and role-based care portal. Supabase handles authentication
-and persistent portal records. The care workflows and existing records are fictional
-demonstrations; payments, laboratory integrations and clinical document uploads are not live.
+and persistent portal records. Individual patient onboarding, assessment submission,
+consent and reviewer queues now save user-entered information. The service remains
+a development preview; payments, laboratory integrations and clinical document uploads are not live.
 
 ## Local development
 
@@ -16,7 +17,8 @@ Copy-Item .env.example .env.local
 ```
 
 Fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
-in `.env.local`. Use `NEST_PORTAL_DEMO_ENABLED=true` only for fictional demo workflows.
+in `.env.local`. Keep `NEST_PORTAL_DEMO_ENABLED=false` for the normal dynamic portal.
+Use `true` only when explicitly testing retained fictional demo workflows.
 Never commit environment files or share account passwords.
 
 ```powershell
@@ -24,9 +26,13 @@ pnpm dev
 ```
 
 Open http://localhost:5173. Sign in at `/login`, then open `/portal`.
-A database administrator must provision a `portal_accounts` row before a signed-in
-account can see records. New signups do not automatically gain patient or staff access.
-Only explicitly approved demo accounts can switch fictional roles.
+New confirmed accounts complete `/onboarding` to create their own patient profile and
+account mapping. Staff roles require administrative provisioning; public signup cannot
+grant a professional role. The default portal filters out the retained demo fixture data.
+Only explicitly approved demo accounts in explicit demo mode can switch fictional roles.
+
+Manual tests for the first backend stage:
+[Patient onboarding and assessments](docs/backend-stage-1-manual-tests.md).
 
 ## Database
 
@@ -48,6 +54,7 @@ document above is the current database reference.
 ```powershell
 pnpm typecheck
 pnpm lint
+pnpm test:intake
 pnpm build
 pnpm build:next
 node scripts/verify-bmi.mjs

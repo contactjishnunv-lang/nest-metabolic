@@ -1,5 +1,9 @@
 # Supabase migration verification
 
+This records the earlier storage migration. The patient onboarding/assessment
+stage has since passed signed-in browser submission, persistence and reviewer
+readback checks; see [the stage 1 manual guide](backend-stage-1-manual-tests.md).
+
 The tested story is: an authenticated, provisioned patient starts a fictional care
 workflow in the portal; its API calls Supabase; professionals see and update the
 same records; a subsequent snapshot reflects the committed result.

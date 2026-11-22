@@ -4047,3 +4047,6 @@ body{font-size:var(--type-body)}
   .home-premium-31 .patient-pathway-card:hover,
   .home-premium-31 .patient-pathway-card:focus-within{transform:none}
 }
+/* Consent for persisted development intake. */
+.intake-consent { display: flex; gap: 12px; align-items: flex-start; margin: 24px 0; line-height: 1.6; }
+.intake-consent input { margin-top: 5px; flex-shrink: 0; }

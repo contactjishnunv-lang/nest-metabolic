@@ -91,6 +91,150 @@ export type Database = {
           },
         ]
       }
+      portal_assessment_consents: {
+        Row: {
+          accepted_at: string
+          assessment_id: string
+          auth_user_id: string
+          notice: string
+          patient_id: string
+          version: string
+        }
+        Insert: {
+          accepted_at?: string
+          assessment_id: string
+          auth_user_id: string
+          notice: string
+          patient_id: string
+          version: string
+        }
+        Update: {
+          accepted_at?: string
+          assessment_id?: string
+          auth_user_id?: string
+          notice?: string
+          patient_id?: string
+          version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_assessment_consents_assessment_id_fkey"
+            columns: ["assessment_id"]
+            isOneToOne: true
+            referencedRelation: "portal_assessments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "portal_assessment_consents_patient_id_fkey"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "portal_patients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portal_assessment_reviews: {
+        Row: {
+          assessment_id: string
+          auth_user_id: string
+          created_at: string
+          doctor_id: string
+          id: string
+          patient_summary: string
+        }
+        Insert: {
+          assessment_id: string
+          auth_user_id: string
+          created_at?: string
+          doctor_id: string
+          id?: string
+          patient_summary: string
+        }
+        Update: {
+          assessment_id?: string
+          auth_user_id?: string
+          created_at?: string
+          doctor_id?: string
+          id?: string
+          patient_summary?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_assessment_reviews_assessment_id_fkey"
+            columns: ["assessment_id"]
+            isOneToOne: false
+            referencedRelation: "portal_assessments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "portal_assessment_reviews_doctor_id_fkey"
+            columns: ["doctor_id"]
+            isOneToOne: false
+            referencedRelation: "portal_users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portal_assessments: {
+        Row: {
+          answers: Json
+          assigned_doctor_id: string | null
+          auth_user_id: string
+          id: string
+          patient_id: string
+          patient_summary: string | null
+          plan_interest: string | null
+          report_preparation: Json
+          request_id: string
+          reviewed_at: string | null
+          status: string
+          submitted_at: string
+        }
+        Insert: {
+          answers: Json
+          assigned_doctor_id?: string | null
+          auth_user_id: string
+          id?: string
+          patient_id: string
+          patient_summary?: string | null
+          plan_interest?: string | null
+          report_preparation: Json
+          request_id: string
+          reviewed_at?: string | null
+          status?: string
+          submitted_at?: string
+        }
+        Update: {
+          answers?: Json
+          assigned_doctor_id?: string | null
+          auth_user_id?: string
+          id?: string
+          patient_id?: string
+          patient_summary?: string | null
+          plan_interest?: string | null
+          report_preparation?: Json
+          request_id?: string
+          reviewed_at?: string | null
+          status?: string
+          submitted_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_assessments_assigned_doctor_id_fkey"
+            columns: ["assigned_doctor_id"]
+            isOneToOne: false
+            referencedRelation: "portal_users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "portal_assessments_patient_id_fkey"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "portal_patient_profiles"
+            referencedColumns: ["patient_id"]
+          },
+        ]
+      }
       portal_assignments: {
         Row: {
           data: Json
@@ -394,6 +538,53 @@ export type Database = {
             foreignKeyName: "portal_nutrition_plans_patient_id_fk"
             columns: ["patient_id"]
             isOneToOne: false
+            referencedRelation: "portal_patients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      portal_patient_profiles: {
+        Row: {
+          age: number
+          auth_user_id: string
+          city: string
+          created_at: string
+          full_name: string
+          height_cm: number
+          patient_id: string
+          phone: string
+          preferred_language: string
+          weight_kg: number
+        }
+        Insert: {
+          age: number
+          auth_user_id: string
+          city: string
+          created_at?: string
+          full_name: string
+          height_cm: number
+          patient_id: string
+          phone?: string
+          preferred_language: string
+          weight_kg: number
+        }
+        Update: {
+          age?: number
+          auth_user_id?: string
+          city?: string
+          created_at?: string
+          full_name?: string
+          height_cm?: number
+          patient_id?: string
+          phone?: string
+          preferred_language?: string
+          weight_kg?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "portal_patient_profiles_patient_id_fkey"
+            columns: ["patient_id"]
+            isOneToOne: true
             referencedRelation: "portal_patients"
             referencedColumns: ["id"]
           },
@@ -771,6 +962,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      assessment_list: { Args: { p_role?: string }; Returns: Json }
+      assessment_submit: { Args: { submission: Json }; Returns: Json }
+      assessment_update: {
+        Args: { change: Json; p_role: string }
+        Returns: Json
+      }
+      patient_onboard: { Args: { profile: Json }; Returns: Json }
+      patient_profile: { Args: never; Returns: Json }
+      portal_live_snapshot: { Args: { p_role?: string }; Returns: Json }
+      portal_manage_staff: { Args: { change?: Json }; Returns: Json }
       portal_mutate: { Args: { mutation: Json; p_role: string }; Returns: Json }
       portal_session: { Args: { p_role?: string }; Returns: Json }
       portal_snapshot: { Args: { p_role?: string }; Returns: Json }

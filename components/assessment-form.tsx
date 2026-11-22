@@ -7,6 +7,7 @@ import type { CarePlan } from "@/lib/care-plans";
 import { LabReportStep, type LabReportPreparation } from "@/components/lab-report-step";
 import { BmiIndicator } from "@/components/bmi-indicator";
 import { getBmiResult } from "@/lib/bmi";
+import { assessmentSubmissionSchema, INTAKE_NOTICE, INTAKE_NOTICE_VERSION, type OnboardingInput } from "@/lib/intake";
 
 type FormData = { age:string; sex:string; height:string; weight:string; goal:string; concerns:string; history:string; medications:string; risk1:string; risk2:string; diet:string; activity:string; sleep:string };
 const initial: FormData = { age:"", sex:"", height:"", weight:"", goal:"", concerns:"", history:"", medications:"", risk1:"", risk2:"", diet:"", activity:"", sleep:"" };
@@ -14,18 +15,24 @@ const labels: Record<keyof FormData,string> = { age:"Age", sex:"Relevant sex inf
 const stepLabels = ["Basics", "Goals", "History", "Safety", "Lifestyle", "Reports", "Review", "Complete"];
 type OptionItem = { value:string; description?:string; icon?:LucideIcon };
 
-export function AssessmentForm({ initialPlan, consultationMode = false }: { initialPlan?: CarePlan; consultationMode?: boolean }) {
+export function AssessmentForm({ initialPlan, consultationMode = false, profile }: { initialPlan?: CarePlan; consultationMode?: boolean; profile?: OnboardingInput }) {
   const [step,setStep] = useState(0);
   const [safetyQuestion,setSafetyQuestion] = useState(0);
-  const [data,setData] = useState(initial);
+  const [data,setData] = useState(() => profile ? { ...initial, age: String(profile.age), height: String(profile.heightCm), weight: String(profile.weightKg) } : initial);
   const [reports,setReports] = useState<LabReportPreparation>({ choice: "", laboratoryPathway: "", laboratoryName: "", approximateDate: "", demoDocuments: [] });
   const [error,setError] = useState("");
+  const [consented,setConsented] = useState(false);
+  const [submitting,setSubmitting] = useState(false);
+  const [savedId,setSavedId] = useState("");
+  const [requestId,setRequestId] = useState<string | null>(null);
   const top = useRef<HTMLDivElement>(null);
   const set = (key:keyof FormData,value:string) => {
+    setRequestId(null);
     setData(current => ({...current,[key]:value}));
     if(error) setError("");
   };
   const setReportPreparation = (next: LabReportPreparation) => {
+    setRequestId(null);
     setReports(next);
     if(error) setError("");
   };
@@ -38,13 +45,35 @@ export function AssessmentForm({ initialPlan, consultationMode = false }: { init
     }
     if(step===0){
       const bmiResult = getBmiResult(data.age,data.height,data.weight);
+      if(bmiResult.state==="minor"){setError("This assessment is available to adults aged 18 or older.");return false;}
       if(bmiResult.state==="invalid"){setError(bmiResult.message);return false;}
     }
     if(step===5&&!reports.choice){setError("First choose whether you already have laboratory reports.");return false;}
     setError("");return true;
   };
-  const next = () => {
+  const next = async () => {
+    if(submitting) return;
     if(!valid()) return;
+    if(step===6){
+      if(!consented){setError("Read and accept the development-data notice before submitting.");return;}
+      const reference = requestId ?? crypto.randomUUID();
+      setRequestId(reference);
+      const parsed = assessmentSubmissionSchema.safeParse({
+        requestId: reference, answers: data,
+        reports: { choice: reports.choice, laboratoryPathway: reports.laboratoryPathway, laboratoryName: reports.laboratoryName, approximateDate: reports.approximateDate },
+        planInterest: initialPlan?.id ?? null, consent: consented, noticeVersion: INTAKE_NOTICE_VERSION,
+      });
+      if(!parsed.success){setError(parsed.error.issues[0]?.message ?? "Review your answers.");return;}
+      setSubmitting(true);
+      try{
+        const response=await fetch("/api/assessments",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(parsed.data)});
+        const result=await response.json() as { id?: string; error?: string };
+        if(!response.ok || typeof result.id!=="string") throw new Error(result.error ?? "The assessment could not be saved.");
+        setSavedId(result.id);setStep(7);
+      }catch(failure){setError(failure instanceof Error ? failure.message : "The assessment could not be saved.");}
+      finally{setSubmitting(false);}
+      return;
+    }
     if(step===3&&safetyQuestion===0){setSafetyQuestion(1);return;}
     setStep(current => Math.min(7,current+1));
   };
@@ -79,9 +108,9 @@ export function AssessmentForm({ initialPlan, consultationMode = false }: { init
       { value:"Not applicable / prefer to discuss", description:"I would prefer to discuss this privately.", icon:CircleHelp },
     ])}</div></div>,
     <div key="lifestyle"><h1>Your day-to-day pattern.</h1><p className="lede">This helps make future guidance more relevant to your life in India.</p><div className="field-grid"><div className="field"><label htmlFor="diet">Food pattern</label><select id="diet" value={data.diet} onChange={event=>set("diet",event.target.value)}><option value="">Select</option>{["Vegetarian","Non-vegetarian","Vegan","Mixed diet","Other / prefer to discuss"].map(item=><option key={item}>{item}</option>)}</select></div><div className="field"><label htmlFor="activity">Usual activity</label><select id="activity" value={data.activity} onChange={event=>set("activity",event.target.value)}><option value="">Select</option>{["Mostly seated","Light activity","Moderate activity","High activity"].map(item=><option key={item}>{item}</option>)}</select></div><div className="field"><label htmlFor="sleep">Typical sleep</label><select id="sleep" value={data.sleep} onChange={event=>set("sleep",event.target.value)}><option value="">Select</option>{["Under 5 hours","5-6 hours","7-8 hours","Over 8 hours","Varies significantly"].map(item=><option key={item}>{item}</option>)}</select></div></div></div>,
-    <LabReportStep key="reports" value={reports} onChange={setReportPreparation}/>,
+    <LabReportStep key="reports" value={reports} onChange={setReportPreparation} connected/>,
     <div key="review"><h1>Review your answers.</h1><p className="lede">You can go back to make changes before continuing from this demo assessment.</p><div className="review-grid">{(Object.keys(data) as (keyof FormData)[]).map(key=><div className="review-row" key={key}><b>{labels[key]}</b><span>{data[key]||"Not provided"}</span></div>)}<div className="review-row"><b>Laboratory reports</b><span>{reports.choice === "have" ? "Available now" : reports.choice === "none" ? "None available" : "Not provided"}</span></div><div className="review-row"><b>Future laboratory preference</b><span>{reports.laboratoryPathway === "own" ? "Use a qualified laboratory I choose" : reports.laboratoryPathway === "partner" ? "Explore a verified partner when available" : reports.laboratoryPathway === "later" ? "Decide after clinician consultation" : "Not selected"}</span></div></div></div>,
-    <div className="assessment-complete" key="complete"><CheckCircle2 size={54}/><h1>Preliminary screening complete.</h1><p className="lede">This demo has not sent or stored your information. Review the ₹499 Initial Metabolic Assessment and the non-operational booking stages next.</p><div className="assessment-complete-actions"><Link className="button primary" href="/initial-consultation#booking">Review Assessment &amp; Booking <ArrowRight size={17}/></Link><Link className="button secondary" href="/pricing">Explore Care Plans</Link></div><p className="price-disclaimer">No report, appointment, payment, clinical decision or membership credit has been created.</p></div>,
+    <div className="assessment-complete" key="complete"><CheckCircle2 size={54}/><h1>Your assessment is saved.</h1><p className="lede">Your fictional answers and consent were submitted to your patient account. Operations can assign an authorized reviewer.</p><p>Reference: {savedId}</p><div className="assessment-complete-actions"><Link className="button primary" href="/portal">View my submission <ArrowRight size={17}/></Link></div><p className="price-disclaimer">No appointment, payment, diagnosis or treatment approval was created.</p></div>,
   ];
 
   const progressValue = step===3 ? step+(safetyQuestion+1)/2 : step+1;
@@ -97,8 +126,9 @@ export function AssessmentForm({ initialPlan, consultationMode = false }: { init
       <div className="progress-bar" role="progressbar" aria-label={`Assessment progress, ${stepLabels[step]}, step ${step+1} of 8`} aria-valuemin={0} aria-valuemax={8} aria-valuenow={progressValue}><span style={{width:`${progressPercent}%`}}/></div>
       <div className="assessment-page" key={`${step}-${step===3?safetyQuestion:0}`}>{pages[step]}</div>
       {error&&<p role="alert" className="error">{error}</p>}
-      {step<7&&<div className="form-actions"><button className="button secondary assessment-back-button" type="button" disabled={step===0} onClick={back}><ArrowLeft size={17}/>Back</button><button className="button primary" type="button" disabled={continueDisabled} onClick={next}>{step===6?"Finish demonstration":"Continue"}<ArrowRight size={17}/></button></div>}
-      <p className="microcopy"><LockKeyhole size={14}/>Private demo. No data is stored.</p>
+      {step===6&&<label className="intake-consent"><input type="checkbox" checked={consented} disabled={submitting} onChange={event=>setConsented(event.target.checked)}/><span>{INTAKE_NOTICE}</span></label>}
+      {step<7&&<div className="form-actions"><button className="button secondary assessment-back-button" type="button" disabled={step===0||submitting} onClick={back}><ArrowLeft size={17}/>Back</button><button className="button primary" type="button" disabled={continueDisabled||submitting} onClick={next}>{submitting?"Saving assessment…":step===6?"Submit assessment":"Continue"}<ArrowRight size={17}/></button></div>}
+      <p className="microcopy"><LockKeyhole size={14}/>Development preview. Use fictional information only. Answers are stored when you submit.</p>
     </div>
   </section>;
 }
