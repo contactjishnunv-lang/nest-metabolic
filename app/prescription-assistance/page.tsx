@@ -6,7 +6,7 @@ import { PrescriptionAssistanceDemo } from "@/components/prescription-assistance
 export const metadata: Metadata = { title: "Prescription assistance" };
 
 const pathway = [
-  [FileCheck2, "Share an existing prescription", "A future secure service would collect a legible prescription with appropriate consent and controls."],
+  [FileCheck2, "Share an existing prescription", "Attach a legible prescription to a saved assessment in your patient portal for your assigned doctor."],
   [Scale, "Express affordability preferences", "Review indicative options without treating price comparison as clinical or dispensing approval."],
   [Store, "Licensed pharmacy verification", "The pharmacy verifies the prescription, selected preference, stock, final price and lawful delivery coverage."],
   [ShieldCheck, "Authorization before fulfillment", "Any required product change remains blocked until an appropriate prescriber authorizes it."],
@@ -19,7 +19,7 @@ export default function Page() {
         <p className="eyebrow">Independent prescription assistance</p>
         <h1>Already prescribed? See what happens next.</h1>
         <p className="lede">Nest can explain a future coordination pathway between you and an independent licensed pharmacy. Membership is not required, and product preference never replaces pharmacy verification or prescriber authorization.</p>
-        <div className="button-row"><a className="button primary" href="#prescription-demo-title">Explore the Demo <ArrowRight size={17}/></a><Link className="button secondary" href="/safety">Read Safety Information</Link></div>
+        <div className="button-row"><Link className="button primary" href="/portal">Open patient portal <ArrowRight size={17}/></Link><a className="button secondary" href="#prescription-demo-title">Explore the demo</a><Link className="button secondary" href="/safety">Read safety information</Link></div>
       </div>
       <div className="prescription-hero-panel" aria-label="Prescription assistance safeguards">
         <span className="prescription-hero-orbit one"/><span className="prescription-hero-orbit two"/>

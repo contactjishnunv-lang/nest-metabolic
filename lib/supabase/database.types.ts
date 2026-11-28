@@ -14,6 +14,28 @@ export type Database = {
   }
   public: {
     Tables: {
+      portal_medical_documents: {
+        Row: {
+          id: string
+          assessment_id: string
+          uploader_id: string
+          kind: "lab-report" | "prescription"
+          file_name: string
+          content_type: string
+          size_bytes: number
+          consent_version: string
+          created_at: string
+        }
+        Insert: Omit<Database["public"]["Tables"]["portal_medical_documents"]["Row"], "created_at">
+        Update: never
+        Relationships: []
+      }
+      portal_medical_document_access: {
+        Row: { id: string; document_id: string; actor_id: string; action: "upload" | "download"; created_at: string }
+        Insert: { document_id: string; actor_id: string; action: "upload" | "download" }
+        Update: never
+        Relationships: []
+      }
       portal_accounts: {
         Row: {
           active: boolean
@@ -962,6 +984,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      portal_consultation_note: { Args: { p_booking_id: string; p_change?: Json }; Returns: Json }
+      portal_consultation_orders: { Args: { p_booking_id: string; p_change?: Json }; Returns: Json }
+      portal_notification_inbox: { Args: { p_read_id?: string; p_read_all?: boolean }; Returns: Json }
+      portal_schedule: { Args: { p_change?: Json }; Returns: Json }
+      portal_can_upload_medical_document: { Args: { p_assessment_id: string }; Returns: boolean }
       assessment_list: { Args: { p_role?: string }; Returns: Json }
       assessment_submit: { Args: { submission: Json }; Returns: Json }
       assessment_update: {

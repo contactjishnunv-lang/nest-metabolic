@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, Check, ClipboardCheck, FileText, LockKeyhole, ReceiptIndianRupee, ShieldCheck, Stethoscope } from "lucide-react";
+import { ArrowRight, CalendarDays, ClipboardCheck, FileText, LockKeyhole, ReceiptIndianRupee, ShieldCheck, Stethoscope } from "lucide-react";
 import { initialConsultation } from "@/lib/care-plans";
 
 export const metadata: Metadata = { title: "Initial Metabolic Assessment" };
@@ -15,7 +15,7 @@ export default function Page() {
         <p className="lede">Meet a registered medical practitioner, review the information available and understand whether any clinician-directed investigations or follow-up are appropriate before choosing ongoing care.</p>
         <div className="consultation-price"><strong>₹{initialConsultation.price}</strong><span>One-time assessment service</span></div>
         <div className="button-row"><Link className="button primary" href="/assessment?service=initial-consultation">Start Preliminary Information <ArrowRight size={17}/></Link><Link className="button secondary" href="#booking">View Booking Stages</Link></div>
-        <p className="consultation-demo-note"><LockKeyhole size={15}/>Prototype flow: no appointment, payment or medical record will be created.</p>
+        <p className="consultation-demo-note"><LockKeyhole size={15}/>Development preview. Use fictional information when testing the assessment and appointment flow.</p>
       </div>
       <div className="consultation-hero-visual">
         <Image src="/nest-clinician-editorial.png" alt="Clinician reviewing information during a private consultation" fill priority sizes="(max-width: 800px) 100vw, 46vw"/>
@@ -61,15 +61,15 @@ export default function Page() {
     <section className="section consultation-process" id="booking" aria-labelledby="consultation-process-title">
       <div className="section-shell consultation-process-layout">
         <div className="consultation-process-copy">
-          <div className="section-heading"><p className="eyebrow">Booking preview</p><h2 id="consultation-process-title">A clear path to the appointment</h2><p className="lede">Scheduling and payment are not connected in this prototype. No doctor availability or confirmed booking is invented.</p></div>
+          <div className="section-heading"><p className="eyebrow">Booking preview</p><h2 id="consultation-process-title">A clear path to the appointment</h2><p className="lede">Check the patient portal for times published by approved doctors in the development environment.</p></div>
           <ol className="consultation-process-list">
             <li><span aria-hidden="true">1</span><div><h3>Complete preliminary information</h3><p>Share relevant history, current medicines and whether laboratory reports are available.</p></div></li>
             <li><span aria-hidden="true">2</span><div><h3>Review the ₹499 service</h3><p>See what is included and which investigations, follow-up appointments or other services remain separate.</p></div></li>
-            <li><span aria-hidden="true">3</span><div><h3>Choose verified availability</h3><p>Times appear only after an approved scheduling service and verified practitioner availability are connected.</p></div></li>
-            <li><span aria-hidden="true">4</span><div><h3>Review terms and payment</h3><p>Operational booking requires approved consent, privacy, cancellation, refund and payment processes.</p></div></li>
+            <li><span aria-hidden="true">3</span><div><h3>Choose a time</h3><p>After signing in, open My appointments to see available consultation times.</p></div></li>
+            <li><span aria-hidden="true">4</span><div><h3>Review the scheduling notice</h3><p>Accept the development notice before reserving a time. Payment is a separate future step.</p></div></li>
             <li><span aria-hidden="true">5</span><div><h3>Prepare for the appointment</h3><p>Keep useful records nearby if available. Missing reports do not automatically prevent consultation.</p></div></li>
           </ol>
-          <div className="booking-disabled-action"><CalendarDays/><div><b>Live appointment availability is not connected</b><p>This demonstration cannot reserve a time or collect payment.</p></div><button type="button" disabled><Check/> Booking unavailable</button></div>
+          <div className="booking-disabled-action"><CalendarDays/><div><b>Consultation availability</b><p>View and manage appointment times in the patient portal.</p></div><Link className="button secondary booking-portal-link" href="/portal">Open patient portal</Link></div>
         </div>
         <figure className="consultation-process-visual">
           <div className="consultation-process-image-frame"><Image src="/nest-assessment-editorial.png" alt="A patient completing a short health screening at home" fill sizes="(max-width: 760px) 100vw, 42vw"/></div>
@@ -83,7 +83,7 @@ export default function Page() {
       <div className="consultation-term-list">
         <p><b>Professional information</b><span>Practitioner identity, registration and availability will be shown only after verification.</span></p>
         <p><b>Legacy policy review</b><span>No membership credit or included results-review policy has been approved for the ₹499 consultation. The former ₹999 arrangements require a separate founder decision.</span></p>
-        <p><b>Privacy</b><span>This prototype does not submit or retain health information, appointment details or payment data.</span></p>
+        <p><b>Privacy</b><span>The signed-in development portal saves fictional assessments and appointment details for testing.</span></p>
       </div>
     </section>
   </>;

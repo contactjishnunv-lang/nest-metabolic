@@ -55,9 +55,24 @@
 
 .topbarActions,
 .identity { display: flex; align-items: center; gap: 12px; }
-.topbarActions > button { position: relative; width: 40px; height: 40px; border: 1px solid var(--portal-line); border-radius: 50%; background: white; color: var(--portal-ink); }
-.topbarActions > button svg { width: 18px; }
-.topbarActions > button span { position: absolute; top: -3px; right: -1px; min-width: 17px; min-height: 17px; display: grid; place-items: center; border-radius: 999px; color: white; background: #bd6648; font-size: .62rem; }
+.topbarActions > button, .notificationBell { position: relative; width: 40px; height: 40px; border: 1px solid var(--portal-line); border-radius: 50%; background: white; color: var(--portal-ink); }
+.topbarActions > button svg, .notificationBell svg { width: 18px; }
+.topbarActions > button span, .notificationBell span { position: absolute; top: -3px; right: -1px; min-width: 17px; min-height: 17px; display: grid; place-items: center; border-radius: 999px; color: white; background: #a2472e; font-size: .62rem; }
+.notificationInbox { position: relative; }
+.notificationBell { display: grid; place-items: center; cursor: pointer; }
+.notificationPanel { box-sizing: border-box; position: absolute; right: 0; top: calc(100% + 9px); width: min(360px, calc(100vw - 24px)); max-height: min(460px, 65vh); overflow: auto; padding: 14px; background: white; border: 1px solid var(--portal-line); border-radius: 14px; box-shadow: 0 12px 32px #12354026; }
+.notificationPanelHeading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.notificationPanelHeading h2 { font-size: 1.1rem; }
+.notificationPanelHeading button, .notificationPanel [role="alert"] button { min-height: 36px; color: var(--portal-teal); text-decoration: underline; cursor: pointer; }
+.notificationList { display: grid; margin: 0; padding: 0; list-style: none; }
+.notificationList li + li { border-top: 1px solid var(--portal-line); }
+.notificationList button { width: 100%; min-height: 48px; display: grid; gap: 2px; text-align: left; padding: 9px 6px; cursor: pointer; }
+.notificationList button:hover, .notificationList button:focus-visible { background: var(--portal-mint); }
+.notificationList small { color: var(--portal-muted); }
+@media (max-width: 640px) {
+  .notificationInbox { position: static; }
+  .notificationPanel { right: 12px; }
+}
 .identity > span { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--portal-teal); color: white; font-weight: 750; }
 .identity div { display: grid; gap: 1px; }
 .identity b { font-size: .82rem; }
@@ -322,7 +337,9 @@
 .intakeRecord dt { font-weight: 600; }
 .intakeRecord dd { margin: 3px 0 0; white-space: pre-wrap; }
 .intakeActions { display: grid; gap: 10px; max-width: 640px; margin-top: 16px; }
-.intakeActions input, .intakeActions select, .intakeActions textarea { width: 100%; min-height: 44px; border: 1px solid #bdcec2; border-radius: 8px; padding: 10px; font: inherit; }
+.intakeActions input:not([type="checkbox"]), .intakeActions select, .intakeActions textarea { width: 100%; min-height: 44px; border: 1px solid #bdcec2; border-radius: 8px; padding: 10px; font: inherit; }
+.intakeConsent { display: flex; align-items: start; gap: 8px; }
+.intakeConsent input { margin-top: 4px; }
 .intakeActions textarea { min-height: 100px; }
 .intakeActions button, .intakeFields + button { min-height: 44px; padding: 10px 16px; border: 0; border-radius: 8px; background: #164d3b; color: #fff; cursor: pointer; }
 .intakeActions button:disabled { opacity: .55; cursor: wait; }

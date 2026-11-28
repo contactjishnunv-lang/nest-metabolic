@@ -35,7 +35,7 @@ export function LabReportStep({ value, onChange, connected = false }: { value: L
 
   return <div className="lab-preparation-step">
     <h1>Prepare for your medical consultation.</h1>
-    <p className="lede">{connected ? "Record whether reports are available. This form saves report details only; medical file upload is not available yet." : "Already have laboratory reports? You can preview the future submission pathway. Additional tests are recommended only when clinically appropriate."}</p>
+    <p className="lede">{connected ? "Record whether reports are available. You can attach them in your patient portal after saving the assessment." : "Already have laboratory reports? You can preview the future submission pathway. Additional tests are recommended only when clinically appropriate."}</p>
     <fieldset className="report-choice-grid">
       <legend className="sr-only">Choose your laboratory report status</legend>
       {choices.map(({ id, title, copy, icon: Icon }) => <label className={`report-choice${value.choice === id ? " is-selected" : ""}`} key={id}>
@@ -59,7 +59,7 @@ export function LabReportStep({ value, onChange, connected = false }: { value: L
         <button className="button secondary" type="button" onClick={addDemoDocument} disabled={value.demoDocuments.length > 0}>{value.demoDocuments.length ? "Example added" : "Add fictional examples"}</button>
       </div>}
       {value.demoDocuments.length > 0 && <div className="demo-document-list">{value.demoDocuments.map((document) => <span key={document}><FileCheck2 size={16}/>{document}<small>Fictional file</small></span>)}</div>}
-      <div className="report-privacy-note"><LockKeyhole size={18}/><p><b>No medical files are uploaded here.</b> {connected ? "Only the report details and preferences you enter are saved with your assessment. Secure file upload will be added separately." : "Nothing on this page is uploaded or stored."}</p></div>
+      <div className="report-privacy-note"><LockKeyhole size={18}/><p>{connected ? "This step saves report details and preferences. Attach medical files from the saved assessment in your patient portal." : "Nothing on this page is uploaded or stored."}</p></div>
     </section>}
 
     {value.choice === "none" && <div className="report-path-note"><FileText/><div><h2>That&apos;s okay.</h2><p>Your doctor can advise whether any investigations are needed. Missing reports do not prevent you from continuing to the initial assessment.</p></div></div>}

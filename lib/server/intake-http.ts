@@ -9,7 +9,7 @@ export async function requireIntakeIdentity() {
   return claims.sub;
 }
 
-export async function readIntakeBody<T>(request: Request, schema: z.ZodType<T>): Promise<T> {
+export function requireIntakeOrigin(request: Request) {
   const origin = request.headers.get("origin");
   const url = new URL(request.url);
   const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? url.host;
@@ -17,6 +17,10 @@ export async function readIntakeBody<T>(request: Request, schema: z.ZodType<T>):
   if ((origin && origin !== `${protocol}://${host}`) || request.headers.get("sec-fetch-site") === "cross-site") {
     throw new PortalAccessError("Cross-origin submissions are not allowed.", 403);
   }
+}
+
+export async function readIntakeBody<T>(request: Request, schema: z.ZodType<T>): Promise<T> {
+  requireIntakeOrigin(request);
   if (!request.headers.get("content-type")?.includes("application/json")) throw new PortalAccessError("Send a JSON request.", 415);
   if (Number(request.headers.get("content-length") ?? 0) > 24576) throw new PortalAccessError("The submission is too large.", 413);
   const text = await request.text();
