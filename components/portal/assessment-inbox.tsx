@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { IntakeRecord } from "@/lib/intake";
 import type { DemoUser, PortalRole } from "@/lib/portal/types";
 import styles from "@/components/portal/portal-system.module.css";
+import { AssessmentDocuments } from "@/components/portal/assessment-documents";
 
 export function AssessmentInbox({ records, role, doctors, onUpdated }: {
   records: IntakeRecord[]; role: PortalRole; doctors: DemoUser[];
@@ -38,7 +39,8 @@ export function AssessmentInbox({ records, role, doctors, onUpdated }: {
     {records.map(record => <article className={styles.intakeRecord} key={record.id}>
       <div><h3>{record.patientName}</h3><p>{new Date(record.submittedAt).toLocaleString("en-IN")} · {record.status}</p><small>Reference: {record.id}</small></div>
       {record.patientSummary && <p><b>Reviewer summary: </b>{record.patientSummary}</p>}
-      {record.answers && <details><summary>Review submitted answers</summary><dl>{Object.entries(record.answers).map(([key,value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl><p>Reports: {record.reports?.choice === "have" ? "Patient reports existing documents; no files uploaded" : "No reports available"}</p><p>Consent version: {record.consentVersion}</p></details>}
+      {record.answers && <details><summary>Review submitted answers</summary><dl>{Object.entries(record.answers).map(([key,value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl><p>At intake: {record.reports?.choice === "have" ? "Existing reports reported" : "No reports reported"}</p><p>Consent version: {record.consentVersion}</p></details>}
+      {(role === "patient" || role === "doctor") && <AssessmentDocuments assessmentId={record.id} canUpload={role === "patient"}/>}
       {role === "admin" && record.status !== "reviewed" && <div className={styles.intakeActions}>
         <label htmlFor={`doctor-${record.id}`}>Assign reviewer</label>
         <select id={`doctor-${record.id}`} value={selected[record.id] ?? record.assignedDoctorId ?? ""} disabled={!!busy} onChange={event=>setSelected(current=>({...current,[record.id]:event.target.value}))}>

@@ -31,6 +31,9 @@ import type { PortalMutation } from "@/lib/portal/mutations";
 import styles from "@/components/portal/portal-system.module.css";
 import { AssessmentInbox } from "@/components/portal/assessment-inbox";
 import { StaffManagement } from "@/components/portal/staff-management";
+import { AppointmentSchedule } from "@/components/portal/appointment-schedule";
+import { NotificationInbox } from "@/components/portal/notification-inbox";
+import type { Notification } from "@/lib/portal/notifications";
 
 type NavItem = { id: string; label: string; icon: typeof Activity };
 
@@ -93,6 +96,7 @@ const roleNavigation: Record<PortalRole, NavItem[]> = {
 export function PortalWorkspace({ initialSnapshot }: { initialSnapshot: PortalSnapshot }) {
   const [snapshot, setSnapshot] = useState(initialSnapshot);
   const [activeSection, setActiveSection] = useState("dashboard");
+  const [notificationTarget, setNotificationTarget] = useState<Notification | null>(null);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -136,6 +140,7 @@ export function PortalWorkspace({ initialSnapshot }: { initialSnapshot: PortalSn
 
   const selectSection = (id: string) => {
     setActiveSection(id);
+    setNotificationTarget(null);
     setMobileNavOpen(false);
     setMessage(null);
     setError(null);
@@ -149,6 +154,10 @@ export function PortalWorkspace({ initialSnapshot }: { initialSnapshot: PortalSn
       {snapshot.canSwitchDemoRoles ? <div className={styles.searchBox}><Search aria-hidden="true"/><span>Demo workspace</span></div> : <div className={styles.searchBox}><ShieldCheck aria-hidden="true"/><span>Protected account workspace</span></div>}
       <div className={styles.topbarActions}>
         {snapshot.canSwitchDemoRoles && <button type="button" aria-label="Demo notifications"><Bell/></button>}
+        {!snapshot.canSwitchDemoRoles && (role === "patient" || role === "doctor") && <NotificationInbox onOpen={item => {
+          selectSection(role === "doctor" && item.kind === "lab-report-submitted" ? "consultations" : "appointments");
+          setNotificationTarget(item);
+        }}/>}
         <div className={styles.identity}><span>{initials(snapshot.currentUser.name)}</span><div><b>{snapshot.currentUser.name}</b><small>{roleLabels[role]}</small></div><form action="/auth/signout" method="post"><button className={styles.profileLogout} type="submit" aria-label="Log out of your account">Log out</button></form></div>
       </div>
     </header>
@@ -181,7 +190,13 @@ export function PortalWorkspace({ initialSnapshot }: { initialSnapshot: PortalSn
       <AssessmentInbox records={snapshot.intakeAssessments} role={role} doctors={snapshot.visibleUsers.filter(user=>user.role==="doctor")} onUpdated={(records, revision)=>setSnapshot(current=>({...current,intakeAssessments:records,revision}))}/>
       {activeSection === "dashboard"
         ? <RoleDashboard snapshot={snapshot} patientName={patientName} busy={busy} perform={perform}/>
-        : <RoleModule section={activeSection} snapshot={snapshot} patientName={patientName} busy={busy} perform={perform}/>
+        : !snapshot.canSwitchDemoRoles && (
+          (activeSection === "appointments" && (role === "patient" || role === "doctor" || role === "admin"))
+          || (activeSection === "consultations" && role === "doctor")
+        )
+          ? <AppointmentSchedule key={notificationTarget?.id ?? activeSection} role={role} assessments={snapshot.intakeAssessments}
+            consultationsOnly={activeSection === "consultations"} focusBookingId={notificationTarget?.bookingId}/>
+          : <RoleModule section={activeSection} snapshot={snapshot} patientName={patientName} busy={busy} perform={perform}/>
       }
     </main>
   </div>;
@@ -245,7 +260,7 @@ function QueueContent({ snapshot, patientName, busy, perform }: WorkspaceProps) 
           {!request && <button disabled={!!busy} onClick={() => perform({ action: "prescription.submit", consent: true, prescriptionReference: "DEMO-ANJALI-2026", coldChainRequired: true }, "Prescription assistance request sent to the fictional partner pharmacy.")}>Request prescription help</button>}
         </div>
       </section>}
-      <article className={styles.nextAppointment}><CalendarDays/><div><span>Next appointment</span><h3>{next?.service ?? "No appointment scheduled"}</h3><p>{next ? formatDate(next.startsAt) : "Appointments will appear here once booking is available."}</p></div></article>
+      <article className={styles.nextAppointment}><CalendarDays/><div><span>Appointments</span><h3>{next?.service ?? "Consultation scheduling"}</h3><p>{next ? formatDate(next.startsAt) : "Open My appointments to check availability and manage your bookings."}</p></div></article>
       <div className={styles.patientCards}><article><span>Membership</span><strong>{membership?.plan ?? "No active membership"}</strong><p>{membership ? `${membership.used.fitness} of ${membership.allowances.fitness} fitness sessions used` : "No membership is required for independent services."}</p></article><article><span>Progress</span><strong>{patient ? `${bmi(patient.weightKg, patient.heightCm)} BMI` : "Not recorded"}</strong><p>{patient ? `${patient.weightKg} kg recorded` : "No measurements available"}</p></article></div>
       {quote && <article className={styles.quotePreview}><Store/><div><span>Verified demo quotation</span><h3>{quote.product}</h3><p>₹{quote.productPrice + quote.deliveryCharge + quote.tax} total. Payment remains pharmacy-controlled.</p></div><button disabled={!!busy} onClick={() => perform({ action: "quotation.accept", quotationId: quote.id }, "Quotation acceptance recorded in both patient and pharmacy views.")}>Accept demo quote</button></article>}
     </div>;
@@ -281,19 +296,27 @@ function dashboardMetrics(snapshot: PortalSnapshot) {
   const role = snapshot.currentUser.role;
   if (role === "admin") return [
     { label: "Fictional patients", value: String(snapshot.patients.length), note: `${snapshot.patients.filter((patient) => patient.administrativeStatus === "awaiting-review").length} awaiting review` },
-    { label: "Upcoming appointments", value: String(snapshot.appointments.filter((item) => item.status === "scheduled").length), note: "Across assigned services" },
+    snapshot.canSwitchDemoRoles
+      ? { label: "Upcoming appointments", value: String(snapshot.appointments.filter((item) => item.status === "scheduled").length), note: "Across assigned services" }
+      : { label: "Scheduling", value: "Appointments", note: "View bookings in the Appointments tab" },
     { label: "Active memberships", value: String(snapshot.memberships.filter((item) => item.status === "active").length), note: "Nest service records" },
     { label: "Open operations", value: String(snapshot.prescriptionRequests.filter((item) => item.verificationStatus !== "verified").length), note: "Pharmacy status only" },
   ];
   if (role === "patient") return [
-    { label: "Upcoming", value: String(snapshot.appointments.filter((item) => item.status === "scheduled").length), note: "Consultations" },
+    snapshot.canSwitchDemoRoles
+      ? { label: "Upcoming", value: String(snapshot.appointments.filter((item) => item.status === "scheduled").length), note: "Consultations" }
+      : { label: "Scheduling", value: "Appointments", note: "View availability in My appointments" },
     { label: "Care plans", value: String(snapshot.nutritionPlans.length + snapshot.fitnessPlans.length), note: "Published plans" },
     { label: "Membership", value: snapshot.memberships[0]?.plan ?? "Independent", note: snapshot.memberships[0]?.status ?? "No active plan" },
     { label: "Pharmacy", value: snapshot.prescriptionRequests[0]?.fulfillmentStatus.replaceAll("-", " ") ?? "No request", note: "Independent status" },
   ];
   if (role === "doctor") return [
-    { label: "Today", value: String(snapshot.appointments.length), note: "Assigned appointments" },
-    { label: "Draft notes", value: String(snapshot.consultations.filter((item) => item.status === "draft").length), note: "Need completion" },
+    snapshot.canSwitchDemoRoles
+      ? { label: "Today", value: String(snapshot.appointments.length), note: "Assigned appointments" }
+      : { label: "Scheduling", value: "Appointments", note: "Publish slots in the Appointments tab" },
+    snapshot.canSwitchDemoRoles
+      ? { label: "Draft notes", value: String(snapshot.consultations.filter((item) => item.status === "draft").length), note: "Need completion" }
+      : { label: "Clinical notes", value: "Consultations", note: "Draft and sign notes for attended visits" },
     { label: "Awaiting records", value: String(snapshot.consultations.filter((item) => item.status === "awaiting-records").length), note: "Clinical queue" },
     { label: "Escalations", value: String(snapshot.escalations.filter((item) => item.status === "open").length), note: "Assigned concerns" },
   ];
