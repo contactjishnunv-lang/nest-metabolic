@@ -1,240 +1,216 @@
 export const GLP1_REVIEW_SERVICE = {
-  id: "glp1-pharmacist-review",
-  name: "GLP-1 Pharmacist Review",
+  name: "GLP-1 Expert Review",
   price: 99,
-  status: "demonstration",
-  clinicalContentVersion: "draft-2026-10-31",
-} as const;
-
-export const GLP1_PROGRESS_STAGES = [
-  "Your Measurements",
-  "Medical History",
-  "Medicines",
-  "Your Priorities",
-  "Review & Next Steps",
-] as const;
-
-export type QuestionnaireScreenId =
-  | "measurements"
-  | "visit"
-  | "sex"
-  | "medical-history"
-  | "considerations"
-  | "medications"
-  | "glp1-history"
-  | "glp1-details"
-  | "experience"
-  | "priorities"
-  | "reports"
-  | "review";
-
-export const SCREEN_STAGE: Record<QuestionnaireScreenId, number> = {
-  measurements: 0,
-  visit: 0,
-  sex: 1,
-  "medical-history": 1,
-  considerations: 1,
-  medications: 2,
-  "glp1-history": 2,
-  "glp1-details": 2,
-  experience: 2,
-  priorities: 3,
-  reports: 3,
-  review: 4,
+  includes: [
+    "Clinical pharmacist-led questionnaire review and scheduled discussion",
+    "Review of current medications and relevant medication history",
+    "General GLP-1 medication information",
+    "Medication-safety guidance, including potential side effects, precautions and drug interactions",
+    "Preparation for an appropriate medical consultation, if eligible",
+  ],
+  excludes: [
+    "Medical diagnosis or determination of treatment eligibility",
+    "Doctor consultation or prescription",
+    "Medicines",
+    "Credits or discounts toward subsequent services",
+  ],
 };
 
-export type Option = { id: string; label: string };
-export type OptionGroup = { id: string; label: string; options: Option[] };
+export const DIRECT_CONSULTATION = {
+  name: "Direct Doctor Consultation",
+  includes: [
+    "One-to-one consultation with a qualified doctor (15 minutes)",
+    "Medical assessment of weight management concerns",
+    "Discussion of suitable treatment options",
+    "Personalised medical recommendations",
+    "Prescription, if clinically appropriate",
+  ],
+  excludes: [
+    "Medicines or medication costs",
+    "Laboratory investigations or diagnostic test charges",
+    "Follow-up consultations unless included in the selected package",
+  ],
+};
 
-export const VISIT_REASONS: Option[] = [
-  { id: "weight-management", label: "I'm exploring medically supervised weight-management options." },
-  { id: "safety", label: "I want to understand GLP-1 medication safety." },
-  { id: "metabolic-concern", label: "I have diabetes or another metabolic concern." },
-  { id: "current-glp1", label: "I'm already using a GLP-1 medication." },
-  { id: "past-glp1", label: "I've used a GLP-1 medication in the past." },
-  { id: "guidance", label: "I'm unsure and would like some guidance." },
+type Condition = { id: string; answer: string };
+type QuestionBase = { id: string; label: string; hint?: string; when?: Condition };
+type ChoiceQuestion = QuestionBase & { kind: "single" | "multi"; options: string[]; required?: boolean; exclusive?: string };
+type NumberQuestion = QuestionBase & { kind: "number"; unit: string; min: number; max?: number; integer?: boolean; required?: boolean };
+type TextQuestion = QuestionBase & { kind: "text" };
+export type Question = ChoiceQuestion | NumberQuestion | TextQuestion;
+export type QuestionGroup = { title?: string; questions: Question[] };
+export type QuestionnaireAnswers = Record<string, string | string[]>;
+
+const YES_NO = ["Yes", "No"];
+const OTHER = "Other (please specify)";
+const UNSURE_GOAL = "I am not sure, I would like the doctor's advice";
+const NO_METHODS = "None – I have not tried any weight management methods so far.";
+const DISCUSS = "Prefer to discuss with the doctor";
+const MEASUREMENT_LIMITS = {
+  height: { min: 80, max: 250 },
+  weight: { min: 20, max: 400 },
+};
+
+function single(id: string, label: string, options: string[], when?: Condition, hint?: string): ChoiceQuestion {
+  return { kind: "single", id, label, options, required: true, when, hint };
+}
+
+function multi(id: string, label: string, options: string[]): ChoiceQuestion {
+  return { kind: "multi", id, label, options };
+}
+
+function details(id: string, label: string, answerId: string, answer = "Yes"): TextQuestion {
+  return { kind: "text", id, label, when: { id: answerId, answer } };
+}
+
+export const ABOUT_YOU: QuestionGroup[] = [{
+  questions: [
+    { kind: "number", id: "age", label: "What is your age?", unit: "years", min: 18, max: 90, integer: true, required: true, hint: "18 to 90 years" },
+    single("gender", "What is your gender?", ["Male", "Female", "Other", "Prefer not to say"]),
+    single("pregnancy-screen", "Are you currently pregnant, planning pregnancy or breastfeeding?", YES_NO, { id: "gender", answer: "Female" }),
+    { kind: "number", id: "height", label: "What is your height?", unit: "cm", ...MEASUREMENT_LIMITS.height, required: true },
+    { kind: "number", id: "current-weight", label: "What is your current weight?", unit: "kg", ...MEASUREMENT_LIMITS.weight, required: true, hint: "Use a weight measured in the last month." },
+    { kind: "number", id: "goal-weight", label: "What is your goal weight?", unit: "kg", ...MEASUREMENT_LIMITS.weight, required: true },
+    multi("goal-unsure", "Goal weight preference", [UNSURE_GOAL]),
+    { kind: "number", id: "waist", label: "What is your waist circumference?", unit: "cm", min: 1, hint: "Optional" },
+    single("visit-reason", "What brings you to Nest Metabolic today?", [
+      "I am exploring a medically supervised weight management programme.",
+      "I would like to know more about GLP-1 medications.",
+      "I would like a doctor’s consultation for a new health concern.",
+      "I would like a second opinion.",
+      OTHER,
+    ], undefined, "Choose the one that best describes you."),
+    details("visit-other", "Please specify why you are visiting", "visit-reason", OTHER),
+    single("health-goal", "What is your main health goal?", [
+      "Fat Loss",
+      "Improve my metabolic health (blood sugar, cholesterol, blood pressure)",
+      "Manage a health condition linked to weight (for example diabetes, PCOS, thyroid problems, fatty liver)",
+      "I am not sure, I would like the doctor’s advice",
+    ], undefined, "Choose the one that matters most to you."),
+    { ...multi("methods", "Which weight management methods have you tried before?", [
+      "Dietary changes",
+      "Intermittent fasting",
+      "Calorie counting or calorie restriction",
+      "Dietitian-guided weight management programme",
+      "Weight-loss medications (e.g., semaglutide or tirzepatide)",
+      "Weight-loss surgery (bariatric surgery)",
+      OTHER,
+      NO_METHODS,
+    ]), exclusive: NO_METHODS, required: true, hint: "Select all that apply." },
+    details("methods-other", "Please specify any other methods", "methods", OTHER),
+  ],
+}];
+
+export const MEDICAL_HISTORY: QuestionGroup[] = [
+  { title: "Diabetes, Hormones & Thyroid", questions: [multi("diabetes", "Have you been diagnosed with any of the following conditions?", [
+    "Type 1 diabetes",
+    "Type 2 diabetes",
+    "Hypothyroidism (underactive thyroid)",
+    "Hyperthyroidism (overactive thyroid)",
+  ])] },
+  { title: "Heart & Kidney Conditions", questions: [multi("heart-kidney", "Do you currently have, or have you previously experienced, any of the following?", [
+    "Heart attack or stroke within the past 12 months",
+    "Coronary artery disease",
+    "Congestive heart failure",
+    "Resting heart rate consistently above 110 beats per minute",
+    "Blood pressure consistently above 160/100 mmHg",
+    "Severe kidney disease",
+    "Currently undergoing dialysis or expected to start dialysis",
+  ])] },
+  { title: "Digestive & Liver Conditions", questions: [multi("digestive-liver", "Have you ever been diagnosed with any of the following conditions?", [
+    "Gastroparesis or delayed stomach emptying",
+    "Bowel obstruction or serious digestive motility disorder",
+    "Inflammatory bowel disease, including Crohn’s disease or Ulcerative Colitis",
+    "Current or previous history of pancreatitis",
+    "Gallstone or Gallbladder disease",
+    "Severe liver disease, including cirrhosis",
+  ])] },
 ];
 
-export const SEX_OPTIONS: Option[] = [
-  { id: "female", label: "Female" },
-  { id: "male", label: "Male" },
-  { id: "intersex-or-other", label: "Intersex or another designation" },
-  { id: "prefer-not", label: "Prefer not to say" },
+export const HEALTH_BACKGROUND: QuestionGroup[] = [
+  { title: "Cancer History", questions: [multi("cancer", "Do you have any personal or family history of the following?", [
+    "Current cancer or undergoing cancer treatment",
+    "Personal or family history of medullary thyroid cancer",
+    "Personal or family history of Multiple Endocrine Neoplasia Syndrome Type 2 (MEN2)",
+    "Personal or family history of Other Cancer",
+  ])] },
+  { title: "Eye & Vision Health", questions: [multi("eye-health", "Do you currently experience, or have you been diagnosed with, any of the following?", [
+    "Diabetic retinopathy",
+    "NAION (Non-arteritic Anterior Ischemic Optic Neuropathy)",
+    "Blurred vision or other visual disturbances",
+  ])] },
+  { title: "Organ Transplant History", questions: [
+    single("transplant", "Have you ever undergone an organ transplant?", YES_NO),
+    single("anti-rejection", "Are you currently taking anti-rejection medication?", [...YES_NO, "Not applicable"], { id: "transplant", answer: "Yes" }),
+  ] },
+  { title: "Mental Health & Well-being", questions: [multi("mental-health", "Do any of the following apply to you?", [
+    "Current or previous history of depression or anxiety",
+    "Currently receiving treatment for a mental health condition",
+  ])] },
 ];
 
-export const PREGNANCY_OPTIONS: Option[] = [
-  { id: "pregnant", label: "I am currently pregnant." },
-  { id: "may-be-pregnant", label: "I may be pregnant." },
-  { id: "breastfeeding", label: "I am breastfeeding." },
-  { id: "planning", label: "I am planning a pregnancy." },
-  { id: "none", label: "None of these apply." },
-  { id: "unsure-private", label: "I'm unsure or would prefer to discuss this privately." },
+export const LIFESTYLE: QuestionGroup[] = [{
+  questions: [
+    single("alcohol", "Alcohol consumption", ["Never", "Occasionally", "Weekly", "Daily", "Previously consumed, but stopped", DISCUSS]),
+    single("smoking", "Smoking", ["Never smoked", "Currently smoking", "Previously smoked, but quit", DISCUSS]),
+    single("tobacco", "Tobacco use", ["Never used", "Currently using", "Previously used, but quit", DISCUSS]),
+    single("substance-use", "Other substance use", ["No", "Yes (please specify)", DISCUSS]),
+    details("substance-other", "Please specify the substance", "substance-use", "Yes (please specify)"),
+    single("activity", "Physical activity", ["Sedentary (little or no exercise)", "Lightly active", "Moderately active", "Very active"]),
+    single("diet", "Dietary habits", ["Vegetarian", "Non-vegetarian", "Eggetarian", "Vegan", "Other"]),
+    single("sleep", "Sleep pattern", ["Less than 5 hours", "5–6 hours", "7–8 hours", "More than 8 hours", "Irregular sleep pattern"]),
+  ],
+}];
+
+export const HEALTH_CONFIRMATION: QuestionGroup[] = [
+  { questions: [
+    single("other-health", "Do any other medical conditions, health concerns, or relevant medical history apply to you that have not been mentioned in this questionnaire?", YES_NO),
+    details("other-health-details", "Please provide details", "other-health"),
+    { ...multi("no-conditions", "If none of the listed conditions or circumstances apply to you, please confirm below.", ["None of the above"]), required: true },
+  ] },
+  { title: "Pregnancy and Lactation", questions: [multi("pregnancy-details", "Do any of the following apply to you currently?", [
+    "Currently pregnant",
+    "Planning to become pregnant in the next 6–12 months",
+    "Currently breastfeeding",
+  ])] },
 ];
 
-export const MEDICAL_HISTORY_GROUPS: OptionGroup[] = [
-  {
-    id: "heart-circulation",
-    label: "Heart and circulation",
-    options: [
-      ["coronary-artery-disease", "Coronary artery disease"],
-      ["heart-failure", "Heart failure"],
-      ["heart-attack", "Previous heart attack"],
-      ["stroke", "Previous stroke"],
-      ["high-blood-pressure", "High blood pressure"],
-      ["heart-rhythm", "Heart rhythm or unusually fast heart-rate concerns"],
-    ].map(([id, label]) => ({ id, label })),
-  },
-  {
-    id: "diabetes-hormones",
-    label: "Diabetes and hormones",
-    options: [
-      ["type-1-diabetes", "Type 1 diabetes"],
-      ["type-2-diabetes", "Type 2 diabetes"],
-      ["type-2-insulin", "Type 2 diabetes treated with insulin"],
-      ["thyroid-disease", "Thyroid disease, including untreated hypothyroidism"],
-      ["endocrine-disorder", "Other diagnosed endocrine disorders"],
-    ].map(([id, label]) => ({ id, label })),
-  },
-  {
-    id: "kidneys-liver",
-    label: "Kidneys and liver",
-    options: [
-      ["kidney-disease", "Chronic or severe kidney disease"],
-      ["dialysis", "Kidney dialysis"],
-      ["liver-disease", "Advanced liver disease or cirrhosis"],
-    ].map(([id, label]) => ({ id, label })),
-  },
-  {
-    id: "digestion",
-    label: "Stomach and digestion",
-    options: [
-      ["pancreatitis", "Previous or current pancreatitis"],
-      ["gallbladder", "Gallstones or gallbladder disease"],
-      ["gastroparesis", "Gastroparesis or delayed stomach emptying"],
-      ["bowel-obstruction", "Bowel obstruction or serious digestive motility disorder"],
-      ["ibd", "Inflammatory bowel disease, including Crohn's disease or ulcerative colitis"],
-    ].map(([id, label]) => ({ id, label })),
-  },
-  {
-    id: "thyroid-cancer",
-    label: "Thyroid and cancer history",
-    options: [
-      ["personal-mtc", "Personal history of medullary thyroid carcinoma"],
-      ["family-mtc", "Family history of medullary thyroid carcinoma"],
-      ["men2", "Personal or family history of MEN2"],
-      ["other-thyroid-cancer", "Other thyroid cancer, thyroid nodules or thyroid tumours"],
-      ["active-cancer", "Active cancer or cancer requiring ongoing follow-up"],
-    ].map(([id, label]) => ({ id, label })),
-  },
-  {
-    id: "eye-vision",
-    label: "Eye and vision health",
-    options: [
-      ["retinopathy", "Diabetic retinopathy"],
-      ["diabetes-vision", "Significant diabetes-related vision changes"],
-      ["serious-eye-disease", "Other serious eye disease under medical care"],
-    ].map(([id, label]) => ({ id, label })),
-  },
-  {
-    id: "mental-behavioural",
-    label: "Mental and behavioural health",
-    options: [
-      ["eating-disorder", "Current or previous eating disorder"],
-      ["mental-health-care", "A mental-health condition requiring active care"],
-      ["substance-use", "Concerns about alcohol or substance use"],
-    ].map(([id, label]) => ({ id, label })),
-  },
-  {
-    id: "other",
-    label: "Other conditions",
-    options: [
-      ["organ-transplant", "Organ transplant"],
-      ["another-condition", "Another significant medical condition not listed"],
-      ["none", "None of the above"],
-      ["not-sure", "Not sure"],
-    ].map(([id, label]) => ({ id, label })),
-  },
+export const MEDICATION_HISTORY: QuestionGroup[] = [
+  { title: "Current Medication Use", questions: [
+    single("current-medications", "Are you currently taking any prescription medications, over-the-counter medicines, or supplements?", YES_NO),
+    details("current-medication-details", "Please list the medication names, dosages, and frequency of use.", "current-medications"),
+  ] },
+  { title: "Previous Medication History", questions: [
+    single("previous-medications", "Have you previously taken any medications for weight management, diabetes, or other health conditions?", YES_NO),
+    details("previous-medication-details", "Please provide the medication names and duration of use.", "previous-medications"),
+  ] },
+  { title: "Medication Allergies", questions: [
+    single("medication-allergies", "Do you have any known allergies or adverse reactions to medications?", YES_NO),
+    details("medication-allergy-details", "Please specify the medication and describe the reaction.", "medication-allergies"),
+  ] },
 ];
 
-export const CONSIDERATION_OPTIONS: Option[] = [
-  ["bariatric-surgery", "I have previously undergone weight-loss or bariatric surgery."],
-  ["abdominal-surgery", "I have had major abdominal surgery within the past year."],
-  ["awaiting-procedure", "I am awaiting surgery or another procedure involving anaesthesia or sedation."],
-  ["opioids", "I regularly use opioid pain medication."],
-  ["blood-thinner", "I take blood-thinning medication."],
-  ["immunosuppressant", "I use medication that suppresses my immune system after an organ transplant."],
-  ["very-high-bp", "I have recently been told that my blood pressure is very high."],
-  ["high-heart-rate", "I have recently been told that my resting heart rate is unusually high."],
-  ["severe-vomiting", "I have experienced frequent or severe vomiting."],
-  ["none", "None of the above."],
-  ["not-sure", "I'm not sure."],
-].map(([id, label]) => ({ id, label }));
+export function selectedAnswers(answers: QuestionnaireAnswers, id: string): string[] {
+  const answer = answers[id];
+  return Array.isArray(answer) ? answer : answer ? [answer] : [];
+}
 
-export const GLP1_HISTORY_OPTIONS: Option[] = [
-  { id: "current", label: "Yes, I currently use one." },
-  { id: "previous", label: "Yes, I used one in the past." },
-  { id: "never", label: "No, I have never used one." },
-  { id: "not-sure", label: "I'm not sure." },
-];
+const MEDICAL_CHECKLISTS = ["diabetes", "heart-kidney", "digestive-liver", "cancer", "eye-health", "mental-health", "pregnancy-details"];
 
-export const GLP1_MEDICINES: Option[] = [
-  ["semaglutide", "Semaglutide"],
-  ["tirzepatide", "Tirzepatide"],
-  ["liraglutide", "Liraglutide"],
-  ["dulaglutide", "Dulaglutide"],
-  ["exenatide", "Exenatide"],
-  ["another", "Another medication"],
-  ["not-sure", "I'm not sure of the name."],
-].map(([id, label]) => ({ id, label }));
-
-export const EXPERIENCE_OPTIONS: Option[] = [
-  "Nausea",
-  "Vomiting",
-  "Constipation",
-  "Diarrhoea",
-  "Abdominal discomfort",
-  "Dizziness or symptoms that may be associated with low blood sugar",
-  "Difficulty eating or drinking enough",
-  "An allergic reaction",
-  "Another concern",
-  "No concerns to report",
-].map((label) => ({ id: label.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""), label }));
-
-export const PRIORITY_OPTIONS: Option[] = [
-  "Understanding whether medication is something I should discuss with a doctor",
-  "Understanding possible side effects",
-  "Managing treatment-related costs",
-  "Learning about medication safety",
-  "Protecting muscle strength during weight management",
-  "Understanding blood-glucose and metabolic-health concerns",
-  "Getting nutritional and lifestyle support",
-  "Understanding longer-term treatment and monitoring",
-  "Discussing my previous experience with medication",
-  "Another concern",
-].map((label) => ({ id: label.toLowerCase().replaceAll(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""), label }));
-
-export const MEASUREMENT_LIMITS = {
-  heightCm: { min: 80, max: 250 },
-  weightKg: { min: 20, max: 400 },
-  goalWeightKg: { min: 20, max: 400 },
-  age: { min: 1, max: 120 },
-} as const;
+export function isQuestionVisible(question: Question, answers: QuestionnaireAnswers) {
+  if (question.id === "goal-weight") return !selectedAnswers(answers, "goal-unsure").length;
+  if (question.id === "no-conditions") {
+    return answers["other-health"] === "No" && answers.transplant === "No"
+      && !(answers.gender === "Female" && answers["pregnancy-screen"] === "Yes")
+      && !MEDICAL_CHECKLISTS.some((id) => selectedAnswers(answers, id).length);
+  }
+  return !question.when || selectedAnswers(answers, question.when.id).includes(question.when.answer);
+}
 
 export function calculateQuestionnaireBmi(height: string, weight: string) {
   const heightCm = Number(height);
   const weightKg = Number(weight);
-  if (!Number.isFinite(heightCm) || !Number.isFinite(weightKg) || heightCm <= 0 || weightKg <= 0) return null;
-  if (heightCm < MEASUREMENT_LIMITS.heightCm.min || heightCm > MEASUREMENT_LIMITS.heightCm.max) return null;
-  if (weightKg < MEASUREMENT_LIMITS.weightKg.min || weightKg > MEASUREMENT_LIMITS.weightKg.max) return null;
+  if (!Number.isFinite(heightCm) || heightCm < MEASUREMENT_LIMITS.height.min || heightCm > MEASUREMENT_LIMITS.height.max
+      || !Number.isFinite(weightKg) || weightKg < MEASUREMENT_LIMITS.weight.min || weightKg > MEASUREMENT_LIMITS.weight.max) return null;
   return weightKg / (heightCm / 100) ** 2;
 }
-
-export const DEMO_WORKFLOW_STATES = [
-  "Draft",
-  "Awaiting Payment",
-  "Awaiting Pharmacist Review",
-  "Review Scheduled",
-  "Review Completed",
-  "Medical Consultation Suggested",
-  "Closed",
-] as const;
