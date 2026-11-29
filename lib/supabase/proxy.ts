@@ -47,7 +47,7 @@ export async function updateSession(request: NextRequest) {
     return copyCookies(response, NextResponse.redirect(loginUrl));
   }
 
-  if (authenticated && pathname === "/login") {
+  if (authenticated && (pathname === "/login" || pathname === "/signup")) {
     return copyCookies(response, NextResponse.redirect(new URL(safeAuthDestination(request.nextUrl.searchParams.get("next")), request.url)));
   }
 

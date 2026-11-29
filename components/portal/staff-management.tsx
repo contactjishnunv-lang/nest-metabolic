@@ -4,6 +4,8 @@ import { useState, type FormEvent } from "react";
 import { staffRoles, type StaffRecord } from "@/lib/staff";
 import type { PortalSnapshot } from "@/lib/portal/types";
 import styles from "@/components/portal/portal-system.module.css";
+import { StaffFields } from "./staff-fields";
+import { StaffInvitations } from "./staff-invitations";
 
 export function StaffManagement({ onUpdated }: { onUpdated: (snapshot: PortalSnapshot) => void }) {
   const [staff, setStaff] = useState<StaffRecord[] | null>(null);
@@ -54,17 +56,15 @@ export function StaffManagement({ onUpdated }: { onUpdated: (snapshot: PortalSna
     {staff === null ? <button type="button" className="button secondary" disabled={busy} onClick={() => void request()}>
       {busy ? "Loading staff…" : "Manage staff"}
     </button> : <>
-      <p>Approve a confirmed account after checking the professional’s credentials. Ask staff to confirm their email and stop at the patient profile form until you approve access.</p>
-      <form className={styles.intakeActions} onSubmit={event => submit(event)}>
-        <label>Staff email <input name="email" type="email" maxLength={254} required /></label>
-        <label>Staff name <input name="name" minLength={2} maxLength={120} required /></label>
-        <label>Professional role <select name="role" required>
-          <option value="">Choose a role</option>
-          {Object.entries(staffRoles).map(([role, label]) => <option key={role} value={role}>{label}</option>)}
-        </select></label>
-        <label>Credential check and approval reason <textarea name="reason" minLength={10} maxLength={500} required /></label>
-        <button disabled={busy}>Approve staff access</button>
-      </form>
+      <StaffInvitations />
+      <details>
+        <summary>Approve existing account</summary>
+        <p>Use this for a staff member who already has a confirmed Nest account.</p>
+        <form className={styles.intakeActions} onSubmit={event => submit(event)}>
+          <StaffFields />
+          <button disabled={busy}>Approve staff access</button>
+        </form>
+      </details>
       <h3>Staff roster</h3>
       {!staff.length && <p>No staff accounts have been approved.</p>}
       {staff.map(person => <article className={styles.intakeRecord} key={person.id}>

@@ -104,6 +104,10 @@ export function PortalWorkspace({ initialSnapshot }: { initialSnapshot: PortalSn
   const role = snapshot.currentUser.role;
   const navigation = roleNavigation[role];
   const activeLabel = navigation.find((item) => item.id === activeSection)?.label ?? navigation[0].label;
+  const showIntake = activeSection === "dashboard"
+    || (activeSection === "patients" && (role === "admin" || role === "doctor"))
+    || (activeSection === "records" && role === "patient")
+    || (activeSection === "reports" && role === "doctor");
 
   const patientName = (patientId: string) => snapshot.patients.find((patient) => patient.id === patientId)?.name ?? "Restricted patient";
 
@@ -186,8 +190,12 @@ export function PortalWorkspace({ initialSnapshot }: { initialSnapshot: PortalSn
       </div>
       {message && <div className={styles.successMessage} role="status"><Check/>{message}</div>}
       {error && <div className={styles.errorMessage} role="alert"><AlertTriangle/>{error}</div>}
-      {role === "admin" && !snapshot.canSwitchDemoRoles && <StaffManagement onUpdated={setSnapshot}/>}
-      <AssessmentInbox records={snapshot.intakeAssessments} role={role} doctors={snapshot.visibleUsers.filter(user=>user.role==="doctor")} onUpdated={(records, revision)=>setSnapshot(current=>({...current,intakeAssessments:records,revision}))}/>
+      {role === "admin" && !snapshot.canSwitchDemoRoles && <div hidden={activeSection !== "professionals"}>
+        <StaffManagement onUpdated={setSnapshot}/>
+      </div>}
+      <div hidden={!showIntake}>
+        <AssessmentInbox records={snapshot.intakeAssessments} role={role} doctors={snapshot.visibleUsers.filter(user=>user.role==="doctor")} onUpdated={(records, revision)=>setSnapshot(current=>({...current,intakeAssessments:records,revision}))}/>
+      </div>
       {activeSection === "dashboard"
         ? <RoleDashboard snapshot={snapshot} patientName={patientName} busy={busy} perform={perform}/>
         : !snapshot.canSwitchDemoRoles && (
@@ -195,7 +203,11 @@ export function PortalWorkspace({ initialSnapshot }: { initialSnapshot: PortalSn
           || (activeSection === "consultations" && role === "doctor")
         )
           ? <AppointmentSchedule key={notificationTarget?.id ?? activeSection} role={role} assessments={snapshot.intakeAssessments}
-            consultationsOnly={activeSection === "consultations"} focusBookingId={notificationTarget?.bookingId}/>
+            consultationsOnly={activeSection === "consultations"} focusBookingId={notificationTarget?.bookingId}
+            onAssessmentBooked={({ id, status, assignedDoctorId, revision }) => setSnapshot(current => revision < current.revision ? current : ({
+              ...current, revision,
+              intakeAssessments: current.intakeAssessments.map(record => record.id === id ? { ...record, status, assignedDoctorId } : record),
+            }))}/>
           : <RoleModule section={activeSection} snapshot={snapshot} patientName={patientName} busy={busy} perform={perform}/>
       }
     </main>
@@ -346,19 +358,41 @@ function planMetrics(plans: Array<{ status: string }>) {
 }
 
 function moduleRows(section: string, snapshot: PortalSnapshot, patientName: (id: string) => string) {
-  if (section === "reports") return snapshot.intakeAssessments.filter(item=>item.reports).map(item=>({id:item.id,eyebrow:"Report availability",title:item.patientName,detail:item.reports?.choice==="have" ? "Reports described by the patient; no file uploaded." : "No reports available.",status:item.status}));
+  const role = snapshot.currentUser.role;
+  if (section === "reports") return snapshot.intakeAssessments.filter(item=>item.reports).map(item=>({id:item.id,eyebrow:"Report availability at intake",title:item.patientName,detail:item.reports?.choice==="have" ? "The patient reported having existing reports." : "The patient did not report existing reports at intake.",status:item.status}));
   if (section === "medications") return snapshot.intakeAssessments.filter(item=>item.answers).map(item=>({id:item.id,eyebrow:"Patient-provided information",title:item.patientName,detail:item.answers!.medications,status:item.status}));
-  if (section === "patients" || section === "records" || section === "assessments") return snapshot.patients.map((patient) => ({ id: patient.id, eyebrow: patient.city, title: patient.name, detail: `${patient.age} years. ${patient.membership}. ${patient.preferredLanguage}.`, status: patient.administrativeStatus }));
-  if (section === "appointments" || section === "followups") return snapshot.appointments.map((item) => ({ id: item.id, eyebrow: formatDate(item.startsAt), title: patientName(item.patientId), detail: item.service, status: item.status }));
+  if (section === "patients" || section === "records") return snapshot.patients.map((patient) => ({ id: patient.id, eyebrow: patient.city, title: patient.name, detail: `${patient.age} years. ${patient.membership}. ${patient.preferredLanguage}.`, status: patient.administrativeStatus }));
+  if (section === "assessments") return snapshot.referrals.filter(item => item.discipline === role).map(item => ({ id: item.id, eyebrow: "Assigned referral", title: patientName(item.patientId), detail: item.reason, status: item.status }));
+  if (section === "appointments" || section === "followups") {
+    const appointments = snapshot.appointments.map((item) => ({ id: item.id, eyebrow: formatDate(item.startsAt), title: patientName(item.patientId), detail: item.service, status: item.status }));
+    if (section !== "followups" || role !== "nutritionist") return appointments;
+    return [...appointments, ...snapshot.nutritionPlans.filter(item => item.followUp || item.status === "revision-due").map(item => ({ id: item.id, eyebrow: "Nutrition follow-up", title: patientName(item.patientId), detail: item.followUp ?? item.title, status: item.status }))];
+  }
   if (section === "consultations") return snapshot.consultations.map((item) => ({ id: item.id, eyebrow: "Clinical workspace", title: patientName(item.patientId), detail: item.presentingConcern, status: item.status }));
   if (section === "reviews") return snapshot.pharmacistReviews.map((item) => ({ id: item.id, eyebrow: `₹99 review · ${item.questionnaireScreens} screens`, title: patientName(item.patientId), detail: `${item.medicationCount} medicines. ${item.reportedConcerns.join(", ")}.`, status: item.status }));
-  if (section === "plans" || section === "care") return [...snapshot.nutritionPlans.map((item) => ({ id: item.id, eyebrow: "Nutrition", title: patientName(item.patientId), detail: item.followUp ?? item.title, status: item.status })), ...snapshot.fitnessPlans.map((item) => ({ id: item.id, eyebrow: "Activity", title: patientName(item.patientId), detail: item.followUp ?? item.title, status: item.status })), ...snapshot.referrals.map((item) => ({ id: item.id, eyebrow: "Referral", title: patientName(item.patientId), detail: item.discipline.replace("-", " "), status: item.status }))];
-  if (section === "membership") return snapshot.memberships.map((item) => ({ id: item.id, eyebrow: item.startsOn, title: item.plan, detail: `Runs until ${item.endsOn}.`, status: item.status }));
-  if (["prescription", "verification", "fulfilment", "incidents"].includes(section)) return snapshot.prescriptionRequests.map((item) => ({ id: item.id, eyebrow: item.prescriptionReference, title: patientName(item.patientId), detail: `${item.verificationStatus}. ${item.fulfillmentStatus}.`, status: item.coldChainRequired ? "cold-chain check" : item.fulfillmentStatus }));
+  if (section === "plans" || section === "care") return [
+    ...(role === "fitness-trainer" ? [] : snapshot.nutritionPlans).map((item) => ({ id: item.id, eyebrow: "Nutrition", title: patientName(item.patientId), detail: item.followUp ?? item.title, status: item.status })),
+    ...(role === "nutritionist" ? [] : snapshot.fitnessPlans).map((item) => ({ id: item.id, eyebrow: "Activity", title: patientName(item.patientId), detail: item.followUp ?? item.title, status: item.status })),
+    ...snapshot.referrals.filter(item => section === "care" || item.discipline === role).map((item) => ({ id: item.id, eyebrow: "Referral", title: patientName(item.patientId), detail: item.discipline.replace("-", " "), status: item.status })),
+  ];
+  if (section === "membership" || section === "memberships") return snapshot.memberships.map((item) => ({ id: item.id, eyebrow: section === "memberships" ? patientName(item.patientId) : item.startsOn, title: item.plan, detail: `Runs until ${item.endsOn}.`, status: item.status }));
+  if (section === "progress") return snapshot.patients.map(patient => ({ id: patient.id, eyebrow: "Saved patient profile", title: `${patient.weightKg} kg`, detail: `${patient.heightCm} cm · BMI ${bmi(patient.weightKg, patient.heightCm)}`, status: "Recorded" }));
+  if (["prescription", "verification", "fulfilment", "incidents"].includes(section)) {
+    return snapshot.prescriptionRequests.filter((item) => {
+      if (section === "verification") return item.verificationStatus === "queued" || item.verificationStatus === "clarification-required";
+      if (section === "fulfilment") return item.verificationStatus === "verified" && item.fulfillmentStatus !== "not-started" && item.fulfillmentStatus !== "cancelled";
+      if (section === "incidents") return item.verificationStatus === "clarification-required" || item.verificationStatus === "cancelled" || item.fulfillmentStatus === "cancelled";
+      return true;
+    }).map((item) => ({ id: item.id, eyebrow: item.prescriptionReference, title: patientName(item.patientId), detail: `${item.verificationStatus}. ${item.fulfillmentStatus}.`, status: item.coldChainRequired ? "cold-chain check" : item.fulfillmentStatus }));
+  }
   if (section === "quotations") return snapshot.quotations.map((item) => ({ id: item.id, eyebrow: item.stock, title: item.product, detail: `₹${item.productPrice} plus ₹${item.deliveryCharge} delivery.`, status: item.status }));
-  if (["quality", "escalations", "safety"].includes(section)) return snapshot.escalations.map((item) => ({ id: item.id, eyebrow: item.severity, title: patientName(item.patientId), detail: item.concern, status: item.status }));
-  if (section === "professionals") return snapshot.visibleUsers.map((item) => ({ id: item.id, eyebrow: roleLabels[item.role], title: item.name, detail: item.email, status: "Registered account" }));
-  return snapshot.auditEvents.map((item) => ({ id: item.id, eyebrow: item.entityType, title: item.action.replaceAll(".", " "), detail: new Date(item.at).toLocaleString("en-IN"), status: item.role }));
+  if (section === "quality" || section === "escalations" || section === "safety") {
+    const escalations = snapshot.escalations.map((item) => ({ id: item.id, eyebrow: item.severity, title: patientName(item.patientId), detail: item.concern, status: item.status }));
+    if (section !== "quality") return escalations;
+    return [...escalations, ...snapshot.auditEvents.map((item) => ({ id: item.id, eyebrow: item.entityType, title: item.action.replaceAll(".", " "), detail: new Date(item.at).toLocaleString("en-IN"), status: roleLabels[item.role] }))];
+  }
+  if (section === "professionals") return snapshot.visibleUsers.filter((item) => item.role !== "patient" && item.role !== "admin").map((item) => ({ id: item.id, eyebrow: roleLabels[item.role], title: item.name, detail: item.email, status: "Registered account" }));
+  return [];
 }
 
 function ScopeBoundary({ role }: { role: PortalRole }) {
