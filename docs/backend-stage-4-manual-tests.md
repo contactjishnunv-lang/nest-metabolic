@@ -1,7 +1,7 @@
 # Backend stage 4 · Level 3 appointment scheduling
 
 Use a staging Supabase project with all migrations through
-`20261129163341_assign_assessment_on_booking.sql`. Turn off demo role switching. Prepare
+`20261212171805_assign_assessment_on_booking.sql`. Turn off demo role switching. Prepare
 one approved doctor, a second doctor, a non-demo admin and two fictional
 onboarded patients with saved assessments in separate browser profiles. Start the app with `pnpm dev`.
 

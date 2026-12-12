@@ -44,7 +44,7 @@ organization and partner verification remain a separate stage.
 
 ## Admin invitations
 
-Apply `20261129160842_staff_invitations.sql` to the test project. In the app's
+Apply `20261212171721_staff_invitations.sql` to the test project. In the app's
 server environment set `SUPABASE_STAFF_INVITES_SERVER_KEY` to a secret key for
 that project and `STAFF_INVITE_APP_ORIGIN` to the environment's exact origin
 (for example `http://127.0.0.1:5173` when running `pnpm dev`). In Supabase
