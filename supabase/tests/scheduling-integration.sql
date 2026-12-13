@@ -18,14 +18,18 @@ select public.patient_onboard('{"fullName":"Fictional Schedule Patient A","city"
 select set_config('request.jwt.claim.sub','40000000-0000-0000-0000-000000000002',true);
 select public.patient_onboard('{"fullName":"Fictional Schedule Patient B","city":"Kochi","age":30,"heightCm":170,"weightKg":75,"preferredLanguage":"English","phone":""}');
 reset role;
-insert into public.portal_assessments(id,patient_id,auth_user_id,request_id,answers,report_preparation)
-select fixture.assessment::uuid,p.patient_id,p.auth_user_id,gen_random_uuid(),'{}','{}'
+insert into public.portal_assessments(id,patient_id,auth_user_id,request_id,answers,report_preparation,intake_approval)
+select fixture.assessment::uuid,p.patient_id,p.auth_user_id,gen_random_uuid(),'{}','{}',
+  case when fixture.assessment='40000000-0000-0000-0000-000000000006' then 'pending' else 'legacy' end
 from (values
   ('40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000006'),
   ('40000000-0000-0000-0000-000000000002','40000000-0000-0000-0000-000000000007'),
   ('40000000-0000-0000-0000-000000000002','40000000-0000-0000-0000-000000000008')
 ) fixture(identity,assessment)
 join public.portal_patient_profiles p on p.auth_user_id=fixture.identity::uuid;
+insert into public.portal_assessment_consents(assessment_id,auth_user_id,patient_id,version,notice)
+select id,auth_user_id,patient_id,'assessment-preview-v1','Fictional scheduling test consent'
+from public.portal_assessments where id='40000000-0000-0000-0000-000000000006';
 set local role authenticated;
 do $test$
 declare
@@ -74,6 +78,13 @@ begin
     perform public.portal_schedule(change||'{"consent":false}');
     raise exception 'Booking accepted without consent';
   exception when invalid_parameter_value then null; end;
+  begin
+    perform public.portal_schedule(change);
+    raise exception 'Pending assessment could be booked' using errcode='XX000';
+  exception when raise_exception then assert SQLERRM='This assessment is waiting for Admin approval before booking.'; end;
+  perform set_config('request.jwt.claim.sub',admin_id,true);
+  perform public.assessment_update(null,jsonb_build_object('action','approve-intake','assessmentId',assessment_a));
+  perform set_config('request.jwt.claim.sub',patient_a,true);
   assert public.assessment_list()->0->>'status'='submitted','A rejected booking changed the assessment';
   result := public.portal_schedule(change);
   booking := (result->'bookings'->0->>'id')::uuid;

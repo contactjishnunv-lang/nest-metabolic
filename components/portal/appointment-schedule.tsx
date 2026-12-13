@@ -41,6 +41,7 @@ export function AppointmentSchedule({ role, assessments, consultationsOnly = fal
   const [message, setMessage] = useState("");
   const [selectedSlot, setSelectedSlot] = useState("");
   const requests = useRef(new Map<string, string>());
+  const bookableAssessments = assessments.filter(assessment => assessment.intakeApproval !== "pending");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -130,10 +131,11 @@ export function AppointmentSchedule({ role, assessments, consultationsOnly = fal
       {role === "patient" && <>
         <h3>Available appointments</h3>
         {!assessments.length ? <p><Link href="/assessment">Submit an assessment</Link> before booking.</p>
+          : !bookableAssessments.length ? <p>Your assessment is waiting for Admin approval. Refresh this page after approval to book.</p>
           : schedule.slots.length ? <form className={styles.intakeActions} onSubmit={book}>
-          <label>Assessment <select name="assessment" required defaultValue={assessments.length === 1 ? assessments[0].id : ""}>
+          <label>Assessment <select name="assessment" required defaultValue={bookableAssessments.length === 1 ? bookableAssessments[0].id : ""}>
             <option value="">Choose a submitted assessment</option>
-            {assessments.map(assessment => <option key={assessment.id} value={assessment.id}>
+            {bookableAssessments.map(assessment => <option key={assessment.id} value={assessment.id}>
               {formatSlot(assessment.submittedAt)} · {assessment.id.slice(0, 8)}
             </option>)}
           </select></label>

@@ -33,6 +33,7 @@ import { AssessmentInbox } from "@/components/portal/assessment-inbox";
 import { StaffManagement } from "@/components/portal/staff-management";
 import { AppointmentSchedule } from "@/components/portal/appointment-schedule";
 import { NotificationInbox } from "@/components/portal/notification-inbox";
+import { ReferralHandoffPanel } from "@/components/portal/referral-handoffs";
 import type { Notification } from "@/lib/portal/notifications";
 
 type NavItem = { id: string; label: string; icon: typeof Activity };
@@ -93,6 +94,16 @@ const roleNavigation: Record<PortalRole, NavItem[]> = {
   ],
 };
 
+const referralModes = {
+  admin: "admin",
+  patient: "patient",
+  "clinical-pharmacist": "provider",
+  nutritionist: "provider",
+  "fitness-trainer": "provider",
+} as const satisfies Partial<Record<PortalRole, "admin" | "patient" | "provider">>;
+
+const referralTab = { id: "referrals", label: "Referrals", icon: ClipboardList };
+
 export function PortalWorkspace({ initialSnapshot }: { initialSnapshot: PortalSnapshot }) {
   const [snapshot, setSnapshot] = useState(initialSnapshot);
   const [activeSection, setActiveSection] = useState("dashboard");
@@ -102,7 +113,10 @@ export function PortalWorkspace({ initialSnapshot }: { initialSnapshot: PortalSn
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const role = snapshot.currentUser.role;
-  const navigation = roleNavigation[role];
+  const referralMode = !snapshot.canSwitchDemoRoles && role in referralModes
+    ? referralModes[role as keyof typeof referralModes]
+    : undefined;
+  const navigation = referralMode ? [...roleNavigation[role], referralTab] : roleNavigation[role];
   const activeLabel = navigation.find((item) => item.id === activeSection)?.label ?? navigation[0].label;
   const showIntake = activeSection === "dashboard"
     || (activeSection === "patients" && (role === "admin" || role === "doctor"))
@@ -194,10 +208,12 @@ export function PortalWorkspace({ initialSnapshot }: { initialSnapshot: PortalSn
         <StaffManagement onUpdated={setSnapshot}/>
       </div>}
       <div hidden={!showIntake}>
-        <AssessmentInbox records={snapshot.intakeAssessments} role={role} doctors={snapshot.visibleUsers.filter(user=>user.role==="doctor")} onUpdated={(records, revision)=>setSnapshot(current=>({...current,intakeAssessments:records,revision}))}/>
+        <AssessmentInbox records={snapshot.intakeAssessments} role={role} canApproveIntake={!snapshot.canSwitchDemoRoles} doctors={snapshot.visibleUsers.filter(user=>user.role==="doctor")} onUpdated={(records, revision)=>setSnapshot(current=>({...current,intakeAssessments:records,revision}))}/>
       </div>
       {activeSection === "dashboard"
         ? <RoleDashboard snapshot={snapshot} patientName={patientName} busy={busy} perform={perform}/>
+        : activeSection === "referrals" && referralMode
+          ? <ReferralHandoffPanel mode={referralMode}/>
         : !snapshot.canSwitchDemoRoles && (
           (activeSection === "appointments" && (role === "patient" || role === "doctor" || role === "admin"))
           || (activeSection === "consultations" && role === "doctor")

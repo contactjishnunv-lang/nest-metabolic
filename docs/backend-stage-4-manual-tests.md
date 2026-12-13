@@ -4,6 +4,8 @@ Use a staging Supabase project with all migrations through
 `20261212171805_assign_assessment_on_booking.sql`. Turn off demo role switching. Prepare
 one approved doctor, a second doctor, a non-demo admin and two fictional
 onboarded patients with saved assessments in separate browser profiles. Start the app with `pnpm dev`.
+When testing with the Admin intake approval migration installed, approve each new
+assessment under **Admin → Patients** before using it for booking.
 
 1. As the first doctor, open **Appointments**. Enter a future time on the hour
    or half hour in IST and click **Publish availability**. Confirm it appears

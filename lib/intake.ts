@@ -52,9 +52,11 @@ export const assessmentSubmissionSchema = z.object({
 }).strict();
 
 export const assessmentUpdateSchema = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("approve-intake"), assessmentId: z.string().uuid() }).strict(),
   z.object({ action: z.literal("assign"), assessmentId: z.string().uuid(), doctorId: z.string().min(1).max(100) }).strict(),
   z.object({ action: z.literal("review"), assessmentId: z.string().uuid(), patientSummary: z.string().trim().min(10).max(2000) }).strict(),
 ]);
+export type AssessmentUpdate = z.infer<typeof assessmentUpdateSchema>;
 
 export type IntakeRecord = {
   id: string;
@@ -65,6 +67,8 @@ export type IntakeRecord = {
   assignedDoctorId: string | null;
   planInterest: "start" | "progress" | null;
   patientSummary: string | null;
+  intakeApproval?: "legacy" | "pending" | "approved";
+  intakeDetails?: { city: string; preferredLanguage: string; consentRecorded: boolean };
   answers?: AssessmentAnswers;
   reports?: z.infer<typeof assessmentSubmissionSchema>["reports"];
   consentVersion?: string;
