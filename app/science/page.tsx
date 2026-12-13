@@ -110,7 +110,7 @@ export default function SciencePage() {
           </div>
           <div className={styles.closingActions}>
             <Link className={styles.primaryAction} href="/assessment">Check My Eligibility <ArrowRight size={17} aria-hidden="true" /></Link>
-            <Link className={styles.closingLink} href="/how-it-works">See How Nest Works</Link>
+            <Link className={styles.closingLink} href="/how-it-works">See How ObeNext Works</Link>
             <span><ShieldCheck size={16} aria-hidden="true" />Educational, private and clinician-led</span>
           </div>
         </div>

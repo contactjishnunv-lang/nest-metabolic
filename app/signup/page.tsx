@@ -36,6 +36,6 @@ export default async function SignupPage({ searchParams }: {
       <div className={styles.authActions}><AuthSubmit label="Create account" pendingLabel="Creating account…" /></div>
     </form>
     <p className={styles.authSwitch}>Already have an account? <Link href={login}>Sign in</Link></p>
-    <p className={styles.authHint}>Joining as staff? Ask Nest operations to send you an invitation.</p>
+    <p className={styles.authHint}>Joining as staff? Ask ObeNext operations to send you an invitation.</p>
   </AuthCard>;
 }

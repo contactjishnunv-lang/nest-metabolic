@@ -59,7 +59,7 @@ export const programmes: readonly Programme[] = [
     id: "obesity-metabolic-health",
     name: "Obesity & Metabolic Health",
     strapline: "Personalised Weight & Metabolic Care",
-    description: "Expanded metabolic-health services under development, complementing Nest's existing metabolic-care focus.",
+    description: "Expanded metabolic-health services under development, complementing ObeNext's existing metabolic-care focus.",
     services: [
       "Medical Weight Management",
       "GLP-1 Therapy Assessment & Follow-up",
@@ -74,7 +74,7 @@ export const programmes: readonly Programme[] = [
       alt: "A woman completing a guided resistance exercise in a bright wellness studio",
       position: "center 45%",
     },
-    currentCareNote: "Nest's current Initial Metabolic Assessment, Nest Start, Nest Progress and GLP-1 care remain available. The expanded services listed here are planned additions.",
+    currentCareNote: "ObeNext's current Initial Metabolic Assessment, Nest Start, Nest Progress and GLP-1 care remain available. The expanded services listed here are planned additions.",
   },
   {
     id: "womens-hormonal-health",

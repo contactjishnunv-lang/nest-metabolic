@@ -6,8 +6,8 @@ import { ProgrammeCard } from "@/components/programme-card";
 import { programmes } from "@/lib/programmes";
 
 export const metadata: Metadata = {
-  title: "Other Programmes | Nest Metabolic",
-  description: "Explore the clinician-led endocrine and metabolic care programmes Nest Metabolic is planning for the future.",
+  title: "Other Programmes | ObeNext",
+  description: "Explore the clinician-led endocrine and metabolic care programmes ObeNext is planning for the future.",
 };
 
 export default function ProgrammesPage() {
@@ -48,7 +48,7 @@ export default function ProgrammesPage() {
             <h2 id="availability-title">Planned, not bookable.</h2>
           </div>
           <div className="programmes-availability-copy">
-            <p>These programme outlines show areas Nest is exploring. They are informational only and do not represent active services, confirmed launch dates or treatment availability.</p>
+            <p>These programme outlines show areas ObeNext is exploring. They are informational only and do not represent active services, confirmed launch dates or treatment availability.</p>
             <ul aria-label="Programme availability information">
               <li><CircleCheck aria-hidden="true" /> No booking or payment is available.</li>
               <li><ShieldCheck aria-hidden="true" /> Clinical suitability would always require individual assessment.</li>
@@ -89,7 +89,7 @@ export default function ProgrammesPage() {
         <div className="section-shell programmes-current-care-inner">
           <div>
             <p className="eyebrow">Care available now</p>
-            <h2 id="current-care-title">Start with Nest’s current metabolic-care pathway.</h2>
+            <h2 id="current-care-title">Start with ObeNext’s current metabolic-care pathway.</h2>
             <p>Explore the Initial Metabolic Assessment, Nest Start, Nest Progress and current GLP-1 care information.</p>
           </div>
           <div className="programmes-current-actions">

@@ -106,7 +106,7 @@ export const patientProfiles: Record<PatientProfileId, PatientProfile> = {
   prescription: {
     id: "prescription", shortLabel: "Prescription", label: "Prescription assistance only",
     plan: "Prescription assistance", status: "Independent pharmacy review",
-    summary: "Track a permitted request without a Nest membership or initial consultation.",
+    summary: "Track a permitted request without a ObeNext membership or initial consultation.",
     credit: "Not required", creditNote: "No membership or ₹499 consultation requirement",
     nextAppointment: { day: "19", month: "OCT", time: "11:45 AM", title: "Pharmacist follow-up", clinician: "Independent pharmacy demo" },
     metrics: [

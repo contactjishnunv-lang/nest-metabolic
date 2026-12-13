@@ -25,7 +25,7 @@ function EditorialHero() {
       <div className="how-hero-scrim" aria-hidden="true" />
       <div className="how-hero-inner">
         <div className="how-hero-copy reveal">
-          <p className="eyebrow">How Nest works</p>
+          <p className="eyebrow">How ObeNext works</p>
           <h1 id="how-hero-title">Start with understanding. Progress with medical guidance.</h1>
           <p className="lede">A clear ₹499 assessment journey that accepts existing reports, supports patients without reports and keeps testing clinician-directed.</p>
           <div className="button-row">

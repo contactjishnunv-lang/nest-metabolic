@@ -18,7 +18,7 @@ export default function Page() {
       <div className="prescription-hero-copy">
         <p className="eyebrow">Independent prescription assistance</p>
         <h1>Already prescribed? See what happens next.</h1>
-        <p className="lede">Nest can explain a future coordination pathway between you and an independent licensed pharmacy. Membership is not required, and product preference never replaces pharmacy verification or prescriber authorization.</p>
+        <p className="lede">ObeNext can explain a future coordination pathway between you and an independent licensed pharmacy. Membership is not required, and product preference never replaces pharmacy verification or prescriber authorization.</p>
         <div className="button-row"><Link className="button primary" href="/portal">Open patient portal <ArrowRight size={17}/></Link><a className="button secondary" href="#prescription-demo-title">Explore the demo</a><Link className="button secondary" href="/safety">Read safety information</Link></div>
       </div>
       <div className="prescription-hero-panel" aria-label="Prescription assistance safeguards">

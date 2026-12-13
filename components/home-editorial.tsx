@@ -53,7 +53,7 @@ export function CarePathSection() {
         <div className="care-path-heading">
           <div>
             <p className="eyebrow">Your care journey</p>
-            <h2 id="care-path-title">How your Nest care begins</h2>
+            <h2 id="care-path-title">How your ObeNext care begins</h2>
           </div>
           <p className="lede">A considered path from understanding your health to staying supported over time.</p>
         </div>
@@ -97,7 +97,7 @@ export function ClinicianTrustSection() {
         <div className="clinician-trust-copy">
           <p className="eyebrow">Medical team</p>
           <h2 id="clinician-trust-title">Care guided by qualified medical professionals.</h2>
-          <p className="lede">Clinician profiles, credentials and availability will be shown once verified and published. Until then, Nest will not invent identities or imply affiliations.</p>
+          <p className="lede">Clinician profiles, credentials and availability will be shown once verified and published. Until then, ObeNext will not invent identities or imply affiliations.</p>
           <div className="clinician-principles">
             <div><BadgeCheck size={20} /><span><b>Clinician-led decisions</b><small>Treatment is considered only after individual assessment.</small></span></div>
             <div><ShieldCheck size={20} /><span><b>Transparent profiles</b><small>Qualifications and registration details will be shown when verified.</small></span></div>

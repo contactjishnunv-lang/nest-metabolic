@@ -16,7 +16,7 @@ const steps = [
 
 const principles = [
   ["Clinical judgement", "A prescription or test is never guaranteed."],
-  ["Clear boundaries", "Know what Nest provides before you commit."],
+  ["Clear boundaries", "Know what ObeNext provides before you commit."],
   ["Connected follow-up", "Bring treatment, symptoms and progress into one view."],
 ] as const;
 
@@ -36,7 +36,7 @@ export default function HomepageCandidatePage() {
         <div className={styles.actions}><Link className={styles.primary} href="/initial-consultation">View Initial Assessment <ArrowRight size={17}/></Link><Link className={styles.secondary} href="/how-it-works">See how care works</Link></div>
         <div className={styles.heroFoot}><LockKeyhole size={15}/><span>Private screening</span><i/><ShieldCheck size={15}/><span>Independent clinical judgement</span></div>
       </div>
-      <p className={styles.imageLabel}>Illustrative image · Not a Nest patient</p>
+      <p className={styles.imageLabel}>Illustrative image · Not a ObeNext patient</p>
     </section>
 
     <section className={styles.assurance} aria-label="Care principles">
@@ -46,8 +46,8 @@ export default function HomepageCandidatePage() {
     <section className={styles.pathways}>
       <div className={styles.sectionIntro}><p className={styles.eyebrow}>Choose the right first step</p><h2>Start from where you are.</h2><p>Two distinct routes keep assessment separate from prescription support.</p></div>
       <div className={styles.pathGrid}>
-        <article className={styles.mainPath}><span>New to Nest</span><h3>Begin with a clinical assessment.</h3><p>Share your goals, history, current medicines and existing reports. A clinician determines what, if anything, should happen next.</p><div className={styles.price}><b>₹499</b><small>Standalone assessment</small></div><Link href="/initial-consultation">Explore the assessment <ArrowRight size={16}/></Link></article>
-        <article className={styles.altPath}><span>Already have a prescription</span><h3>Use the assistance pathway.</h3><p>Request help with an existing, valid prescription without repeating the initial Nest assessment route.</p><Link href="/prescription-assistance">View prescription assistance <ArrowRight size={16}/></Link></article>
+        <article className={styles.mainPath}><span>New to ObeNext</span><h3>Begin with a clinical assessment.</h3><p>Share your goals, history, current medicines and existing reports. A clinician determines what, if anything, should happen next.</p><div className={styles.price}><b>₹499</b><small>Standalone assessment</small></div><Link href="/initial-consultation">Explore the assessment <ArrowRight size={16}/></Link></article>
+        <article className={styles.altPath}><span>Already have a prescription</span><h3>Use the assistance pathway.</h3><p>Request help with an existing, valid prescription without repeating the initial ObeNext assessment route.</p><Link href="/prescription-assistance">View prescription assistance <ArrowRight size={16}/></Link></article>
       </div>
     </section>
 
@@ -84,7 +84,7 @@ export default function HomepageCandidatePage() {
 
     <section className={styles.team}>
       <div className={styles.teamImage}><Image src="/safe-progression-clinical-review-men.png" alt="Illustrative clinical review between a doctor and an adult patient" fill sizes="(max-width: 800px) 100vw, 45vw"/></div>
-      <div><p className={styles.eyebrow}>Medical team</p><h2>Professional profiles should prove, not imply.</h2><p>Clinician names, qualifications, registration details and availability will be shown only after verification. Nest will not invent identities or suggest unconfirmed affiliations.</p><Link href="/medical-team">Read our medical standards <ArrowRight size={16}/></Link></div>
+      <div><p className={styles.eyebrow}>Medical team</p><h2>Professional profiles should prove, not imply.</h2><p>Clinician names, qualifications, registration details and availability will be shown only after verification. ObeNext will not invent identities or suggest unconfirmed affiliations.</p><Link href="/medical-team">Read our medical standards <ArrowRight size={16}/></Link></div>
     </section>
 
     <section className={styles.pricing}>

@@ -65,7 +65,7 @@ export function TotalCareBudgetCalculator() {
       </dl>
       <div className="budget-total"><span>Illustrative combined cost</span><strong>{formatPaise(budget.illustrativeCombinedCostPaise)}</strong><small>Full program price plus optional external estimates</small></div>
       <div className="budget-remaining"><span>Illustrative amount not yet paid</span><b>{formatPaise(budget.illustrativeRemainingAmountPaise)}</b></div>
-      <p><ShieldCheck/>Medicine, laboratory and delivery estimates are not Nest charges or provider quotes. Taxes and actual provider prices may differ.</p>
+      <p><ShieldCheck/>Medicine, laboratory and delivery estimates are not ObeNext charges or provider quotes. Taxes and actual provider prices may differ.</p>
     </aside>
   </div>;
 }

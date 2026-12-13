@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getPortalSession, rolePath } from "@/lib/portal/demo-session";
 
-export const metadata: Metadata = { title: "Patient dashboard demo", description: "A fictional demonstration of the Nest Metabolic patient experience." };
+export const metadata: Metadata = { title: "Patient dashboard demo", description: "A fictional demonstration of the ObeNext patient experience." };
 
 export const dynamic = "force-dynamic";
 

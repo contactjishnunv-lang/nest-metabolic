@@ -7,8 +7,8 @@ export const nestSteps:NestStep[]=[
  {title:"Stay supported",copy:"Track progress, consultations, guidance and treatment in one place."}
 ];
 export const faqs:FAQ[]=[
- {q:"What is Nest Metabolic?",a:"Nest Metabolic is a clinically guided care experience designed to support assessment, clinician review, monitoring, nutrition and appropriate treatment planning."},
- {q:"Who is Nest Metabolic care for?",a:"It may be relevant to adults seeking structured support for weight, appetite, metabolic indicators or related health goals. Individual suitability requires clinical review."},
+ {q:"What is ObeNext?",a:"ObeNext is a clinically guided care experience designed to support assessment, clinician review, monitoring, nutrition and appropriate treatment planning."},
+ {q:"Who is ObeNext care for?",a:"It may be relevant to adults seeking structured support for weight, appetite, metabolic indicators or related health goals. Individual suitability requires clinical review."},
  {q:"Is GLP-1 therapy suitable for everyone?",a:"No. Suitability varies with medical history, current medicines, symptoms and other factors assessed by a qualified clinician."},
  {q:"Who decides whether I receive medication?",a:"A qualified prescriber decides after reviewing your individual assessment and any required investigations."},
  {q:"Do I need blood tests before booking?",a:"No. Existing reports can be useful, but missing reports do not automatically prevent the initial assessment. Your doctor decides whether any investigations are needed."},
@@ -20,7 +20,7 @@ export const faqs:FAQ[]=[
  {q:"What happens if I experience side effects?",a:"Follow your care plan and contact the clinical team for persistent, worsening or concerning symptoms. Seek urgent care for severe symptoms or if acutely unwell."},
  {q:"Does diet and hydration still matter while on GLP-1 treatment?",a:"Yes. While GLP-1 medications reduce appetite, a balanced, protein-rich diet helps preserve muscle mass and supports sustainable weight loss. Adequate hydration helps prevent dehydration, constipation, and fatigue and may ease nausea. Follow your healthcare professional’s guidance for optimal results."},
  {q:"Is physical exercise necessary while on GLP-1 treatment?",a:"Yes. Regular physical activity, including strength training, helps preserve muscle mass, improve metabolic health, and support sustainable weight loss alongside GLP-1 treatment."},
- {q:"Is medication included in the Nest fee?",a:"No. Nest Start and Nest Progress cover only their listed care services. Medicines, diagnostics, pharmacy charges and delivery are handled separately."},
+ {q:"Is medication included in the ObeNext fee?",a:"No. Nest Start and Nest Progress cover only their listed care services. Medicines, diagnostics, pharmacy charges and delivery are handled separately."},
  {q:"Does the ₹499 consultation create a membership credit?",a:"No credit should be assumed. The former ₹999 credit arrangement is under founder, legal and accounting review and has not been transferred to the ₹499 consultation."},
  {q:"Do I need to subscribe after the assessment?",a:"No. The Initial Metabolic Assessment is a standalone service. You may decline ongoing membership without an additional membership payment, and a prescription does not depend on membership."},
  {q:"Can treatment cost change?",a:"Yes. Costs may change with clinical recommendations, pharmacy pricing, investigations and service choices. You should see an estimate before proceeding."},

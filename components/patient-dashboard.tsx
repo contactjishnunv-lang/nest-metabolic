@@ -44,7 +44,7 @@ const viewCopy: Record<Exclude<ViewId, "overview">, { title: string; intro: stri
   appointments: { title: "My appointments", intro: "Consultations shown here are fictional examples and are not live bookings." },
   "care-plan": { title: "My care plan", intro: "Plan details adapt to the selected demonstration relationship." },
   progress: { title: "Health progress", intro: "Only patient-entered or clinically verified measures should appear in a connected service." },
-  prescriptions: { title: "My Prescription Requests", intro: "Nest does not approve or sell medicines inside this demonstration." },
+  prescriptions: { title: "My Prescription Requests", intro: "ObeNext does not approve or sell medicines inside this demonstration." },
   "pharmacy-quote": { title: "Pharmacy Quotation", intro: "An exact product quote requires an authorized prescription and independent licensed-pharmacy verification." },
   expenses: { title: "Care Expense Summary", intro: "Membership, medicine, laboratory and delivery amounts remain separate until verified records are available." },
   nutrition: { title: "Nutrition", intro: "Recommendations shown here are sample care coordination, not individual dietary advice." },
@@ -94,7 +94,7 @@ export function PatientDashboard({ status = "ready" }: { status?: DashboardStatu
         </div>)}
       </nav>
       <div className={styles.sidebarHelp}><ShieldCheck /><div><b>Need help?</b><p>Use emergency services for urgent symptoms.</p><Link href="/safety">Safety guidance</Link></div></div>
-      <Link className={styles.backToSite} href="/">Back to Nest website</Link>
+      <Link className={styles.backToSite} href="/">Back to ObeNext website</Link>
     </aside>
 
     <main className={styles.main} id="dashboard-content">
@@ -143,8 +143,8 @@ function Overview({ profile, onNavigate }: { profile: PatientProfile; onNavigate
       <div className={styles.panelHeading}><div><h2>Health progress</h2><p>{profile.chartLabel}</p></div><button type="button" onClick={() => onNavigate("progress")}>Open progress <ChevronRight /></button></div>
       {profile.chart.length ? <div className={styles.chartWrap} role="img" aria-label={`${profile.chartLabel}. Fictional sample data.`}>
         <ResponsiveContainer width="100%" height="100%"><AreaChart data={profile.chart} margin={{ top: 16, right: 8, left: -30, bottom: 0 }}>
-          <defs><linearGradient id="nestChartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#387EA2" stopOpacity={0.24}/><stop offset="100%" stopColor="#387EA2" stopOpacity={0}/></linearGradient></defs>
-          <CartesianGrid vertical={false} stroke="rgba(82,110,124,.18)" /><XAxis dataKey="label" axisLine={false} tickLine={false} /><YAxis domain={[0, 5]} ticks={[1,2,3,4,5]} axisLine={false} tickLine={false} /><Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #BDD8E7", background: "#F7FAFC" }} /><Area type="monotone" dataKey="value" stroke="#184E6C" strokeWidth={3} fill="url(#nestChartFill)" activeDot={{ r: 5 }} />
+          <defs><linearGradient id="nestChartFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#35a543" stopOpacity={0.24}/><stop offset="100%" stopColor="#35a543" stopOpacity={0}/></linearGradient></defs>
+          <CartesianGrid vertical={false} stroke="rgba(81,125,86,.18)" /><XAxis dataKey="label" axisLine={false} tickLine={false} /><YAxis domain={[0, 5]} ticks={[1,2,3,4,5]} axisLine={false} tickLine={false} /><Tooltip contentStyle={{ borderRadius: 12, border: "1px solid #bce8c2", background: "#f7fcf8" }} /><Area type="monotone" dataKey="value" stroke="#166e21" strokeWidth={3} fill="url(#nestChartFill)" activeDot={{ r: 5 }} />
         </AreaChart></ResponsiveContainer>
       </div> : <EmptyProgress onNavigate={() => onNavigate("progress")} />}
     </section>
@@ -173,7 +173,7 @@ function DetailView({ view, profile }: { view: Exclude<ViewId, "overview">; prof
     if (view === "investigations") return profile.id === "prescription" ? [] : profile.id === "consultation" ? [
       { title: "Investigation request", detail: `${fictionalInvestigationSnapshot.requestedItems} fictional items requested by the treating clinician`, state: "Clinician requested" },
       { title: "Laboratory selection", detail: "Patient may choose any suitable qualified laboratory", state: "Own laboratory" },
-      { title: "Laboratory booking", detail: "The patient arranges external testing independently", state: "Not booked in Nest" },
+      { title: "Laboratory booking", detail: "The patient arranges external testing independently", state: "Not booked in ObeNext" },
       { title: "Sample collection", detail: "No verified laboratory status is connected", state: "Not scheduled" },
       { title: "Laboratory report", detail: "No real document is stored in this demonstration", state: "Awaiting" },
       { title: "Doctor review", detail: "Routes to the treating doctor where practicable", state: "Pending results" },
@@ -197,7 +197,7 @@ function DetailView({ view, profile }: { view: Exclude<ViewId, "overview">; prof
     if (view === "expenses") return [
       { title: "Medicine Cost Summary", detail: "No verified licensed-pharmacy quote is connected", state: "Not available" },
       { title: "Laboratory Cost Summary", detail: profile.id === "consultation" ? "Testing, if clinically directed, is billed independently by the selected laboratory" : "No verified laboratory invoice is connected", state: "Separate expense" },
-      { title: "Combined Care Expense", detail: "A production total would combine the full Nest program price with authorized external invoices without counting the ₹499 assessment twice", state: "Calculation gated" },
+      { title: "Combined Care Expense", detail: "A production total would combine the full ObeNext program price with authorized external invoices without counting the ₹499 assessment twice", state: "Calculation gated" },
     ];
     if (view === "nutrition") return profile.services.filter((item) => item.title.toLowerCase().includes("diet"));
     if (view === "fitness") return profile.services.filter((item) => item.title.toLowerCase().includes("fitness"));

@@ -175,7 +175,7 @@ export function HowNestWorksStory() {
             <div className="how-story-device-camera" aria-hidden="true" />
             <div className="how-story-device-screen">
               <header className="how-story-device-header">
-                <div><span>Nest</span><small>Your metabolic care journey</small></div>
+                <div><span>ObeNext</span><small>Your metabolic care journey</small></div>
                 <b>{activeStep.chapter}</b>
               </header>
 

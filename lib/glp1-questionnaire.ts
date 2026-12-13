@@ -73,7 +73,7 @@ export const ABOUT_YOU: QuestionGroup[] = [{
     { kind: "number", id: "goal-weight", label: "What is your goal weight?", unit: "kg", ...MEASUREMENT_LIMITS.weight, required: true },
     multi("goal-unsure", "Goal weight preference", [UNSURE_GOAL]),
     { kind: "number", id: "waist", label: "What is your waist circumference?", unit: "cm", min: 1, hint: "Optional" },
-    single("visit-reason", "What brings you to Nest Metabolic today?", [
+    single("visit-reason", "What brings you to ObeNext today?", [
       "I am exploring a medically supervised weight management programme.",
       "I would like to know more about GLP-1 medications.",
       "I would like a doctor’s consultation for a new health concern.",
