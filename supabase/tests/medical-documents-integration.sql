@@ -22,9 +22,9 @@ select public.patient_onboard(
   '{"fullName":"Other Fictional Patient","city":"Kochi","age":30,"heightCm":170,"weightKg":75,"preferredLanguage":"English","phone":""}'
 );
 reset role;
-insert into public.portal_assessments(id,patient_id,auth_user_id,request_id,answers,report_preparation)
+insert into public.portal_assessments(id,patient_id,auth_user_id,request_id,answers,report_preparation,intake_approval)
 values ('30000000-0000-0000-0000-000000000006',current_setting('nest.test.document_patient'),
- '30000000-0000-0000-0000-000000000001',gen_random_uuid(),'{}','{}');
+ '30000000-0000-0000-0000-000000000001',gen_random_uuid(),'{}','{}','legacy');
 insert into public.portal_medical_documents(id,assessment_id,uploader_id,kind,file_name,content_type,size_bytes,consent_version)
 values ('30000000-0000-0000-0000-000000000007','30000000-0000-0000-0000-000000000006',
  '30000000-0000-0000-0000-000000000001','lab-report','fictional.pdf','application/pdf',32,'medical-document-preview-v1');

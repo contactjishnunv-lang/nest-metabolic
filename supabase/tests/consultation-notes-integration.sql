@@ -17,8 +17,8 @@ select public.patient_onboard('{"fullName":"Fictional Consultation Patient A","c
 select set_config('request.jwt.claim.sub','50000000-0000-0000-0000-000000000002',true);
 select public.patient_onboard('{"fullName":"Fictional Consultation Patient B","city":"Kochi","age":35,"heightCm":170,"weightKg":74,"preferredLanguage":"English","phone":""}');
 reset role;
-insert into public.portal_assessments(id,patient_id,auth_user_id,request_id,answers,report_preparation)
-select '50000000-0000-0000-0000-000000000006',patient_id,auth_user_id,gen_random_uuid(),'{}','{}'
+insert into public.portal_assessments(id,patient_id,auth_user_id,request_id,answers,report_preparation,intake_approval)
+select '50000000-0000-0000-0000-000000000006',patient_id,auth_user_id,gen_random_uuid(),'{}','{}','legacy'
 from public.portal_patient_profiles where auth_user_id='50000000-0000-0000-0000-000000000001';
 insert into public.portal_schedule_slots(id,doctor_id,starts_at)
 values ('50000000-0000-0000-0000-000000000007','consultation-staff-3','2026-10-01 10:00:00+05:30'),

@@ -1,15 +1,11 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import { referralSpecialties, type ConsultationOrders as Orders, type ConsultationOrderChange, type ReferralSpecialty } from "@/lib/portal/consultation-orders";
+import { referralSpecialties, type ConsultationOrders as Orders, type ConsultationOrderChange } from "@/lib/portal/consultation-orders";
+import { referralServices } from "@/lib/portal/referral-handoffs";
 import type { MedicalDocument } from "@/lib/medical-documents";
 import styles from "./portal-system.module.css";
 
-const specialties: Record<ReferralSpecialty, string> = {
-  nutrition: "Nutrition",
-  fitness: "Fitness",
-  "pharmacy-review": "Pharmacist review",
-};
 const statuses = { ordered: "Awaiting report", cancelled: "Cancelled", "result-ready": "Awaiting review", reviewed: "Reviewed" };
 
 export function ConsultationOrders({ bookingId, doctor }: { bookingId: string; doctor: boolean }) {
@@ -67,9 +63,10 @@ export function ConsultationOrders({ bookingId, doctor }: { bookingId: string; d
     const instructions = String(values.get("instructions") ?? "").trim();
     const testName = String(values.get("testName") ?? "").trim();
     const specialty = referralSpecialties.find(value => value === values.get("specialty"));
-    const details = action === "issue" ? { action, testName } : specialty ? { action, specialty } : null;
+    const shareWithProvider = values.has("shareWithProvider");
+    const details = action === "issue" ? { action, testName } : specialty ? { action, specialty, shareWithProvider } : null;
     if (!details) return;
-    const key = JSON.stringify([action, instructions, testName, specialty]);
+    const key = JSON.stringify([action, instructions, testName, specialty, shareWithProvider]);
     const requestId = retries.current.get(key) ?? crypto.randomUUID();
     retries.current.set(key, requestId);
     if (await request({ ...details, bookingId, requestId, instructions }, action === "issue" ? "Lab order issued." : "Referral saved to the patient portal.")) {
@@ -139,14 +136,15 @@ export function ConsultationOrders({ bookingId, doctor }: { bookingId: string; d
       {doctor && <form className={styles.intakeActions} onSubmit={event => void create(event, "refer")}>
         <label>Referral service <select name="specialty" required defaultValue="">
           <option value="">Choose a service</option>
-          {referralSpecialties.map(value => <option key={value} value={value}>{specialties[value]}</option>)}
+          {referralSpecialties.map(value => <option key={value} value={value}>{referralServices[value].label}</option>)}
         </select></label>
-        <label>Referral instructions for the patient <textarea name="instructions" minLength={5} maxLength={1500} required /></label>
+        <label>Referral instructions <textarea name="instructions" minLength={5} maxLength={1500} required /></label>
+        <label><input type="checkbox" name="shareWithProvider" /> Send to Admin for assignment and share these instructions with the assigned professional</label>
         <button disabled={busy}>Save referral recommendation</button>
       </form>}
       {!records.referrals.length && <p>No referrals for this consultation.</p>}
       {!!records.referrals.length && <dl>{records.referrals.map(referral => <div key={referral.id}>
-        <dt>{specialties[referral.specialty]}</dt><dd>{referral.instructions}</dd>
+        <dt>{referralServices[referral.specialty].label}</dt><dd>{referral.instructions}</dd>
       </div>)}</dl>}
     </>}
   </section>;

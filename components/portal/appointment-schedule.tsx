@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import type { IntakeRecord } from "@/lib/intake";
 import { ConsultationNote } from "./consultation-note";
-import { schedulingNotice, type Schedule, type ScheduleChange } from "@/lib/portal/scheduling";
+import { schedulingNotice, schedulingNoticeVersion, type BookedAssessment, type Schedule, type ScheduleChange } from "@/lib/portal/scheduling";
 import styles from "./portal-system.module.css";
 
 const formatTime = new Intl.DateTimeFormat("en-IN", {
@@ -28,11 +28,12 @@ async function loadSchedule(change?: ScheduleChange, signal?: AbortSignal) {
   return result;
 }
 
-export function AppointmentSchedule({ role, assessments, consultationsOnly = false, focusBookingId }: {
+export function AppointmentSchedule({ role, assessments, consultationsOnly = false, focusBookingId, onAssessmentBooked }: {
   role: "patient" | "doctor" | "admin";
   assessments: IntakeRecord[];
   consultationsOnly?: boolean;
   focusBookingId?: string;
+  onAssessmentBooked: (assessment: BookedAssessment) => void;
 }) {
   const [schedule, setSchedule] = useState<Schedule | null>(null);
   const [busy, setBusy] = useState(false);
@@ -40,6 +41,7 @@ export function AppointmentSchedule({ role, assessments, consultationsOnly = fal
   const [message, setMessage] = useState("");
   const [selectedSlot, setSelectedSlot] = useState("");
   const requests = useRef(new Map<string, string>());
+  const bookableAssessments = assessments.filter(assessment => assessment.intakeApproval !== "pending");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -56,6 +58,7 @@ export function AppointmentSchedule({ role, assessments, consultationsOnly = fal
     try {
       const next = await loadSchedule(change);
       setSchedule(next);
+      if (change?.action === "book" && next.bookedAssessment) onAssessmentBooked(next.bookedAssessment);
       if (change?.action === "cancel") requests.current.clear();
       if (success) setMessage(success);
       return true;
@@ -83,7 +86,7 @@ export function AppointmentSchedule({ role, assessments, consultationsOnly = fal
     const key = `${selectedSlot}:${assessmentId}`;
     const requestId = requests.current.get(key) ?? crypto.randomUUID();
     requests.current.set(key, requestId);
-    if (await update({ action: "book", slotId: selectedSlot, assessmentId, requestId, consent: true }, "Appointment booked.")) {
+    if (await update({ action: "book", slotId: selectedSlot, assessmentId, requestId, consent: true, noticeVersion: schedulingNoticeVersion }, "Appointment booked.")) {
       requests.current.delete(key);
       setSelectedSlot("");
       form.reset();
@@ -128,10 +131,11 @@ export function AppointmentSchedule({ role, assessments, consultationsOnly = fal
       {role === "patient" && <>
         <h3>Available appointments</h3>
         {!assessments.length ? <p><Link href="/assessment">Submit an assessment</Link> before booking.</p>
+          : !bookableAssessments.length ? <p>Your assessment is waiting for Admin approval. Refresh this page after approval to book.</p>
           : schedule.slots.length ? <form className={styles.intakeActions} onSubmit={book}>
-          <label>Assessment <select name="assessment" required defaultValue={assessments.length === 1 ? assessments[0].id : ""}>
+          <label>Assessment <select name="assessment" required defaultValue={bookableAssessments.length === 1 ? bookableAssessments[0].id : ""}>
             <option value="">Choose a submitted assessment</option>
-            {assessments.map(assessment => <option key={assessment.id} value={assessment.id}>
+            {bookableAssessments.map(assessment => <option key={assessment.id} value={assessment.id}>
               {formatSlot(assessment.submittedAt)} · {assessment.id.slice(0, 8)}
             </option>)}
           </select></label>
@@ -151,7 +155,9 @@ export function AppointmentSchedule({ role, assessments, consultationsOnly = fal
         const now = new Date(schedule.asOf).getTime();
         return <article className={styles.intakeRecord} key={booking.id} id={`schedule-booking-${booking.id}`} tabIndex={-1}>
           <h4>{role === "patient" ? booking.doctorName : booking.patientName}</h4>
-          <p>{formatSlot(booking.startsAt)} · {booking.status}{role === "admin" ? ` · ${booking.doctorName}` : ""}</p>
+          <p>{formatSlot(booking.startsAt)} · {booking.status}</p>
+          {role === "admin" && <p><b>Consulting doctor</b> · {booking.doctorName}</p>}
+          {role === "admin" && booking.assessmentReviewerName && <p><b>Assessment reviewer</b> · {booking.assessmentReviewerName}</p>}
           <small>Assessment reference {booking.assessmentId.slice(0, 8)}</small>
           {booking.status === "attended" && role !== "admin" && <ConsultationNote bookingId={booking.id} doctor={role === "doctor"}/>}
           {booking.status === "booked" && start > now && <button className="button secondary" type="button" disabled={busy}

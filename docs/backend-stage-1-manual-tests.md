@@ -21,11 +21,16 @@ check; the automated test used a temporary preconfirmed test account.
 
 1. Open `/assessment` while signed out.
 2. Expected: redirect to the sign-in page, preserving the assessment destination.
-3. Choose Create account using a test email you control. Confirm it if requested,
-   then sign in.
-4. Expected: a profile form, not somebody else's patient dashboard.
-5. Enter a fictional name/city, adult age, height, weight and language. Save.
-6. Expected: the assessment opens with your age, height and weight prefilled.
+3. Follow **New to Nest? Create an account** to `/signup`. Use a test email you
+   control and enter different passwords first. **Create account** should return
+   a matching-password error on `/signup` and preserve the assessment destination.
+4. Enter matching passwords, then choose **Create account**. If email confirmation
+   is enabled, the **Check your email** screen should appear. Open the link in the
+   same browser, or sign in after confirming. If delivery is unavailable, record
+   the email check as blocked and use a preconfirmed fictional account.
+5. Expected: a profile form for your account.
+6. Enter a fictional name/city, adult age, height, weight and language. Save.
+7. Expected: the assessment opens with your age, height and weight prefilled.
 
 Supabase evidence: one new `portal_patient_profiles` row linked to that Auth UUID,
 one patient user/account mapping, and one `patient.onboard` audit event. Retrying the
@@ -63,7 +68,16 @@ No payment, appointment, membership credit or clinical approval is created.
 4. Find the patient's submission in Assessment intake queue.
 5. Expected: name, reference, submission time and status match the patient portal.
    Detailed health answers are not sent to the administrator queue.
-6. The default patient counts reflect onboarded accounts, not the 14 retained
+6. Under **Patients**, check city, preferred language and recorded consent. A new
+   submission shows **Awaiting Admin approval**, and the doctor assignment selector
+   is hidden. In the patient browser, confirm this assessment is unavailable for
+   booking. Select **Approve intake** in the Admin workspace.
+7. Expected: the assessment shows **Intake approved** and the assignment selector
+   appears. Reload the patient workspace and open **My appointments** to verify the
+   approved assessment can be selected for booking. Existing assessments retain
+   their previous access. The approval applies to intake; the doctor still reviews
+   the clinical answers.
+8. The default patient counts reflect onboarded accounts, not the 14 retained
    fictional fixture patients.
 
 ## 5. Assignment and review (requires a registered doctor account)

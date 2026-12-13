@@ -36,7 +36,38 @@ consultation note using the stage 5 guide. Keep Doctor B unassigned.
    Patient A still sees the published review. Signed out, requests to
    `/api/consultation-orders` must return HTTP 401.
 
-Orders and reviews are recorded in the portal. Labs are not contacted by this
-workflow. Referral recommendations appear to the patient and do not route to
-another provider yet. Follow-up flags appear in the portal. Automated
-notifications and urgent escalation delivery require a separate integration.
+Lab orders, reviews and follow-up flags are recorded in the portal. Contact the
+lab separately. The referral handoff test below does not require document uploads.
+
+## Internal referral handoff
+
+Use a test environment that includes
+`20261212180356_consultation_referral_handoffs.sql`. Prepare the signed
+consultation from step 1, an Admin and two active nutritionist accounts.
+
+1. As Doctor A, open **Consultations → Consultation note → Open lab orders
+   and referrals**. Choose **Nutrition**, enter fictional instructions, tick
+   **Send to Admin for assignment and share these instructions with the
+   assigned professional**, and click **Save referral recommendation**.
+2. As Admin, open **Referrals → Load referrals**. Confirm the card shows the
+   patient, service and **Awaiting assignment**. The referral instructions
+   should be absent. Select the first nutritionist under **Professional** and
+   click **Assign referral**. Expect **Assigned** and the professional's name.
+3. As the first nutritionist, open **Referrals → Load referrals**. Verify the
+   instructions are visible. In a separate session as the second nutritionist,
+   open the same page and verify this referral is absent.
+4. Before acknowledgment, sign in as Admin, choose the second nutritionist,
+   and click **Reassign referral**. Refresh referrals in both staff sessions.
+   The first nutritionist should lose access and the second should see the
+   instructions.
+5. As the second nutritionist, click **Acknowledge referral** and then
+   **Refresh referrals**. Confirm **Acknowledged** persists. Refresh as Admin
+   and verify the card has no reassignment control.
+6. As Patient A, open **Referrals → Load referrals**. Verify **Acknowledged**
+   and the instructions. Repeat as an unrelated patient and verify the referral
+   is absent.
+7. Save another recommendation with the sharing checkbox cleared. Verify
+   Patient A can read it from the consultation summary and it stays out of
+   the Admin assignment queue.
+
+Assignment routes referrals to staff accounts within the portal.

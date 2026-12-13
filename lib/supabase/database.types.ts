@@ -986,6 +986,7 @@ export type Database = {
     Functions: {
       portal_consultation_note: { Args: { p_booking_id: string; p_change?: Json }; Returns: Json }
       portal_consultation_orders: { Args: { p_booking_id: string; p_change?: Json }; Returns: Json }
+      portal_referral_handoffs: { Args: { p_change?: Json }; Returns: Json }
       portal_notification_inbox: { Args: { p_read_id?: string; p_read_all?: boolean }; Returns: Json }
       portal_schedule: { Args: { p_change?: Json }; Returns: Json }
       portal_can_upload_medical_document: { Args: { p_assessment_id: string }; Returns: boolean }
@@ -999,6 +1000,9 @@ export type Database = {
       patient_profile: { Args: never; Returns: Json }
       portal_live_snapshot: { Args: { p_role?: string }; Returns: Json }
       portal_manage_staff: { Args: { change?: Json }; Returns: Json }
+      portal_staff_invitations: { Args: { change?: Json }; Returns: Json }
+      portal_record_staff_invite_delivery: { Args: { invitation_id: string; recipient_id: string }; Returns: boolean }
+      portal_accept_staff_invite: { Args: { activate?: boolean }; Returns: string | null }
       portal_mutate: { Args: { mutation: Json; p_role: string }; Returns: Json }
       portal_session: { Args: { p_role?: string }; Returns: Json }
       portal_snapshot: { Args: { p_role?: string }; Returns: Json }
