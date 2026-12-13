@@ -3,10 +3,11 @@ import { PortalAccessError } from "@/lib/portal/permissions";
 import { kynResultsChangeSchema } from "@/lib/know-your-numbers/saved";
 import { intakeFailure, readIntakeBody, requireIntakeIdentity } from "@/lib/server/intake-http";
 import { createClient, getVerifiedClaims } from "@/lib/supabase/server";
+import type { Json } from "@/lib/supabase/database.types";
 
 const headers = { "Cache-Control": "private, no-store" };
 
-async function call(action: string, payload: Record<string, unknown> = {}) {
+async function call(action: string, payload: { [key: string]: Json | undefined } = {}) {
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("kyn_saved_results", { p_action: action, p_payload: payload });
   if (error?.code === "P0002") throw new PortalAccessError("Saved result not found.", 404);
