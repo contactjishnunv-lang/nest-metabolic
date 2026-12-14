@@ -37,7 +37,7 @@ export const carePlans: CarePlan[] = [
       "2 Online fitness consultations and a general exercise plan",
       "4 Clinical pharmacist follow-ups",
       "Optional digital check-ins and care coordination",
-      "One-time Nest welcome kit",
+      "One-time ObeNext welcome kit",
     ],
   },
   {
@@ -55,7 +55,7 @@ export const carePlans: CarePlan[] = [
       "6 Online fitness consultations and an updated exercise plan",
       "12 Clinical pharmacist follow-ups",
       "Optional digital check-ins and care coordination",
-      "One-time Nest welcome kit",
+      "One-time ObeNext welcome kit",
     ],
   },
 ];

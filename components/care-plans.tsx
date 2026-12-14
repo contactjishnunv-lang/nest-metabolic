@@ -38,7 +38,7 @@ const patientPathways = [
     tone: "prescription",
     icon: FileText,
     title: "I already have a prescription",
-    description: "Get independent licensed-pharmacy review and quotation support for a valid prescription, without purchasing a Nest care membership.",
+    description: "Get independent licensed-pharmacy review and quotation support for a valid prescription, without purchasing a ObeNext care membership.",
     href: "/prescription-assistance",
     cta: "Explore Prescription Assistance",
   },
@@ -57,8 +57,6 @@ export function CarePlanCards({ compact = false, homepage = false, pricingShowca
             <ul className="care-plan-inclusions">
               {initialAssessmentInclusions.map((item) => <li key={item}><Check size={16} aria-hidden="true" />{item}</li>)}
             </ul>
-            <div className="care-plan-price"><strong>₹{initialConsultation.price}</strong></div>
-            <p className="care-plan-equivalent">One-time payment</p>
             <Link className="button secondary" href="/initial-consultation">Get Started <ArrowRight size={17} aria-hidden="true" /></Link>
           </article>
           {carePlans.map((plan) => {
@@ -76,8 +74,6 @@ export function CarePlanCards({ compact = false, homepage = false, pricingShowca
                 <ul className="care-plan-inclusions">
                   {plan.inclusions.slice(0, isRecommended ? 6 : 4).map((item) => <li key={item}><Check size={16} aria-hidden="true" />{item}</li>)}
                 </ul>
-                <div className="care-plan-price"><strong>₹{plan.price.toLocaleString("en-IN")}</strong><span>/ {plan.duration}</span></div>
-                {isRecommended ? <p className="care-plan-equivalent">Equivalent to ₹{plan.monthlyEquivalent.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} per month</p> : <p className="care-plan-equivalent">Full program price</p>}
                 <Link className={`button ${isRecommended ? "primary" : "secondary"}`} href="/initial-consultation">Get Started <ArrowRight size={17} aria-hidden="true" /></Link>
               </article>
             );
@@ -174,7 +170,7 @@ export function PatientJourneyChoice() {
     <section id="getting-started" className="section patient-journeys patient-pathways" aria-labelledby="patient-journeys-title">
       <div className="section-shell">
         <div className="patient-pathways-intro">
-          <p className="eyebrow">Nest Metabolic · Getting Started</p>
+          <p className="eyebrow">ObeNext · Getting Started</p>
           <h2 id="patient-journeys-title">Not sure where to begin?</h2>
           <p className="lede">Start with a GLP-1-focused pharmacist review, speak directly with a qualified doctor, or get support if you already have a prescription.</p>
         </div>

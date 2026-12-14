@@ -181,7 +181,7 @@ export function PortalWorkspace({ initialSnapshot }: { initialSnapshot: PortalSn
     </header>
 
     <aside id="portal-navigation" className={`${styles.sidebar} ${mobileNavOpen ? styles.sidebarOpen : ""}`}>
-      <Link className={styles.portalWordmark} href="/" aria-label="Nest Metabolic home"><b>Nest</b><span>Metabolic</span></Link>
+      <Link className={styles.portalWordmark} href="/" aria-label="ObeNext home"><b>ObeNext</b></Link>
       <div className={styles.demoBadge}><ShieldCheck/><span><b>{snapshot.canSwitchDemoRoles ? "Demo mode" : "Account workspace"}</b><small>{snapshot.canSwitchDemoRoles ? "Synthetic records only" : "Your authorized records"}</small></span></div>
       <nav aria-label={`${roleLabels[role]} portal navigation`}>
         {navigation.map(({ id, label, icon: Icon }) => <button key={id} type="button" className={activeSection === id ? styles.activeNav : ""} aria-current={activeSection === id ? "page" : undefined} onClick={() => selectSection(id)}>
@@ -327,7 +327,7 @@ function dashboardMetrics(snapshot: PortalSnapshot) {
     snapshot.canSwitchDemoRoles
       ? { label: "Upcoming appointments", value: String(snapshot.appointments.filter((item) => item.status === "scheduled").length), note: "Across assigned services" }
       : { label: "Scheduling", value: "Appointments", note: "View bookings in the Appointments tab" },
-    { label: "Active memberships", value: String(snapshot.memberships.filter((item) => item.status === "active").length), note: "Nest service records" },
+    { label: "Active memberships", value: String(snapshot.memberships.filter((item) => item.status === "active").length), note: "ObeNext service records" },
     { label: "Open operations", value: String(snapshot.prescriptionRequests.filter((item) => item.verificationStatus !== "verified").length), note: "Pharmacy status only" },
   ];
   if (role === "patient") return [
@@ -413,7 +413,7 @@ function moduleRows(section: string, snapshot: PortalSnapshot, patientName: (id:
 
 function ScopeBoundary({ role }: { role: PortalRole }) {
   const copy: Record<PortalRole, string> = {
-    admin: "Administrative access excludes unrestricted clinical notes. Medicine-sale revenue is not counted as Nest revenue.",
+    admin: "Administrative access excludes unrestricted clinical notes. Medicine-sale revenue is not counted as ObeNext revenue.",
     patient: "Only records belonging to your account are visible. Uploads, messaging and payments are not available yet.",
     doctor: "Medical decisions remain independent. No automatic GLP-1 eligibility, prescription or dose escalation is generated.",
     "clinical-pharmacist": "This workspace supports information and reconciliation. It cannot diagnose, prescribe, approve treatment or change doses.",

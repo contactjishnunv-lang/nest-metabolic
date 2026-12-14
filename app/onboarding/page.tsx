@@ -26,7 +26,7 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
     if (error) databaseError(error);
     if (data) return <main className="section-shell">
       <h1>Portal access is inactive</h1>
-      <p>Contact Nest operations if you need your access restored.</p>
+      <p>Contact ObeNext operations if you need your access restored.</p>
       <form method="post" action="/auth/signout"><button className="button secondary">Log out</button></form>
     </main>;
   }

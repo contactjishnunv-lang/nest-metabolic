@@ -169,7 +169,7 @@ export default function Page() {
       <section className="glp1-closing">
         <div className="section-shell glp1-closing-grid">
           <div><p className="eyebrow">Your next step</p><h2>Start with understanding.</h2><p className="lede">Learn how care works, then take the next step through a private clinical assessment.</p></div>
-          <div className="glp1-closing-actions"><Link className="button" href="/assessment">Check My Eligibility</Link><Link className="glp1-closing-link" href="/how-it-works">See How Nest Works <ArrowRight size={16} /></Link></div>
+          <div className="glp1-closing-actions"><Link className="button" href="/assessment">Check My Eligibility</Link><Link className="glp1-closing-link" href="/how-it-works">See How ObeNext Works <ArrowRight size={16} /></Link></div>
         </div>
       </section>
     </main>

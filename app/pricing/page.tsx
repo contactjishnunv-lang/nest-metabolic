@@ -99,10 +99,10 @@ export default function Page() {
       <div className="pricing-principles-copy">
         <p className="eyebrow">How payment is separated</p>
         <h2 id="pricing-principles-title">Care and medicine are not the same transaction.</h2>
-        <p className="lede">Nest care fees cover the services listed in your plan. If medicine is prescribed, an independent licensed pharmacy verifies the prescription, confirms availability and issues its own final price.</p>
+        <p className="lede">ObeNext care fees cover the services listed in your plan. If medicine is prescribed, an independent licensed pharmacy verifies the prescription, confirms availability and issues its own final price.</p>
       </div>
       <div className="pricing-principle-list">
-        <div><span><Stethoscope size={20}/></span><div><b>Nest care fee</b><p>Coordinated consultations, plans, follow-ups and listed support.</p></div></div>
+        <div><span><Stethoscope size={20}/></span><div><b>ObeNext care fee</b><p>Coordinated consultations, plans, follow-ups and listed support.</p></div></div>
         <div><span><ReceiptIndianRupee size={20}/></span><div><b>Pharmacy payment</b><p>Medicine cost, availability, invoice and lawful fulfillment are handled separately by the licensed pharmacy.</p></div></div>
         <div><span><ShieldCheck size={20}/></span><div><b>Clinical independence</b><p>Joining a plan does not guarantee a prescription or a particular treatment.</p></div></div>
       </div>
@@ -110,7 +110,7 @@ export default function Page() {
 
     <section className="section pricing-prescription-callout">
       <div className="section-shell pricing-prescription-inner">
-        <div><p className="eyebrow">Already prescribed?</p><h2>You do not need a Nest membership to request prescription assistance.</h2></div>
+        <div><p className="eyebrow">Already prescribed?</p><h2>You do not need a ObeNext membership to request prescription assistance.</h2></div>
         <div><p>See how affordability preferences, pharmacy verification and any required prescriber authorization remain separate and clearly gated.</p><Link className="button secondary" href="/prescription-assistance">Explore Prescription Assistance <ArrowRight size={17}/></Link></div>
       </div>
     </section>

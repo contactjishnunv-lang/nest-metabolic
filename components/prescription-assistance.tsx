@@ -115,7 +115,7 @@ export function PrescriptionAssistanceDemo() {
             <h3>Pharmacy verification would begin next.</h3>
             <p>A licensed pharmacy would verify prescription validity, product details, stock, price and lawful delivery coverage. Any required medicine change would remain blocked until appropriate prescriber authorization.</p>
             <div className="locked-checkout"><LockKeyhole/><span><b>Payment unavailable</b><small>No verified pharmacy quote has been issued.</small></span></div>
-            <Link className="text-link" href="/pricing">View Nest care plans <ArrowRight size={17}/></Link>
+            <Link className="text-link" href="/pricing">View ObeNext care plans <ArrowRight size={17}/></Link>
           </div>}
 
           <div className="prescription-actions">

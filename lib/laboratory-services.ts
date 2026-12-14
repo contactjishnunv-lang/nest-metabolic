@@ -67,7 +67,7 @@ export const laboratoryExceptionGroups = [
       { issue: "Booking cancellation", owner: "Laboratory", response: "Confirm the cancellation through the laboratory's approved channel and explain any laboratory terms to the patient." },
       { issue: "Laboratory refund request", owner: "Laboratory", response: "Direct the patient to the laboratory that issued the invoice and show its verified support route when available." },
       { issue: "Patient changes laboratory or declines testing", owner: "Patient and treating clinician", response: "Record the choice and return clinical questions to the treating clinician." },
-      { issue: "Provider integration outage", owner: "Nest operations and laboratory", response: "Show an accurate service notice and preserve the independent laboratory route." },
+      { issue: "Provider integration outage", owner: "ObeNext operations and laboratory", response: "Show an accurate service notice and preserve the independent laboratory route." },
     ],
   },
   {

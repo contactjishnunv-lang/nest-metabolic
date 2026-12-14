@@ -10,10 +10,10 @@ function inviteError(message: string): never {
 
 export async function openStaffInvitation(formData: FormData) {
   const token = z.string().regex(/^[a-zA-Z0-9_-]{32,256}$/).safeParse(formData.get("token"));
-  if (!token.success) inviteError("This invitation link is invalid. Ask Nest operations to send a new one.");
+  if (!token.success) inviteError("This invitation link is invalid. Ask ObeNext operations to send a new one.");
   const supabase = await createClient();
   const { error } = await supabase.auth.verifyOtp({ token_hash: token.data, type: "invite" });
-  if (error) inviteError("This invitation link is invalid or has expired. Ask Nest operations for help.");
+  if (error) inviteError("This invitation link is invalid or has expired. Ask ObeNext operations for help.");
   redirect("/staff-invite");
 }
 
@@ -34,6 +34,6 @@ export async function setStaffPassword(formData: FormData) {
 
   const { data: activatedRole, error } = await supabase.rpc("portal_accept_staff_invite", { activate: true });
   if (error) inviteError("Your password is set. Open this page again to finish activating your access.");
-  if (!activatedRole) inviteError("Your invitation is no longer available. Contact Nest operations for help.");
+  if (!activatedRole) inviteError("Your invitation is no longer available. Contact ObeNext operations for help.");
   redirect("/portal");
 }

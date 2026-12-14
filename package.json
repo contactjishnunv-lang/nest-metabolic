@@ -15,7 +15,8 @@
     "start": "node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js dev --config dist/server/wrangler.json --local --persist-to .wrangler/state --ip 127.0.0.1 --inspector-port 0",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "test:portal": "node --env-file-if-exists=.env.local scripts/portal-demo-smoke.mjs",
-    "test:intake": "node --experimental-strip-types scripts/verify-intake.mjs"
+    "test:intake": "node --experimental-strip-types scripts/verify-intake.mjs",
+    "test:kyn": "node --experimental-strip-types scripts/verify-know-your-numbers.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

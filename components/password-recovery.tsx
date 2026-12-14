@@ -7,12 +7,12 @@ export function PasswordRecovery({ reset = false, error, message }: { reset?: bo
   const title = reset ? "Choose a new password" : "Forgot your password?";
   return <div className={styles.loginPage}>
     <header className={styles.loginHeader}>
-      <Link className={styles.portalWordmark} href="/" aria-label="Nest Metabolic home"><b>Nest</b><span>Metabolic</span></Link>
+      <Link className={styles.portalWordmark} href="/" aria-label="ObeNext home"><b>ObeNext</b></Link>
     </header>
     <main className={`${styles.loginMain} ${styles.authMain}`} id="portal-content">
       <section className={styles.loginIntro}>
         <h1>{title}</h1>
-        <p>{reset ? "Set a new password for your Nest Metabolic account." : "Enter your account email and we’ll send you a password reset link."}</p>
+        <p>{reset ? "Set a new password for your ObeNext account." : "Enter your account email and we’ll send you a password reset link."}</p>
       </section>
       <section className={styles.authPanel} aria-label={title}>
         <form className={styles.authForm} action={reset ? resetPassword : requestPasswordReset}>

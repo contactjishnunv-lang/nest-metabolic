@@ -107,7 +107,7 @@ export function MedicineCostCalculator() {
     ? "One 4-week medicine reference"
     : `${selectedCare.medicinePeriods} × 4-week medicine references`;
 
-  return <section className="medicine-price-section medicine-calculator-section" aria-labelledby="medicine-budget-example-title" style={{ position: "relative", isolation: "isolate", overflow: "hidden", borderTop: 0, background: "#0d353a" }}>
+  return <section className="medicine-price-section medicine-calculator-section" aria-labelledby="medicine-budget-example-title" style={{ position: "relative", isolation: "isolate", overflow: "hidden", borderTop: 0, background: "#0c3b0f" }}>
     <Image className="medicine-calculator-background" src="/pricing-calculator-background.png" alt="" fill sizes="100vw" style={{ zIndex: 0, objectFit: "cover", objectPosition: "center" }} />
     <div className="medicine-calculator-overlay" aria-hidden="true" />
     <div className="section-shell medicine-price-shell" style={{ position: "relative", zIndex: 2 }}>
@@ -115,7 +115,7 @@ export function MedicineCostCalculator() {
         className="medicine-budget-example"
         style={{
           background: "rgba(255, 255, 255, .3)",
-          boxShadow: "0 30px 80px rgba(3, 29, 34, .25), inset 0 1px 0 rgba(255, 255, 255, .72)",
+          boxShadow: "0 30px 80px rgba(5,32,7, .25), inset 0 1px 0 rgba(255, 255, 255, .72)",
           backdropFilter: "blur(10px) saturate(120%)",
           WebkitBackdropFilter: "blur(10px) saturate(120%)",
         }}
@@ -124,12 +124,12 @@ export function MedicineCostCalculator() {
           <p className="eyebrow">Illustrative cost calculator</p>
           <h3 id="medicine-budget-example-title">Estimate care and medicine together</h3>
           <p suppressHydrationWarning>
-            Choose a Nest care option and a historical four-week medicine reference. For Nest Progress, the medicine estimate covers three four-week periods.
+            Choose a ObeNext care option and a historical four-week medicine reference. For Nest Progress, the medicine estimate covers three four-week periods.
           </p>
         </header>
         <div className="medicine-budget-equation" aria-label="Illustrative care and medicine cost calculator">
           <div className="medicine-budget-term is-care">
-            <span>Nest care option</span>
+            <span>ObeNext care option</span>
             <label className="medicine-budget-select-label">
               <span>Choose assessment or program</span>
               <span className="medicine-budget-select-wrap">
@@ -140,7 +140,7 @@ export function MedicineCostCalculator() {
               </span>
             </label>
             <small id="medicine-budget-care-note">{selectedCare.detail}</small>
-            <div className="medicine-budget-selected-price"><strong>{formatRupees(selectedCare.priceRupees)}</strong><small>Nest care cost</small></div>
+            <div className="medicine-budget-selected-price"><strong>{formatRupees(selectedCare.priceRupees)}</strong><small>ObeNext care cost</small></div>
           </div>
           <span className="medicine-budget-operator" aria-hidden="true">+</span>
           <div className="medicine-budget-term is-medicine">
@@ -164,7 +164,7 @@ export function MedicineCostCalculator() {
             <strong>{formatRupees(estimatedTotal)}</strong>
           </div>
         </div>
-        <p className="medicine-budget-footnote">Illustrative planning calculator only. Medicine is not included in Nest care fees and is paid separately. Selecting a reference does not request, recommend or reserve a medicine. Product choice and current price require confirmation by your doctor and an independent licensed pharmacy.</p>
+        <p className="medicine-budget-footnote">Illustrative planning calculator only. Medicine is not included in ObeNext care fees and is paid separately. Selecting a reference does not request, recommend or reserve a medicine. Product choice and current price require confirmation by your doctor and an independent licensed pharmacy.</p>
       </div>
     </div>
   </section>;

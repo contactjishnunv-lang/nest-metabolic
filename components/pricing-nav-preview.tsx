@@ -167,7 +167,7 @@ export function PricingNavPreview({ active, mobile = false, onNavigate }: Pricin
       <div
         className="pricing-nav-panel"
         id={panelId}
-        aria-label="Nest care options"
+        aria-label="ObeNext care options"
         aria-hidden={!open}
         inert={!open ? true : undefined}
       >

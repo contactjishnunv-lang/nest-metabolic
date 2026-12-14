@@ -17,7 +17,7 @@ export default async function LoginPage({ searchParams }: {
   const { error, message, next } = await searchParams;
   const destination = safeAuthDestination(next);
 
-  return <AuthCard title="Sign in" description="Access your Nest care portal.">
+  return <AuthCard title="Sign in" description="Access your ObeNext care portal.">
     <form className={styles.authForm} action={login}>
       <input type="hidden" name="next" value={destination} />
       <label htmlFor="email">Email address</label>
@@ -29,6 +29,6 @@ export default async function LoginPage({ searchParams }: {
       {message && <p className={styles.authMessage} role="status">{message}</p>}
       <div className={styles.authActions}><AuthSubmit label="Sign in" pendingLabel="Signing in…" /></div>
     </form>
-    <p className={styles.authSwitch}>New to Nest? <Link href={{ pathname: "/signup", query: { next: destination } }}>Create an account</Link></p>
+    <p className={styles.authSwitch}>New to ObeNext? <Link href={{ pathname: "/signup", query: { next: destination } }}>Create an account</Link></p>
   </AuthCard>;
 }

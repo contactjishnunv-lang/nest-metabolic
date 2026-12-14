@@ -25,7 +25,7 @@ const icons: Record<PortalRole, typeof ShieldCheck> = {
 export function DemoLogin({ enabled, unassigned = false }: { enabled: boolean; unassigned?: boolean }) {
   return <div className={styles.loginPage}>
     <header className={styles.loginHeader}>
-      <Link className={styles.portalWordmark} href="/" aria-label="Nest Metabolic home"><b>Nest</b><span>Metabolic</span></Link>
+      <Link className={styles.portalWordmark} href="/" aria-label="ObeNext home"><b>ObeNext</b></Link>
       <div className={styles.loginAccountActions}>
         <span className={styles.demoMode}><ShieldCheck aria-hidden="true"/> Authenticated demo</span>
         <form action="/auth/signout" method="post"><button type="submit">Sign out</button></form>
@@ -33,9 +33,9 @@ export function DemoLogin({ enabled, unassigned = false }: { enabled: boolean; u
     </header>
     <main className={styles.loginMain} id="portal-content">
       <section className={styles.loginIntro}>
-        <span><Activity aria-hidden="true"/> Nest care operations</span>
-        <h1>Explore the Nest Metabolic Portal</h1>
-        <p>Choose a fictional user role to explore how Nest coordinates care.</p>
+        <span><Activity aria-hidden="true"/> ObeNext care operations</span>
+        <h1>Explore the ObeNext Portal</h1>
+        <p>Choose a fictional user role to explore how ObeNext coordinates care.</p>
       </section>
       {!enabled ? <section className={styles.disabledPanel}><ShieldCheck/><div><h2>{unassigned ? "Your account is awaiting access" : "Demo access is disabled"}</h2><p>{unassigned ? "You are signed in. Contact the project owner to assign your patient or professional workspace." : "The demonstration is unavailable in this environment."}</p></div></section> : <div className={styles.roleGrid}>
         {portalRoles.map((role) => {

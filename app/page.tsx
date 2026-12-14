@@ -3,8 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ChartNoAxesColumnIncreasing, ClipboardList, LockKeyhole, PackageCheck, ShieldCheck, Stethoscope, UserRound } from "lucide-react";
 import { FAQAccordion, FinalCTA, SectionHeading } from "@/components/site-components";
 import { MetabolicEcosystem } from "@/components/metabolic-ecosystem";
-import { CarePathSection, ClinicianTrustSection, SocialProofSection } from "@/components/home-editorial";
-import { Glp1PathwayVisual } from "@/components/glp1-pathway-visual";
+import { CarePathSection, SocialProofSection } from "@/components/home-editorial";
 import { CarePlanCards, PatientJourneyChoice } from "@/components/care-plans";
 import { ProgrammesPreview } from "@/components/programmes-preview";
 import { faqs } from "@/lib/content";
@@ -62,7 +61,6 @@ export default function Home() {
     <div className="home-science-chapter">
       <MetabolicEcosystem />
 
-      <section className="section glp1-editorial"><div className="section-shell split-section glp1-editorial-grid"><Glp1PathwayVisual/><div className="glp1-editorial-copy"><p className="eyebrow">Understand first</p><h2><span>Understand GLP-1 care</span><span>before deciding whether</span><span>it’s right for you.</span></h2><p>GLP-1 pathways are involved in appetite signalling, satiety, gastric emptying and glucose regulation. Where prescription treatment is appropriate, gradual titration and ongoing monitoring help clinicians review tolerability and response.</p><div className="note"><ShieldCheck size={17}/> Prescription treatment is considered only after individual clinical assessment.</div><Link className="text-link" href="/glp1-care">Explore GLP-1 Care <ArrowRight size={17}/></Link></div></div></section>
     </div>
 
     <div className="home-care-plans-chapter">
@@ -100,8 +98,6 @@ export default function Home() {
       </div>
       </section>
     </div>
-
-    <ClinicianTrustSection />
 
     <ProgrammesPreview />
 

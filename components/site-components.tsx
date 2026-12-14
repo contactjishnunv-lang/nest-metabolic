@@ -25,12 +25,12 @@ export function Footer() {
   const pathname = usePathname();
   if (pathname.startsWith("/portal") || pathname === "/assessment" || pathname === "/glp1-review") return null;
   const columns = {
-    Nest: [{ label: "About", href: "/about" }, { label: "How It Works", href: "/how-it-works" }, { label: "Careers", href: "/careers" }, { label: "Contact", href: "/contact" }],
+    ObeNext: [{ label: "About", href: "/about" }, { label: "How It Works", href: "/how-it-works" }, { label: "Careers", href: "/careers" }, { label: "Contact", href: "/contact" }],
     Care: [{ label: "Initial Consultation", href: "/initial-consultation" }, { label: "GLP-1 Care", href: "/glp1-care" }, { label: "Other Programmes", href: "/programmes" }, { label: "Metabolic Assessment", href: "/assessment" }, { label: "Prescription Assistance", href: "/prescription-assistance" }, { label: "Nutrition", href: "/nutrition" }, { label: "Diagnostics", href: "/diagnostics" }],
-    Learn: [{ label: "Science", href: "/science" }, { label: "Safety", href: "/safety" }, { label: "FAQ", href: "/faq" }, { label: "Resources", href: "/resources" }],
+    Learn: [{ label: "Know Your Numbers", href: "/know-your-numbers" }, { label: "Measurement Guide", href: "/measurement-guide" }, { label: "Science", href: "/science" }, { label: "Safety", href: "/safety" }, { label: "FAQ", href: "/faq" }, { label: "Resources", href: "/resources" }],
     Legal: [{ label: "Privacy", href: "/privacy" }, { label: "Terms", href: "/terms" }, { label: "Medical Disclaimer", href: "/medical-disclaimer" }, { label: "Telemedicine Policy", href: "/telemedicine-policy" }, { label: "Refund Policy", href: "/refund-policy" }, { label: "Grievance Contact", href: "/grievance-contact" }],
   };
-  return <footer className="footer"><div className="footer-top"><div className="footer-brand"><Wordmark className="footer-wordmark" /><p className="lede">A protected place to understand and support your metabolic health.</p></div>{Object.entries(columns).map(([key, items]) => <nav key={key} aria-label={`${key} footer navigation`}><h3>{key}</h3><ul>{items.map((item) => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}</ul></nav>)}</div><div className="footer-bottom"><span>© 2026 Nest Metabolic. Development preview.</span><span>Legal company and grievance details pending verification.</span></div></footer>;
+  return <footer className="footer"><div className="footer-top"><div className="footer-brand"><Wordmark className="footer-wordmark" /><p className="lede">A protected place to understand and support your metabolic health.</p></div>{Object.entries(columns).map(([key, items]) => <nav key={key} aria-label={`${key} footer navigation`}><h3>{key}</h3><ul>{items.map((item) => <li key={item.href}><Link href={item.href}>{item.label}</Link></li>)}</ul></nav>)}</div><div className="footer-bottom"><span>© 2026 ObeNext. Development preview.</span><span>Legal company and grievance details pending verification.</span></div></footer>;
 }
 
 export function MobileStickyCTA() {

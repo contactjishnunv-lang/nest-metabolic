@@ -59,7 +59,7 @@ export function StaffManagement({ onUpdated }: { onUpdated: (snapshot: PortalSna
       <StaffInvitations />
       <details>
         <summary>Approve existing account</summary>
-        <p>Use this for a staff member who already has a confirmed Nest account.</p>
+        <p>Use this for a staff member who already has a confirmed ObeNext account.</p>
         <form className={styles.intakeActions} onSubmit={event => submit(event)}>
           <StaffFields />
           <button disabled={busy}>Approve staff access</button>

@@ -9,19 +9,19 @@ export type FooterPage = {
 
 export const footerPages: Record<string, FooterPage> = {
   about: {
-    eyebrow: "About Nest",
+    eyebrow: "About ObeNext",
     title: "Metabolic care built around understanding.",
-    description: "Nest Metabolic is a clinician-guided care concept designed to make metabolic health feel clearer, calmer and more connected.",
+    description: "ObeNext is a clinician-guided care concept designed to make metabolic health feel clearer, calmer and more connected.",
     sections: [
       { title: "Our purpose", body: "We bring assessment, clinical review, diagnostics, nutrition and ongoing support into one considered care pathway." },
       { title: "How we think", body: "Good care starts with context. We prioritise individual history, appropriate screening and shared decisions over one-size-fits-all promises." },
       { title: "What we are building", body: "A protected digital experience that helps people understand their options and stay connected to their care team over time." },
-    ], action: { label: "See how Nest works", href: "/how-it-works" },
+    ], action: { label: "See how ObeNext works", href: "/how-it-works" },
   },
   careers: {
     eyebrow: "Careers", title: "Help build a more human standard of metabolic care.",
     description: "We are interested in thoughtful people across clinical care, nutrition, operations, product and technology.",
-    notice: "Nest Metabolic is currently a development preview. Open roles and verified application details will be published here when available.",
+    notice: "ObeNext is currently a development preview. Open roles and verified application details will be published here when available.",
     sections: [
       { title: "Clinical quality", body: "Create pathways that keep evidence, safety and patient context at the centre of every decision." },
       { title: "Calm technology", body: "Design tools that reduce friction without making care feel automated or impersonal." },
@@ -62,7 +62,7 @@ export const footerPages: Record<string, FooterPage> = {
   },
   faq: {
     eyebrow: "Frequently asked questions", title: "Clear answers before you begin.",
-    description: "A quick guide to the questions people commonly ask about assessment, care and treatment at Nest.",
+    description: "A quick guide to the questions people commonly ask about assessment, care and treatment at ObeNext.",
     sections: [
       { title: "Does an assessment guarantee treatment?", body: "No. The assessment gathers context for clinical review; it does not guarantee a diagnosis, prescription or a particular treatment." },
       { title: "Is GLP-1 treatment right for everyone?", body: "No. Suitability depends on individual clinical factors, potential benefits, risks, contraindications and available alternatives." },
@@ -83,7 +83,7 @@ export const footerPages: Record<string, FooterPage> = {
   },
   privacy: {
     eyebrow: "Legal", title: "Privacy notice.",
-    description: "This preview explains the privacy principles intended for Nest Metabolic. A final notice with verified legal-entity and processing details will replace it before launch.",
+    description: "This preview explains the privacy principles intended for ObeNext. A final notice with verified legal-entity and processing details will replace it before launch.",
     notice: "Development preview — not the final legal privacy notice. Last reviewed 8 October 2026.",
     sections: [
       { title: "Information you provide", body: "This may include account details, assessment responses, health information and messages you choose to submit." },

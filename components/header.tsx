@@ -29,10 +29,9 @@ export function Wordmark({ className = "" }: { className?: string }) {
     <Link
       href="/"
       className={`wordmark ${className}`.trim()}
-      aria-label="Nest Metabolic home"
+      aria-label="ObeNext home"
     >
-      <span className="wordmark-name">Nest</span>
-      <span className="wordmark-descriptor">Metabolic</span>
+      <span className="wordmark-name">ObeNext</span>
     </Link>
   );
 }
@@ -87,7 +86,7 @@ export function MobileMenu() {
             <Wordmark />
           </SheetTitle>
           <SheetDescription id="mobile-menu-description" className="sr-only">
-            Navigate the Nest Metabolic website.
+            Navigate the ObeNext website.
           </SheetDescription>
         </SheetHeader>
         <nav className="header-mobile-nav" aria-label="Mobile primary navigation">

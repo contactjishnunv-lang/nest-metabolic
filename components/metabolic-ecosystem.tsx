@@ -99,11 +99,11 @@ export function MetabolicEcosystem() {
     <section ref={sectionRef} className="metabolic-ecosystem section" aria-labelledby="metabolic-ecosystem-title">
       <div className="metabolic-ecosystem-inner">
         <header className="metabolic-ecosystem-heading">
-          <p className="eyebrow">Nest</p>
+          <p className="eyebrow">ObeNext</p>
           <h2 id="metabolic-ecosystem-title">Your metabolism is an ecosystem</h2>
           <p className="lede">
             Multiple factors work together to influence your metabolic health.<br />
-            At Nest, we look at the full picture, so you can feel your best for the long term.
+            At ObeNext, we look at the full picture, so you can feel your best for the long term.
           </p>
         </header>
 

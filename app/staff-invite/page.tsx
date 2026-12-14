@@ -18,7 +18,7 @@ export default async function StaffInvitePage({ searchParams }: {
   const { token_hash: token, error } = await searchParams;
 
   if (typeof token === "string" && /^[a-zA-Z0-9_-]{32,256}$/.test(token)) {
-    return <AuthCard title="Accept staff invitation" description="Continue to set up your Nest staff account.">
+    return <AuthCard title="Accept staff invitation" description="Continue to set up your ObeNext staff account.">
       <form className={styles.authForm} action={openStaffInvitation}>
         <input type="hidden" name="token" value={token} />
         <div className={styles.authActions}><AuthSubmit label="Accept invitation" pendingLabel="Checking invitation…" /></div>
@@ -30,7 +30,7 @@ export default async function StaffInvitePage({ searchParams }: {
   const { data: { user } } = await supabase.auth.getUser();
   const invitation = user && !token ? await supabase.rpc("portal_accept_staff_invite") : null;
 
-  if (!invitation?.data) return <AuthCard title="Staff invitation" description="Open the invitation from Nest in your email. If the link has expired, contact Nest operations.">
+  if (!invitation?.data) return <AuthCard title="Staff invitation" description="Open the invitation from ObeNext in your email. If the link has expired, contact ObeNext operations.">
     {(error || invitation?.error) && <p className={styles.authError} role="alert">{error || "We could not check your invitation. Try again shortly."}</p>}
     <p className={styles.authSwitch}><Link href="/login">Back to sign in</Link></p>
   </AuthCard>;

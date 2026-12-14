@@ -36,7 +36,7 @@ export default function CreativeDirectionsPage() {
   return (
     <div className={styles.page}>
       <section className={styles.intro}>
-        <p className={styles.kicker}>Nest Metabolic 3.0 · Local design study</p>
+        <p className={styles.kicker}>ObeNext 3.0 · Local design study</p>
         <h1>Three ways to make care feel more considered.</h1>
         <p>
           Each direction preserves the same clinical facts and patient pathways. The difference is the emotional register: how quickly the experience creates confidence, clarity and calm.
@@ -51,7 +51,7 @@ export default function CreativeDirectionsPage() {
               {direction.selected ? <b><Check size={14} /> Recommended</b> : null}
             </div>
             <div className={styles.mockup} aria-hidden="true">
-              <div className={styles.mockNav}>Nest <i>Metabolic</i></div>
+              <div className={styles.mockNav}>ObeNext</div>
               <div className={styles.mockMedia}>
                 <Image src={direction.key === "A" ? "/nest-clinician-editorial.png" : direction.key === "B" ? "/nest-creative-hero-v1.png" : "/nest-consultation.png"} alt="" fill sizes="33vw" />
               </div>
