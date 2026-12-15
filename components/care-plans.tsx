@@ -13,32 +13,30 @@ const initialAssessmentInclusions = [
 const patientPathways = [
   {
     id: "glp1-review",
-    tone: "review",
     icon: Pill,
-    title: "GLP1 Expert Review",
+    title: "Metabolic & GLP-1 Review",
     price: "₹99",
-    description: "Guided health questionnaire and a short pharmacist discussion to help you understand medication-related considerations before a medical consultation.",
+    description: "A guided questionnaire and a short clinical pharmacist discussion on metabolic health and GLP-1 therapy considerations, to help you prepare for a doctor consultation.",
     supportingText: "Prepare for your next step.",
+    disclaimer: "This is not a doctor consultation. It does not determine treatment eligibility, provide a prescription or guarantee access to medication. Any medicine is provided only after a doctor's consultation and prescription.",
     href: "/glp1-review",
-    cta: "Explore GLP-1 Review",
+    cta: "Start Your Review",
   },
   {
     id: "doctor-consultation",
-    tone: "doctor",
     icon: Stethoscope,
     title: "Initial Doctor Consultation",
     price: "₹499",
-    description: "Independent doctor-led consultation for metabolic and endocrine health concerns.",
+    description: "Independent doctor-led consultation for metabolic and endocrine health concerns, including weight, diabetes, thyroid, PCOS and GLP-1 therapy.",
     supportingText: "Speak directly with a doctor.",
     href: "/initial-consultation",
     cta: "Book Doctor Consultation",
   },
   {
     id: "prescription-assistance",
-    tone: "prescription",
     icon: FileText,
     title: "I already have a prescription",
-    description: "Get independent licensed-pharmacy review and quotation support for a valid prescription, without purchasing a ObeNext care membership.",
+    description: "Get independent licensed-pharmacy review and quotation support for a valid prescription, including GLP-1 and other metabolic or endocrine medicines, without purchasing an ObeNext care membership.",
     href: "/prescription-assistance",
     cta: "Explore Prescription Assistance",
   },
@@ -112,7 +110,7 @@ export function CarePlanCards({ compact = false, homepage = false, pricingShowca
                 <ul>
                   {plan.inclusions.slice(0, 4).map((item) => <li key={item}><Check size={15} aria-hidden="true" />{item}</li>)}
                 </ul>
-                <Link className={`button ${isPopular ? "primary" : "secondary"}`} href="/initial-consultation">{isPopular ? "Start Nest Start" : "Continue With Nest Progress"} <ArrowRight size={16} aria-hidden="true" /></Link>
+                <Link className={`button ${isPopular ? "primary" : "secondary"}`} href="/initial-consultation">{isPopular ? "Start ObeNext Start" : "Continue With ObeNext Progress"} <ArrowRight size={16} aria-hidden="true" /></Link>
               </article>
             );
           })}
@@ -172,19 +170,21 @@ export function PatientJourneyChoice() {
         <div className="patient-pathways-intro">
           <p className="eyebrow">ObeNext · Getting Started</p>
           <h2 id="patient-journeys-title">Not sure where to begin?</h2>
-          <p className="lede">Start with a GLP-1-focused pharmacist review, speak directly with a qualified doctor, or get support if you already have a prescription.</p>
+          <p className="lede">Get the right guidance for your metabolic and endocrine health goals. From initial assessments and doctor consultations to lifestyle support and treatment guidance, take your next step with confidence.</p>
+          <ul className="patient-pathways-tags" aria-label="Areas of care"><li>Metabolic</li><li>Endocrine</li><li>GLP-1</li></ul>
         </div>
         <div className="patient-pathways-grid">
           {patientPathways.map((pathway) => {
             const Icon = pathway.icon;
             return (
-              <article className={`patient-pathway-card patient-pathway-card--${pathway.tone}`} key={pathway.id}>
+              <article className="patient-pathway-card patient-pathway-card--standard" key={pathway.id}>
                 <span className="patient-pathway-icon" aria-hidden="true"><Icon size={34} strokeWidth={1.7} /></span>
                 <div className="patient-pathway-copy">
                   <h3>{pathway.title}</h3>
                   {"price" in pathway ? <strong className="patient-pathway-price">{pathway.price}</strong> : null}
                   <p>{pathway.description}</p>
                   {"supportingText" in pathway ? <small>{pathway.supportingText}</small> : null}
+                  {"disclaimer" in pathway ? <p className="patient-pathway-disclaimer">{pathway.disclaimer}</p> : null}
                 </div>
                 <Link className="button patient-pathway-cta" href={pathway.href}>
                   <span>{pathway.cta}</span><ArrowRight size={18} aria-hidden="true" />

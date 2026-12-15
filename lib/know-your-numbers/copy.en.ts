@@ -32,6 +32,7 @@ export const KYN_COPY = {
   required: "Required",
   optional: "Optional — adds more results",
   howToMeasure: "How to measure",
+  waistFrontViewAlt: "Front view of the torso showing the lowest rib, the hip bone and the midpoint between them where the tape goes.",
   guidePageLink: "Open the full measurement guide",
   guidePage: {
     eyebrow: "Measure accurately",
@@ -67,7 +68,7 @@ export const KYN_COPY = {
     title: "Body Mass Index (BMI)",
     explain: "BMI compares your weight with your height. Health risks begin at lower BMI values in Asian Indians.",
     unit: "kg/m²",
-    classLine: (regular: string, asian: string) => `Regular: ${regular} | Asian Indian: ${asian}`,
+    classLine: (regular: string, asian: string) => `Standard (WHO): ${regular} | Asian Indian: ${asian}`,
     differs: (regular: string, asian: string) =>
       `Your BMI is ${lower(regular)} by standard cut-offs but in the ${lower(asian)} range for Asian Indians. Health risks begin at lower BMI values in Asian Indians.`,
     limitation:
@@ -102,6 +103,35 @@ export const KYN_COPY = {
     cutoffLine: (cutoff: number, sex: string) => `Cut-off for ${sex}: ${cutoff} cm or more`,
     add: "Add your neck measurement",
   },
+  activity: {
+    label: "Physical activity level",
+    placeholder: "Choose your activity level",
+    hint: "Used for your daily energy (TDEE) estimate.",
+  },
+  bmr: {
+    title: "Basal Metabolic Rate (BMR)",
+    unit: "kcal/day",
+    explain:
+      "BMR (Basal Metabolic Rate) is the estimated number of calories your body needs each day at complete rest to keep vital functions such as breathing, circulation and temperature control working.",
+    footnote: "Estimated value (Mifflin–St Jeor equation). Not a measured metabolic rate. Individual needs may vary. Consult your healthcare provider.",
+    gaugeLabel: "Estimated resting energy",
+    under18: "BMR estimate is not applicable for patients under 18 years.",
+    invalid: "BMR and TDEE are shown only when height is 100–250 cm and weight is 20–300 kg. Please re-check your height and weight.",
+    pregnancy: "Energy needs change during pregnancy. Please discuss your calorie needs with your doctor or midwife.",
+    estimateTag: "Estimate",
+  },
+  tdee: {
+    title: "Total Daily Energy Expenditure (TDEE)",
+    unit: "kcal/day",
+    explain:
+      "TDEE (Total Daily Energy Expenditure) is the estimated total calories your body uses in a day, including your BMR plus the energy used for daily activity and exercise.",
+    footnote: "Estimated value based on BMR and the selected activity level. Not a measured rate. Individual needs may vary. Consult your healthcare provider.",
+    activityLine: (label: string, factor: number) => `Activity level: ${label} (multiplier × ${factor})`,
+    bmrPart: "BMR (at rest)",
+    activityPart: "Daily activity and exercise",
+    add: "Choose your activity level",
+    addText: "Select your physical activity level above to estimate your total daily energy use.",
+  },
   goal: {
     title: "Weight goal",
     explain: "How your goal compares with a healthy weight range for your height.",
@@ -111,9 +141,9 @@ export const KYN_COPY = {
     loss: (kg: number, pct: number) => `Weight reduction of ${kg.toFixed(1)} kg (${pct.toFixed(1)}% of your current weight)`,
     gain: (kg: number, pct: number) => `Weight gain of ${kg.toFixed(1)} kg (${pct.toFixed(1)}% of your current weight)`,
     none: "You are already at your goal.",
-    goalBmi: (bmi: number, regular: string, asian: string) => `BMI at goal: ${bmi.toFixed(1)} kg/m² (Regular: ${regular} | Asian Indian: ${asian})`,
+    goalBmi: (bmi: number, regular: string, asian: string) => `BMI at goal: ${bmi.toFixed(1)} kg/m² (Standard (WHO): ${regular} | Asian Indian: ${asian})`,
     healthyAsian: (min: number, max: number) => `Healthy range for your height (Asian Indian, recommended): ${min.toFixed(1)}–${max.toFixed(1)} kg`,
-    healthyRegular: (min: number, max: number) => `Healthy range for your height (Regular): ${min.toFixed(1)}–${max.toFixed(1)} kg`,
+    healthyRegular: (min: number, max: number) => `Healthy range for your height (Standard (WHO)): ${min.toFixed(1)}–${max.toFixed(1)} kg`,
     underweight: "This goal is in the underweight range. Consider a target within the healthy range shown below.",
     milestone: (kg: number) => `This is a large change. Aim for gradual targets — a good first milestone is ${kg.toFixed(1)} kg, a 5% change from your current weight.`,
   },

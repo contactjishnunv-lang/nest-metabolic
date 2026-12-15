@@ -6,7 +6,6 @@ import {
   Beaker,
   ClipboardCheck,
   HeartHandshake,
-  Info,
   ShieldCheck,
   Stethoscope,
 } from "lucide-react";
@@ -71,11 +70,6 @@ export function CarePathSection() {
             </article>
           ))}
         </div>
-        <aside className="patient-pathways-disclosure" aria-label="Clinical service information">
-          <Info size={25} aria-hidden="true" />
-          <p>The ₹99 GLP-1 pharmacist review provides medication-related information and preparation for a medical consultation. It does not determine treatment eligibility, provide a prescription or guarantee access to medication. Doctor consultations and prescription assistance are independent pathways.</p>
-          <small>Public GLP-1-focused marketing copy requires Indian healthcare regulatory review before production publication.</small>
-        </aside>
       </div>
     </section>
   );
@@ -119,12 +113,7 @@ export function SocialProofSection() {
         </div>
         <div className="social-proof-panel">
           <span className="quote-mark" aria-hidden="true">“</span>
-          <p>Verified patient experiences will appear here after consent, review and publication.</p>
-          <div className="social-proof-standards">
-            <span><ShieldCheck size={17} /> Consent-led</span>
-            <span><BadgeCheck size={17} /> Verified</span>
-            <span><HeartHandshake size={17} /> Plain-spoken</span>
-          </div>
+          <p>Every patient experience we share is consent-led, verified and in plain language.</p>
         </div>
       </div>
     </section>

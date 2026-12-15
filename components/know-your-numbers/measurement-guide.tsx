@@ -11,15 +11,21 @@ export const GUIDE_ORDER: GuideId[] = ["waist", "hip", "neck", "height", "weight
 const TAPE_GUIDES: GuideId[] = ["waist", "hip", "neck"];
 
 /** The full content of one guide: illustration, summary, steps, key points, common rules. */
-export function GuideContent({ id, sex = "female", headingLevel = 3, showTitle = false }: { id: GuideId; sex?: FigureSex; headingLevel?: 2 | 3; showTitle?: boolean }) {
+export function GuideContent({ id, sex = "female", headingLevel = 3, showTitle = false, showSummary = true }: { id: GuideId; sex?: FigureSex; headingLevel?: 2 | 3; showTitle?: boolean; showSummary?: boolean }) {
   const guide = T.guides[id];
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <div className={styles.guide}>
-      <MeasureFigure kind={id} alt={guide.imageAlt} sex={sex} />
+      <div className={styles.guideFigures}>
+        <MeasureFigure kind={id} alt={guide.imageAlt} sex={sex} />
+        {id === "waist" ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className={styles.guideAnatomy} src="/waist-front-view.webp" width={600} height={800} loading="lazy" decoding="async" alt={T.waistFrontViewAlt} />
+        ) : null}
+      </div>
       <div className={styles.guideText}>
         {showTitle ? <Heading className={styles.guideTitle}>{guide.title}</Heading> : null}
-        <p className={styles.guideSummary}>{guide.summary}</p>
+        {showSummary ? <p className={styles.guideSummary}>{guide.summary}</p> : null}
         <ol>{guide.steps.map((step) => <li key={step}>{step}</li>)}</ol>
         <div className={styles.keyPoints}>
           <b>Key points</b>
@@ -61,7 +67,7 @@ export function GuideToggle({
     return (
       <details className={styles.howTo} open={open} onToggle={(e) => onOpenChange((e.currentTarget as HTMLDetailsElement).open)}>
         <summary><Info size={14} aria-hidden="true" /> {T.howToMeasure}</summary>
-        <GuideContent id={id} sex={sex} />
+        <GuideContent id={id} sex={sex} showSummary={id !== "weight"} />
         <a className={styles.guidePageLink} href="/measurement-guide">{T.guidePageLink}</a>
       </details>
     );
@@ -85,7 +91,7 @@ export function GuideToggle({
         >
           <DialogTitle>{T.howToMeasure}: {guide.title.toLowerCase()}</DialogTitle>
           <DialogDescription className={styles.srOnly}>{guide.summary}</DialogDescription>
-          <GuideContent id={id} sex={sex} />
+          <GuideContent id={id} sex={sex} showSummary={id !== "weight"} />
           <a className={styles.guidePageLink} href="/measurement-guide">{T.guidePageLink}</a>
         </DialogContent>
       </Dialog>

@@ -34,7 +34,7 @@ const steps = [
 ] as const;
 
 const consents = [
-  "I understand this is a limited pharmacist information and preparation service.",
+  "I understand this is a limited clinical pharmacist information and preparation service.",
   "I understand that medical treatment decisions require an appropriately qualified doctor.",
   "I confirm that the demonstration answers are accurate for this fictional walkthrough.",
   "I understand that real patient use requires a privacy notice and consent process.",

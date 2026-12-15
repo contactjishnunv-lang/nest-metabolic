@@ -19,6 +19,8 @@ export type KynInput = {
   hipCm?: number;
   neckCm?: number;
   pregnant?: boolean;
+  /** Activity level id from config.energy.activityLevels (for TDEE). */
+  activity?: string;
 };
 
 export type KynField = "age" | "sex" | "heightCm" | "weightKg" | "goalKg" | "waistCm" | "hipCm" | "neckCm";
@@ -72,6 +74,43 @@ export type GoalCard = {
   firstMilestoneKg: number | null;
 };
 
+export type ActivityLevel = { id: string; label: string; description: string; factor: number };
+
+export type EnergyResult =
+  | { state: "invalid" }
+  | {
+      state: "ok";
+      /** kcal/day, rounded to the nearest whole number. */
+      bmr: number;
+      bmrPercent: number;
+      /** null until an activity level is chosen. */
+      tdee: { value: number; activity: ActivityLevel; activityKcal: number } | null;
+    };
+
+/** BMR = 10·kg + 6.25·cm − 5·age + 5 (men) / − 161 (women). TDEE = BMR × activity factor. */
+export function calculateEnergy(input: { age: number; sex: Sex; heightCm: number; weightKg: number; activity?: string }, config: KynConfig): EnergyResult {
+  const e = config.energy;
+  const { age, sex, heightCm, weightKg } = input;
+  const valid =
+    age >= e.minimumAge &&
+    heightCm >= e.validHeightCm.min && heightCm <= e.validHeightCm.max &&
+    weightKg >= e.validWeightKg.min && weightKg <= e.validWeightKg.max;
+  if (!valid) return { state: "invalid" };
+  const c = e.coefficients;
+  const raw = c.weight * weightKg + c.height * heightCm - c.age * age + (sex === "male" ? c.male : c.female);
+  if (!(raw > 0)) return { state: "invalid" };
+  const bmr = Math.round(raw);
+  const level = e.activityLevels.find((a) => a.id === input.activity);
+  const tdeeValue = level ? Math.round(raw * level.factor) : null;
+  const span = e.bmrGauge.max - e.bmrGauge.min;
+  return {
+    state: "ok",
+    bmr,
+    bmrPercent: Math.min(100, Math.max(0, ((bmr - e.bmrGauge.min) / span) * 100)),
+    tdee: level && tdeeValue !== null ? { value: tdeeValue, activity: { ...level }, activityKcal: tdeeValue - bmr } : null,
+  };
+}
+
 export type KynResult =
   | { state: "incomplete"; missing: KynField[]; warnings: KynWarning[] }
   | { state: "underMinimumAge"; warnings: KynWarning[] }
@@ -86,6 +125,7 @@ export type KynResult =
       whtr: WhtrCard | null;
       neck: CutoffCard | null;
       goal: GoalCard | null;
+      energy: EnergyResult;
       centralRisk: boolean;
       headline: Band | null;
       warnings: KynWarning[];
@@ -244,6 +284,7 @@ export function calculateKyn(input: KynInput, config: KynConfig): KynResult {
     whtr,
     neck,
     goal,
+    energy: calculateEnergy({ age, sex, heightCm, weightKg, activity: input.activity }, config),
     centralRisk,
     headline: headlineGauge.band,
     warnings,

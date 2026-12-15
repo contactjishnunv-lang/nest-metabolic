@@ -16,7 +16,7 @@ export default function Page() {
     <div className="post-consultation-notice"><ShieldCheck/><p>This page uses fictional information. The former ₹999 credit and limited results-review policies have not been transferred to the ₹499 consultation.</p></div>
     <AssessmentEpisodeDemo />
 
-    <div className="post-membership-heading" id="membership"><p className="eyebrow">Optional continuing care</p><h2>Continuing care remains your choice.</h2><p>The full membership prices are shown below. No pharmacist-review or doctor-consultation credit is assumed.</p></div>
+    <div className="post-membership-heading" id="membership"><p className="eyebrow">Optional continuing care</p><h2>Continuing care remains your choice.</h2><p>The full membership prices are shown below. No clinical pharmacist review or doctor-consultation credit is assumed.</p></div>
     <div className="post-choice-grid">
       {carePlans.map((plan) => <article className="post-choice-card" key={plan.id}>
         <div className="post-choice-heading"><span>{plan.duration}</span><h2>{plan.name}</h2><p>{plan.summary}</p></div>

@@ -49,7 +49,7 @@ export default function Page() {
           <h3>Legacy policies are under review</h3>
           <p>The former ₹999 service referenced a membership credit and a limited results review. Those policies have not been transferred automatically to the ₹499 doctor consultation.</p>
           <p>No credit, discount or included results-review service should be assumed unless the founder, clinical, legal and accounting teams approve and publish a new policy.</p>
-          <p>The ₹99 pharmacist review is always separate and is never credited toward this consultation or a care membership.</p>
+          <p>The ₹99 clinical pharmacist review is always separate and is never credited toward this consultation or a care membership.</p>
           <small>Pricing is visible for planning. Unapproved legacy benefits are not included in the calculations below.</small>
         </div>
       </div>
@@ -63,7 +63,7 @@ export default function Page() {
       <div className="section-shell pricing-plans-shell">
         <div className="pricing-section-heading">
           <div><p className="eyebrow">Optional continuing care</p><h2 id="care-plans-title">Choose a support period after consultation.</h2></div>
-          <p className="lede">Full program prices remain visible. No consultation or pharmacist-review credit is assumed.</p>
+          <p className="lede">Full program prices remain visible. No consultation or clinical pharmacist review credit is assumed.</p>
         </div>
         <CarePlanCards pricingShowcase />
       </div>
@@ -110,7 +110,7 @@ export default function Page() {
 
     <section className="section pricing-prescription-callout">
       <div className="section-shell pricing-prescription-inner">
-        <div><p className="eyebrow">Already prescribed?</p><h2>You do not need a ObeNext membership to request prescription assistance.</h2></div>
+        <div><p className="eyebrow">Already prescribed?</p><h2>You do not need an ObeNext membership to request prescription assistance.</h2></div>
         <div><p>See how affordability preferences, pharmacy verification and any required prescriber authorization remain separate and clearly gated.</p><Link className="button secondary" href="/prescription-assistance">Explore Prescription Assistance <ArrowRight size={17}/></Link></div>
       </div>
     </section>

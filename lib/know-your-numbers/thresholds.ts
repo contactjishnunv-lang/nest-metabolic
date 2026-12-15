@@ -60,7 +60,7 @@ export const KYN_CONFIG = {
     markers: [18.5, 23, 25, 30, 35],
     regular: {
       id: "regular",
-      label: "Regular",
+      label: "Standard (WHO)",
       source: "WHO standard adult BMI cut-offs",
       bands: [
         { id: "underweight", label: "Underweight", min: NEG, max: 18.5, tone: "low" },
@@ -118,6 +118,25 @@ export const KYN_CONFIG = {
     source: "ESI 2022",
     cutoffCm: { male: 37, female: 35 },
     scale: { min: 25, max: 50 },
+  },
+
+  /** BMR (Mifflin–St Jeor) and TDEE (BMR × activity factor). Adults only. */
+  energy: {
+    source: "Mifflin–St Jeor equation",
+    minimumAge: 18,
+    /** Outside these ranges BMR/TDEE are not calculated or shown. */
+    validHeightCm: { min: 100, max: 250 },
+    validWeightKg: { min: 20, max: 300 },
+    coefficients: { weight: 10, height: 6.25, age: 5, male: 5, female: -161 },
+    activityLevels: [
+      { id: "sedentary", label: "Sedentary", description: "Little or no exercise", factor: 1.2 },
+      { id: "light", label: "Lightly active", description: "Light exercise 1–3 days/week", factor: 1.375 },
+      { id: "moderate", label: "Moderately active", description: "Moderate exercise 3–5 days/week", factor: 1.55 },
+      { id: "very", label: "Very active", description: "Hard exercise 6–7 days/week", factor: 1.725 },
+      { id: "extra", label: "Extra active", description: "Very hard exercise or physically demanding occupation", factor: 1.9 },
+    ],
+    /** Display range for the BMR gauge (kcal/day). */
+    bmrGauge: { min: 800, max: 2800 },
   },
 
   goal: {

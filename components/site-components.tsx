@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import type { FAQ, NestStep } from "@/lib/content";
 import { Wordmark } from "@/components/header";
 
@@ -13,8 +14,26 @@ export function StepTimeline({ steps }: { steps: NestStep[] }) {
   return <div className="step-timeline">{steps.map((step, index) => <article className="step-card" key={step.title}><span>0{index + 1}</span><h3>{step.title}</h3><p>{step.copy}</p></article>)}</div>;
 }
 
+/** One answer open at a time; the first question is open by default. */
 export function FAQAccordion({ items }: { items: FAQ[] }) {
-  return <div className="faq">{items.map((item, index) => <details key={item.q} open={index === 0}><summary>{item.q}</summary><p>{item.a}</p></details>)}</div>;
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  return (
+    <div className="faq">
+      {items.map((item, index) => (
+        <details
+          key={item.q}
+          open={openIndex === index}
+          onToggle={(event) => {
+            const isOpen = (event.currentTarget as HTMLDetailsElement).open;
+            setOpenIndex((current) => (isOpen ? index : current === index ? null : current));
+          }}
+        >
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  );
 }
 
 export function FinalCTA() {

@@ -4083,7 +4083,7 @@ body{background:radial-gradient(1200px 600px at 100% -10%,color-mix(in srgb,var(
 .text-link{border-bottom-color:var(--nest-accent)}
 
 /* Home hero: framed mint card */
-.home-premium.home-premium-31 .hero-editorial{width:min(calc(100% - 2rem),1360px);margin:1.25rem auto 0;padding:0 clamp(.75rem,1.4vw,1.25rem) clamp(.75rem,1.4vw,1.25rem);border-radius:32px;overflow:hidden;background:radial-gradient(70% 90% at 92% 8%,color-mix(in srgb,var(--nest-lime) 42%,transparent),transparent 60%),linear-gradient(180deg,#fbfdf8 0%,#ecf6e4 55%,#d3ebc3 100%);border:1px solid color-mix(in srgb,var(--nest-primary) 9%,transparent);box-shadow:0 0 0 10px rgba(255,255,255,.7),0 32px 90px rgba(15,42,29,.13)}
+.home-premium.home-premium-31 .hero-editorial{width:min(calc(100% - 2rem),1360px);margin:1.25rem auto 0;padding:0 clamp(.75rem,1.4vw,1.25rem) clamp(.75rem,1.4vw,1.25rem);border-radius:32px;overflow:hidden;background:#ffffff;border:1px solid #e6ebe7;box-shadow:0 0 0 10px #ffffff,0 24px 70px rgba(0,0,0,.07)}
 .home-premium.home-premium-31 .hero-editorial .hero-copy:before{background:var(--nest-accent)}
 .home-premium.home-premium-31 .hero-editorial h1 em{color:var(--nest-primary)}
 .home-premium.home-premium-31 .hero-editorial .image-arch{border-radius:28px;box-shadow:0 28px 70px rgba(15,42,29,.18)}
@@ -4099,7 +4099,7 @@ body{background:radial-gradient(1200px 600px at 100% -10%,color-mix(in srgb,var(
 @media(max-width:720px){
   .site-header{padding-top:.5rem}
   .site-header .header-inner{width:calc(100% - 1rem);border-radius:18px;min-height:62px}
-  .home-premium.home-premium-31 .hero-editorial{width:calc(100% - 1rem);margin-top:.75rem;border-radius:22px;box-shadow:0 0 0 6px rgba(255,255,255,.7),0 20px 50px rgba(15,42,29,.12)}
+  .home-premium.home-premium-31 .hero-editorial{width:calc(100% - 1rem);margin-top:.75rem;border-radius:22px;box-shadow:0 0 0 6px #ffffff,0 16px 40px rgba(0,0,0,.07)}
 }
 
 /* Know Your Numbers: sheet stacking above the floating header, page layout, print */
@@ -4115,3 +4115,103 @@ body:has(.kyn-sheet) [data-slot="sheet-overlay"]{z-index:79}
   .kyn-page-tool{margin-top:1rem}
 }
 body:has(.kyn-guide-dialog) [data-slot="dialog-overlay"]{z-index:89}
+
+/* ===== Client website changes (15 Dec 2026) ===== */
+
+/* Getting started: three cards with equal visual weight, tags, disclaimer */
+.home-premium-31 .patient-pathways-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 0;padding:0;list-style:none}
+.home-premium-31 .patient-pathways-tags li{padding:.4rem .85rem;border-radius:999px;background:#DDF7DD;color:#0C4D10;font-size:.8rem;font-weight:700;letter-spacing:.02em}
+.home-premium-31 .patient-pathway-card--standard{border-color:rgb(15 71 82 / .13);background:linear-gradient(145deg,rgb(255 253 248 / .98),rgb(249 247 241 / .94));color:var(--nest-text)}
+.home-premium-31 .patient-pathway-card--standard .patient-pathway-copy p{margin-top:0;color:#1F3A2B}
+.home-premium-31 .patient-pathway-copy .patient-pathway-disclaimer{margin-top:.95rem;padding-top:.8rem;border-top:1px solid #C5D8C7;color:#4A5A50;font-size:.8125rem;line-height:1.5}
+.home-premium-31 .patient-pathway-card--standard .patient-pathway-cta{border-color:var(--nest-primary-dark);background:var(--nest-primary-dark);color:#fff}
+
+/* "Your metabolism is an ecosystem": light website theme */
+.home-premium.home-premium-31 .home-science-chapter{background:#FCFAF4;color:#0F2A1D;border-top:1px solid #E6E2D6}
+.home-premium.home-premium-31 .metabolic-ecosystem{color:#0F2A1D;background:radial-gradient(circle at 50% 60%,#EAF5F6 0,rgba(234,245,246,.7) 18%,transparent 42%),#FCFAF4;border-color:#E6E2D6}
+.home-premium.home-premium-31 .home-science-chapter>.metabolic-ecosystem{background:radial-gradient(circle at 50% 60%,#EAF5F6 0,rgba(234,245,246,.7) 18%,transparent 42%),transparent}
+.home-premium.home-premium-31 .metabolic-ecosystem:before{display:none}
+.home-premium.home-premium-31 .metabolic-ecosystem-heading h2{color:#0F2A1D}
+.home-premium.home-premium-31 .metabolic-ecosystem-heading .lede{color:#4A5A50}
+.home-premium.home-premium-31 .metabolic-connectors path{stroke:#188320;opacity:.5}
+.home-premium.home-premium-31 .metabolic-connectors path.is-active{opacity:.9}
+.home-premium.home-premium-31 .metabolic-connectors circle{fill:#188320;opacity:.7}
+.home-premium.home-premium-31 .metabolic-factor,
+.home-premium.home-premium-31 .metabolic-factor:hover,
+.home-premium.home-premium-31 .metabolic-factor:focus-visible,
+.home-premium.home-premium-31 .metabolic-factor.is-active{color:#0F2A1D}
+.home-premium.home-premium-31 .metabolic-factor .factor-title{font-weight:700}
+.home-premium.home-premium-31 .metabolic-factor .factor-node{color:#0C4D10;background:#DDF7DD;border:1.5px solid #188320;box-shadow:0 8px 22px rgba(12,77,16,.12)}
+.home-premium.home-premium-31 .metabolic-factor:hover .factor-node,
+.home-premium.home-premium-31 .metabolic-factor:focus-visible .factor-node,
+.home-premium.home-premium-31 .metabolic-factor.is-active .factor-node{color:#fff;background:#0C4D10;border-color:#0C4D10}
+.home-premium.home-premium-31 .metabolic-artwork{filter:drop-shadow(0 10px 30px rgba(12,77,16,.18))}
+.home-premium.home-premium-31 .ecosystem-core{background:#0C4D10;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.home-premium.home-premium-31 .metabolic-helper{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.home-premium.home-premium-31 .metabolic-factor-detail{color:#0F2A1D;background:#fff;border-color:#C5D8C7;box-shadow:0 16px 40px rgba(12,77,16,.14);backdrop-filter:none}
+.home-premium.home-premium-31 .metabolic-factor-detail .detail-icon{background:#DDF7DD;color:#0C4D10}
+.home-premium.home-premium-31 .metabolic-factor-detail p{color:#4A5A50}
+@media(max-width:900px){
+  .home-premium.home-premium-31 .metabolic-factor{color:#0F2A1D;background:#fff;border-color:#C5D8C7}
+  /* On small screens the helper sits below the image, on the cream background */
+  .home-premium.home-premium-31 .metabolic-helper{color:#4A5A50;text-shadow:none}
+}
+
+/* Membership plans: stronger, more readable text */
+.home-premium-31 .care-plan-homepage .care-plan-card h3{font-weight:500;color:#0F2A1D}
+.home-premium-31 .care-plan-homepage .care-plan-card>p{color:#1F3A2B;font-weight:500;font-size:max(1rem,1.04rem);line-height:1.55}
+.home-premium-31 .care-plan-homepage .care-plan-inclusions{border-top:1px solid #C5D8C7}
+.home-premium-31 .care-plan-homepage .care-plan-inclusions li{color:#1F3A2B;font-weight:500;font-size:max(.9375rem,15px);line-height:1.5}
+.home-premium-31 .care-plan-homepage .care-plan-topline span{color:#1F3A2B;font-weight:800}
+.home-premium-31 .care-plan-homepage .care-plan-inclusions svg,
+.home-premium-31 .care-plan-homepage .is-recommended .care-plan-inclusions svg{background:#DDF7DD;color:#0C4D10;stroke-width:3}
+.home-premium-31 .care-plan-homepage .button.secondary{border:1.5px solid #0F2A1D;color:#0F2A1D;font-weight:700;background:#fff}
+/* Card 3: lighter area behind the text; leaf stays clear of the description */
+.home-premium-31 .care-plan-homepage .care-plan-card.is-recommended{background:radial-gradient(circle at 96% 2%,rgba(187,220,189,.55),transparent 26%),linear-gradient(170deg,#ffffff 0%,#ffffff 46%,rgba(235,246,235,.9) 100%)}
+.home-premium-31 .care-plan-homepage .care-plan-card.is-recommended>p{max-width:62%}
+.home-premium-31 .care-plan-homepage .care-plan-botanical{width:104px;height:160px;right:-1.6rem;opacity:.6}
+@media(max-width:720px){
+  .home-premium-31 .care-plan-homepage .care-plan-card.is-recommended>p{max-width:none;padding-right:4.5rem}
+  .home-premium-31 .care-plan-homepage .care-plan-botanical{width:96px;height:140px;right:-1.8rem;opacity:.45}
+}
+
+/* Programmes + trust: flat dark green, readable text, more space between blocks */
+.home-premium-31 .home-programmes-preview,
+.home-premium-31 .social-proof{background:#0C4D10;color:#fff;border-color:transparent}
+.home-premium-31 .home-programmes-preview>.section-shell{padding-bottom:5rem}
+.home-premium-31 .social-proof>.section-shell{padding-top:4.5rem;padding-bottom:9.5rem}
+.home-premium-31 .home-programmes-copy .eyebrow{display:block;color:#A8E6A8;font-size:max(.75rem,11px);font-weight:800}
+.home-premium-31 .home-programmes-copy h2,
+.home-premium-31 .social-proof h2{color:#fff}
+.home-premium-31 .home-programmes-copy .lede{color:#DDF7DD;font-size:max(1rem,15px);font-weight:500}
+.home-premium-31 .home-programmes-copy ul,
+.home-premium-31 .home-programmes-copy li{border-color:#3F8A44}
+.home-premium-31 .home-programmes-copy li{color:#fff;font-size:max(1rem,15px);font-weight:500}
+.home-premium-31 .home-programmes-copy li svg{width:34px;height:34px;padding:8px;border-radius:50%;background:#DDF7DD;color:#0C4D10}
+.home-premium-31 .home-programmes-copy .text-link{color:#fff;font-weight:700;border-bottom:2px solid #A8E6A8}
+.home-premium-31 .home-programmes-image{background:#DDF7DD;border:1px solid rgba(221,247,221,.6);box-shadow:0 30px 70px rgba(0,0,0,.25)}
+.home-premium-31 .home-programmes-image:after{background:linear-gradient(180deg,transparent 75%,rgba(12,77,16,.18))}
+.home-premium-31 .social-proof-panel{border-block-color:#3F8A44}
+.home-premium-31 .social-proof-panel>p{color:#DDF7DD;font-size:17px;font-weight:500;line-height:1.5;letter-spacing:0;font-family:var(--font-body),sans-serif;max-width:46ch}
+@media(max-width:720px){
+  .home-premium-31 .home-programmes-preview>.section-shell{padding-bottom:2rem}
+  .home-premium-31 .social-proof>.section-shell{padding-top:2rem;padding-bottom:4rem}
+}
+/* Phone: leave room in the sticky bar for the Know Your Numbers button */
+@media(max-width:720px){
+  body:has([data-kyn-fab]) .mobile-sticky .button{width:calc(100% - 60px)}
+}
+/* FAQ: readable questions and answers */
+.home-premium-31 .faq summary{font-weight:500;font-size:max(1.0625rem,16px)}
+.home-premium-31 .faq p{font-size:max(.98rem,15px);line-height:1.6;color:#1F3A2B}
+/* Phone pages without the sticky bar (homepage): Know Your Numbers becomes its own slim bottom bar */
+@media(max-width:720px){
+  body:has(.home-premium-31) [data-kyn-fab]{left:.75rem;right:.75rem;width:auto;height:52px;flex-direction:row;justify-content:center;gap:.6rem;padding:0 1.1rem 0 .3rem;border-radius:999px;box-shadow:0 0 0 .75rem rgba(255,255,255,.97),0 -14px 28px rgba(0,0,0,.08)}
+  body:has(.home-premium-31) [data-kyn-fab]>span:last-child{display:inline;writing-mode:horizontal-tb;transform:none;font-size:.95rem}
+  body:has(.home-premium-31) .footer{padding-bottom:6rem}
+}
+/* Tablet / small laptop: keep a gutter wide enough for the docked Know Your Numbers tab (44px) */
+@media(min-width:721px) and (max-width:1399px){
+  body:has([data-kyn-fab]) main .section-shell,
+  body:has([data-kyn-fab]) main .metabolic-ecosystem-inner{padding-left:max(54px,4vw)!important;padding-right:max(54px,4vw)!important}
+}

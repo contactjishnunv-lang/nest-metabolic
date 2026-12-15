@@ -8,15 +8,16 @@ import { KYN_CONFIG } from "@/lib/know-your-numbers/thresholds";
 import { buildSummary, KYN_COPY as T, type GuideId } from "@/lib/know-your-numbers/copy.en";
 import { GuideToggle } from "./measurement-guide";
 import { SaveResultsCard } from "./saved-results";
+import { EnergyCards } from "./energy-cards";
 import { RangeScale } from "./range-scale";
 import styles from "./kyn.module.css";
 
 export const KYN_STORAGE_KEY = "obenext.know-your-numbers.v1";
 
 type NumericField = Exclude<KynField, "sex">;
-type FormState = Record<NumericField, string> & { sex: "" | Sex; pregnant: "" | "yes" | "no" };
+type FormState = Record<NumericField, string> & { sex: "" | Sex; pregnant: "" | "yes" | "no"; activity: string };
 
-const EMPTY: FormState = { age: "", sex: "", heightCm: "", weightKg: "", goalKg: "", waistCm: "", hipCm: "", neckCm: "", pregnant: "" };
+const EMPTY: FormState = { age: "", sex: "", heightCm: "", weightKg: "", goalKg: "", waistCm: "", hipCm: "", neckCm: "", pregnant: "", activity: "" };
 const REQUIRED: NumericField[] = ["age", "heightCm", "weightKg"];
 const OPTIONAL: NumericField[] = ["waistCm", "hipCm", "neckCm", "goalKg"];
 const GUIDE_FOR: Partial<Record<NumericField, GuideId>> = { heightCm: "height", weightKg: "weight", waistCm: "waist", hipCm: "hip", neckCm: "neck" };
@@ -41,6 +42,7 @@ function toInput(form: FormState): KynInput {
     hipCm: num(form.hipCm),
     neckCm: num(form.neckCm),
     pregnant: form.sex === "female" && form.pregnant === "yes",
+    activity: form.activity || undefined,
   };
 }
 
@@ -49,6 +51,7 @@ export function KynTool({ variant = "panel" }: { variant?: "panel" | "page" }) {
   const [loaded, setLoaded] = useState(false);
   const [openGuide, setOpenGuide] = useState<GuideId | null>(null);
   const inputs = useRef<Partial<Record<NumericField, HTMLInputElement | null>>>({});
+  const activityRef = useRef<HTMLSelectElement | null>(null);
 
   useEffect(() => {
     try {
@@ -77,6 +80,14 @@ export function KynTool({ variant = "panel" }: { variant?: "panel" | "page" }) {
     const guide = GUIDE_FOR[field];
     if (guide) setOpenGuide(guide);
     const el = inputs.current[field];
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.focus({ preventScroll: true });
+    }
+  };
+
+  const focusActivity = () => {
+    const el = activityRef.current;
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "center" });
       el.focus({ preventScroll: true });
@@ -164,6 +175,22 @@ export function KynTool({ variant = "panel" }: { variant?: "panel" | "page" }) {
         <fieldset>
           <legend>{T.optional}</legend>
           <div className={styles.grid}>{OPTIONAL.map(field)}</div>
+          <div className={styles.field}>
+            <label htmlFor={`kyn-${variant}-activity`}>{T.activity.label}</label>
+            <select
+              id={`kyn-${variant}-activity`}
+              ref={activityRef}
+              className={styles.select}
+              value={form.activity}
+              onChange={(e) => set("activity", e.target.value)}
+            >
+              <option value="">{T.activity.placeholder}</option>
+              {KYN_CONFIG.energy.activityLevels.map((a) => (
+                <option key={a.id} value={a.id}>{a.label} — {a.description} (× {a.factor})</option>
+              ))}
+            </select>
+            <p className={styles.hint}>{T.activity.hint}</p>
+          </div>
         </fieldset>
         <div className={styles.formActions}>
           <p className={styles.privacy}>{T.privacy}</p>
@@ -173,7 +200,7 @@ export function KynTool({ variant = "panel" }: { variant?: "panel" | "page" }) {
         </div>
       </form>
 
-      <Results result={result} input={input} focusField={focusField} variant={variant} />
+      <Results result={result} input={input} focusField={focusField} focusActivity={focusActivity} variant={variant} />
     </div>
   );
 }
@@ -195,7 +222,7 @@ function Status({ text, tone }: { text: string; tone: "ok" | "high" | "watch" | 
   return <p className={`${styles.status} ${styles[`status_${tone}`]}`}><i aria-hidden="true" />{text}</p>;
 }
 
-function Results({ result, input, focusField, variant }: { result: KynResult; input: KynInput; focusField: (f: NumericField) => void; variant: "panel" | "page" }) {
+function Results({ result, input, focusField, focusActivity, variant }: { result: KynResult; input: KynInput; focusField: (f: NumericField) => void; focusActivity: () => void; variant: "panel" | "page" }) {
   if (result.state === "incomplete") {
     return <section className={styles.results} aria-live="polite"><p className={styles.placeholder}>{T.incomplete}</p><Disclaimer /></section>;
   }
@@ -205,7 +232,7 @@ function Results({ result, input, focusField, variant }: { result: KynResult; in
   if (result.state === "child") {
     return (
       <section className={styles.results} aria-live="polite">
-        <div className={styles.summary}><p>{T.childBmi(result.bmi)}</p><p>{T.child}</p></div>
+        <div className={styles.summary}><p>{T.childBmi(result.bmi)}</p><p>{T.child}</p><p>{T.bmr.under18}</p></div>
         <Disclaimer />
       </section>
     );
@@ -232,13 +259,15 @@ function Results({ result, input, focusField, variant }: { result: KynResult; in
         {bmi.regular.band && bmi.asianIndian.band ? (
           <p className={styles.classLine}>{T.bmi.classLine(bmi.regular.band.label, bmi.asianIndian.band.label)}</p>
         ) : null}
-        <RangeScale title="Regular" gauge={bmi.regular} markers={bmi.markers} format={f1} unit={T.bmi.unit} />
-        <RangeScale title="Asian Indian" gauge={bmi.asianIndian} markers={bmi.markers} format={f1} unit={T.bmi.unit} />
+        <RangeScale title={KYN_CONFIG.bmi.regular.label} gauge={bmi.regular} markers={bmi.markers} format={f1} unit={T.bmi.unit} />
+        <RangeScale title={KYN_CONFIG.bmi.asianIndian.label} gauge={bmi.asianIndian} markers={bmi.markers} format={f1} unit={T.bmi.unit} />
         {bmi.differs && bmi.regular.band && bmi.asianIndian.band ? (
           <p className={styles.callout}>{T.bmi.differs(bmi.regular.band.label, bmi.asianIndian.band.label)}</p>
         ) : null}
         <p className={styles.explain}>{T.bmi.limitation}</p>
       </article>
+
+      <EnergyCards energy={result.energy} pregnant={suppressed} onChooseActivity={focusActivity} />
 
       {waist ? (
         <article className={styles.card}>

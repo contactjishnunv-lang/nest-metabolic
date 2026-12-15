@@ -74,7 +74,7 @@ export const programmes: readonly Programme[] = [
       alt: "A woman completing a guided resistance exercise in a bright wellness studio",
       position: "center 45%",
     },
-    currentCareNote: "ObeNext's current Initial Metabolic Assessment, Nest Start, Nest Progress and GLP-1 care remain available. The expanded services listed here are planned additions.",
+    currentCareNote: "ObeNext's current Initial Metabolic Assessment, ObeNext Start, ObeNext Progress and GLP-1 care remain available. The expanded services listed here are planned additions.",
   },
   {
     id: "womens-hormonal-health",

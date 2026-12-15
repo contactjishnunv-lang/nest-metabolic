@@ -27,8 +27,8 @@ const medicinePriceRows: MedicinePriceRow[] = [
 
 const careOptions = [
   { id: "assessment", name: "Initial Assessment", detail: "One-time assessment", priceRupees: 499, medicinePeriods: 1 },
-  { id: "nest-start", name: "Nest Start", detail: "1-month care program", priceRupees: 3999, medicinePeriods: 1 },
-  { id: "nest-progress", name: "Nest Progress", detail: "3-month care program", priceRupees: 10999, medicinePeriods: 3 },
+  { id: "nest-start", name: "ObeNext Start", detail: "1-month care program", priceRupees: 3999, medicinePeriods: 1 },
+  { id: "nest-progress", name: "ObeNext Progress", detail: "3-month care program", priceRupees: 10999, medicinePeriods: 3 },
 ] as const;
 
 const informationCards = [
@@ -124,7 +124,7 @@ export function MedicineCostCalculator() {
           <p className="eyebrow">Illustrative cost calculator</p>
           <h3 id="medicine-budget-example-title">Estimate care and medicine together</h3>
           <p suppressHydrationWarning>
-            Choose a ObeNext care option and a historical four-week medicine reference. For Nest Progress, the medicine estimate covers three four-week periods.
+            Choose an ObeNext care option and a historical four-week medicine reference. For ObeNext Progress, the medicine estimate covers three four-week periods.
           </p>
         </header>
         <div className="medicine-budget-equation" aria-label="Illustrative care and medicine cost calculator">

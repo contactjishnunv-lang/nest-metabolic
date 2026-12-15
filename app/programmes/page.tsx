@@ -90,7 +90,7 @@ export default function ProgrammesPage() {
           <div>
             <p className="eyebrow">Care available now</p>
             <h2 id="current-care-title">Start with ObeNext’s current metabolic-care pathway.</h2>
-            <p>Explore the Initial Metabolic Assessment, Nest Start, Nest Progress and current GLP-1 care information.</p>
+            <p>Explore the Initial Metabolic Assessment, ObeNext Start, ObeNext Progress and current GLP-1 care information.</p>
           </div>
           <div className="programmes-current-actions">
             <Link className="button primary" href="/pricing">Explore current care <ArrowRight size={17} aria-hidden="true" /></Link>
