@@ -4197,21 +4197,16 @@ body:has(.kyn-guide-dialog) [data-slot="dialog-overlay"]{z-index:89}
   .home-premium-31 .home-programmes-preview>.section-shell{padding-bottom:2rem}
   .home-premium-31 .social-proof>.section-shell{padding-top:2rem;padding-bottom:4rem}
 }
-/* Phone: leave room in the sticky bar for the Know Your Numbers button */
-@media(max-width:720px){
-  body:has([data-kyn-fab]) .mobile-sticky .button{width:calc(100% - 60px)}
-}
 /* FAQ: readable questions and answers */
 .home-premium-31 .faq summary{font-weight:500;font-size:max(1.0625rem,16px)}
 .home-premium-31 .faq p{font-size:max(.98rem,15px);line-height:1.6;color:#1F3A2B}
-/* Phone pages without the sticky bar (homepage): Know Your Numbers becomes its own slim bottom bar */
+body:has(>[data-kyn-launcher]){overflow-x:clip}
 @media(max-width:720px){
-  body:has(.home-premium-31) [data-kyn-fab]{left:.75rem;right:.75rem;width:auto;height:52px;flex-direction:row;justify-content:center;gap:.6rem;padding:0 1.1rem 0 .3rem;border-radius:999px;box-shadow:0 0 0 .75rem rgba(255,255,255,.97),0 -14px 28px rgba(0,0,0,.08)}
-  body:has(.home-premium-31) [data-kyn-fab]>span:last-child{display:inline;writing-mode:horizontal-tb;transform:none;font-size:.95rem}
+  body:has(>.mobile-sticky):not(:has(.home-premium-31))>[data-kyn-launcher]{--kyn-booking-bar:4.5rem}
   body:has(.home-premium-31) .footer{padding-bottom:6rem}
 }
-/* Tablet / small laptop: keep a gutter wide enough for the docked Know Your Numbers tab (44px) */
-@media(min-width:721px) and (max-width:1399px){
+/* Keep a gutter for the desktop Know Your Numbers launcher. */
+@media(min-width:768px) and (max-width:1399px) and (hover:hover) and (pointer:fine){
   body:has([data-kyn-fab]) main .section-shell,
   body:has([data-kyn-fab]) main .metabolic-ecosystem-inner{padding-left:max(54px,4vw)!important;padding-right:max(54px,4vw)!important}
 }
