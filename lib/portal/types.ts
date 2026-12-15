@@ -27,7 +27,7 @@ export type DemoPatient = {
   name: string;
   age: number;
   city: string;
-  membership: "Nest Start" | "Nest Progress" | "No active membership";
+  membership: "ObeNext Start" | "ObeNext Progress" | "No active membership";
   membershipStatus: "active" | "completed" | "not-started";
   weightKg: number;
   heightCm: number;
@@ -158,7 +158,7 @@ export type PrescriptionRequest = {
 export type MembershipRecord = {
   id: string;
   patientId: string;
-  plan: "Nest Start" | "Nest Progress";
+  plan: "ObeNext Start" | "ObeNext Progress";
   startsOn: string;
   endsOn: string;
   status: "active" | "completed" | "cancelled";
@@ -169,7 +169,7 @@ export type MembershipRecord = {
 export type ServicePayment = {
   id: string;
   patientId: string;
-  service: "GLP-1 Expert Review" | "Doctor Consultation" | "Nest Start" | "Nest Progress";
+  service: "GLP-1 Expert Review" | "Doctor Consultation" | "ObeNext Start" | "ObeNext Progress";
   amount: 99 | 499 | 3999 | 10999;
   status: "recorded" | "pending" | "refunded";
   owner: "Nest";

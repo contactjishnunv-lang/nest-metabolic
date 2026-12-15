@@ -36,7 +36,7 @@ export default function HomepageCandidatePage() {
         <div className={styles.actions}><Link className={styles.primary} href="/initial-consultation">View Initial Assessment <ArrowRight size={17}/></Link><Link className={styles.secondary} href="/how-it-works">See how care works</Link></div>
         <div className={styles.heroFoot}><LockKeyhole size={15}/><span>Private screening</span><i/><ShieldCheck size={15}/><span>Independent clinical judgement</span></div>
       </div>
-      <p className={styles.imageLabel}>Illustrative image · Not a ObeNext patient</p>
+      <p className={styles.imageLabel}>Illustrative image · Not an ObeNext patient</p>
     </section>
 
     <section className={styles.assurance} aria-label="Care principles">

@@ -134,4 +134,31 @@ assert.ok(calculateKyn(adult({ age: 130 }), C).warnings.some((w) => w.field === 
 assert.equal(round(1.005, 2), 1.01);
 assert.equal(round(22.95, 1), 23);
 
+// --- BMR (Mifflin–St Jeor) and TDEE
+let e = ready({ age: 30, sex: "male", heightCm: 180, weightKg: 80 }).energy;
+assert.equal(e.state, "ok");
+assert.equal(e.bmr, 1780);                       // 800 + 1125 - 150 + 5
+assert.equal(e.tdee, null, "TDEE waits for an activity level");
+e = ready({ age: 30, sex: "female", heightCm: 165, weightKg: 60 }).energy;
+assert.equal(e.bmr, 1320);                       // 600 + 1031.25 - 150 - 161 = 1320.25
+e = ready({ age: 30, sex: "male", heightCm: 180, weightKg: 80, activity: "moderate" }).energy;
+assert.equal(e.tdee.value, 2759);                // 1780 * 1.55
+assert.equal(e.tdee.activity.factor, 1.55);
+assert.equal(e.tdee.activityKcal, 2759 - 1780);
+const factors = { sedentary: 1.2, light: 1.375, moderate: 1.55, very: 1.725, extra: 1.9 };
+for (const [id, f] of Object.entries(factors)) {
+  const t = ready({ age: 40, sex: "female", heightCm: 160, weightKg: 70, activity: id }).energy.tdee;
+  assert.equal(t.value, Math.round((700 + 1000 - 200 - 161) * f), `TDEE for ${id}`);
+}
+// TDEE uses unrounded BMR: female 165 cm 60 kg 30 y, sedentary = round(1320.25 * 1.2) = 1584
+assert.equal(ready({ age: 30, sex: "female", heightCm: 165, weightKg: 60, activity: "sedentary" }).energy.tdee.value, 1584);
+// Out-of-range inputs: no BMR/TDEE shown
+assert.equal(ready({ age: 30, sex: "male", heightCm: 260, weightKg: 80 }).energy.state, "invalid");
+assert.equal(ready({ age: 30, sex: "male", heightCm: 180, weightKg: 310 }).energy.state, "invalid");
+assert.equal(ready({ age: 30, sex: "male", heightCm: 180, weightKg: 19 }).energy.state, "invalid");
+// Under 18: results are in the "child" state, which shows no BMR
+assert.equal(calculateKyn({ age: 17, sex: "male", heightCm: 170, weightKg: 60 }, C).state, "child");
+// BMI label
+assert.equal(C.bmi.regular.label, "Standard (WHO)");
+
 console.log("Know Your Numbers acceptance tests passed.");

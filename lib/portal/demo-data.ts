@@ -1,20 +1,20 @@
 import type { PortalState, DemoPatient, DemoUser } from "@/lib/portal/types";
 
 const patientSeeds = [
-  ["pt-001", "Anjali Nair", 38, "Kochi", "Nest Progress", "active", 78.4, 163, "English"],
-  ["pt-002", "Devika Nair", 44, "Thrissur", "Nest Start", "active", 84.1, 159, "Malayalam"],
+  ["pt-001", "Anjali Nair", 38, "Kochi", "ObeNext Progress", "active", 78.4, 163, "English"],
+  ["pt-002", "Devika Nair", 44, "Thrissur", "ObeNext Start", "active", 84.1, 159, "Malayalam"],
   ["pt-003", "Farhan Latheef", 36, "Kozhikode", "No active membership", "not-started", 91.3, 174, "English"],
-  ["pt-004", "Isha Varma", 41, "Kottayam", "Nest Progress", "active", 72.8, 158, "Malayalam"],
-  ["pt-005", "Jeevan Thomas", 52, "Alappuzha", "Nest Start", "active", 96.2, 177, "English"],
+  ["pt-004", "Isha Varma", 41, "Kottayam", "ObeNext Progress", "active", 72.8, 158, "Malayalam"],
+  ["pt-005", "Jeevan Thomas", 52, "Alappuzha", "ObeNext Start", "active", 96.2, 177, "English"],
   ["pt-006", "Kavya Pillai", 33, "Kollam", "No active membership", "not-started", 69.6, 161, "Malayalam"],
-  ["pt-007", "Milan George", 47, "Ernakulam", "Nest Progress", "active", 88.7, 172, "English"],
-  ["pt-008", "Nila Krishnan", 29, "Kannur", "Nest Start", "active", 74.5, 164, "Malayalam"],
+  ["pt-007", "Milan George", 47, "Ernakulam", "ObeNext Progress", "active", 88.7, 172, "English"],
+  ["pt-008", "Nila Krishnan", 29, "Kannur", "ObeNext Start", "active", 74.5, 164, "Malayalam"],
   ["pt-009", "Omar Rahman", 55, "Malappuram", "No active membership", "not-started", 102.4, 178, "English"],
-  ["pt-010", "Parvathy Menon", 45, "Palakkad", "Nest Progress", "active", 81.9, 160, "Malayalam"],
-  ["pt-011", "Rithvik Das", 39, "Kochi", "Nest Start", "active", 86.3, 175, "English"],
+  ["pt-010", "Parvathy Menon", 45, "Palakkad", "ObeNext Progress", "active", 81.9, 160, "Malayalam"],
+  ["pt-011", "Rithvik Das", 39, "Kochi", "ObeNext Start", "active", 86.3, 175, "English"],
   ["pt-012", "Sana Basheer", 31, "Thiruvananthapuram", "No active membership", "not-started", 77.1, 166, "Malayalam"],
-  ["pt-013", "Tara Joseph", 49, "Kottayam", "Nest Progress", "active", 83.6, 162, "English"],
-  ["pt-014", "Vivek Raman", 42, "Thrissur", "Nest Start", "active", 93.8, 176, "Malayalam"],
+  ["pt-013", "Tara Joseph", 49, "Kottayam", "ObeNext Progress", "active", 83.6, 162, "English"],
+  ["pt-014", "Vivek Raman", 42, "Thrissur", "ObeNext Start", "active", 93.8, 176, "Malayalam"],
 ] as const;
 
 const patients: DemoPatient[] = patientSeeds.map(([id, name, age, city, membership, membershipStatus, weightKg, heightCm, preferredLanguage], index) => ({
@@ -141,16 +141,16 @@ export function createInitialPortalState(): PortalState {
     memberships: patients.filter((patient) => patient.membership !== "No active membership").map((patient, index) => ({
       id: `member-${String(index + 1).padStart(3, "0")}`,
       patientId: patient.id,
-      plan: patient.membership as "Nest Start" | "Nest Progress",
+      plan: patient.membership as "ObeNext Start" | "ObeNext Progress",
       startsOn: "2026-10-15",
-      endsOn: patient.membership === "Nest Start" ? "2026-11-14" : "2027-01-14",
+      endsOn: patient.membership === "ObeNext Start" ? "2026-11-14" : "2027-01-14",
       status: "active",
-      allowances: patient.membership === "Nest Start" ? { doctor: 1, nutrition: 1, fitness: 2, pharmacist: 4 } : { doctor: 3, nutrition: 3, fitness: 6, pharmacist: 12 },
+      allowances: patient.membership === "ObeNext Start" ? { doctor: 1, nutrition: 1, fitness: 2, pharmacist: 4 } : { doctor: 3, nutrition: 3, fitness: 6, pharmacist: 12 },
       used: { doctor: index % 2, nutrition: index % 2, fitness: Math.min(index % 4, 2), pharmacist: 1 + (index % 3) },
     })),
     payments: [
-      { id: "pay-001", patientId: "pt-001", service: "Nest Progress", amount: 10999, status: "recorded", owner: "Nest" },
-      { id: "pay-002", patientId: "pt-002", service: "Nest Start", amount: 3999, status: "recorded", owner: "Nest" },
+      { id: "pay-001", patientId: "pt-001", service: "ObeNext Progress", amount: 10999, status: "recorded", owner: "Nest" },
+      { id: "pay-002", patientId: "pt-002", service: "ObeNext Start", amount: 3999, status: "recorded", owner: "Nest" },
       { id: "pay-003", patientId: "pt-003", service: "GLP-1 Expert Review", amount: 99, status: "recorded", owner: "Nest" },
       { id: "pay-004", patientId: "pt-004", service: "Doctor Consultation", amount: 499, status: "pending", owner: "Nest" },
     ],

@@ -19,6 +19,19 @@ export function KynLauncher() {
   const isMobile = useIsMobile();
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
+  // Tablet/desktop: the docked tab appears after the hero, so it never sits over the hero photo.
+  const [revealed, setRevealed] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setRevealed(window.scrollY > window.innerHeight * 0.6);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -44,10 +57,11 @@ export function KynLauncher() {
       {!open ? (
         <button
           type="button"
-          className={`${styles.fab} ${isMobile && compact ? styles.fabCompact : ""}`}
+          className={`${styles.fab} ${isMobile && compact ? styles.fabCompact : ""} ${!revealed ? styles.fabHidden : ""}`}
           onClick={openTool}
           aria-label={T.launcherAria}
           aria-haspopup="dialog"
+          data-kyn-fab=""
         >
           <span className={styles.fabIcon} aria-hidden="true"><Gauge size={22} /></span>
           <span className={styles.fabLabel}>{T.launcher}</span>

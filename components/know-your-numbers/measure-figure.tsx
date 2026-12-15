@@ -4,9 +4,8 @@ export type FigureSex = "male" | "female";
 
 /**
  * Original ObeNext measurement illustrations (inline SVG, no image downloads).
- * Front-view figure in male or female proportions; the waist guide adds a
- * side-view inset labelling the lowest rib, top of the hip bone, the midpoint
- * and the mid-axillary line (WHO protocol).
+ * Front-view figure in male or female proportions. The waist guide shows the
+ * supplied front-view anatomy image (public/waist-front-view.webp) beside it.
  */
 const BODY = {
   male: { s: 25, w: 17, h: 19, armOut: 7 },
@@ -68,31 +67,9 @@ function Person({ sex }: { sex: FigureSex }) {
   );
 }
 
-function WaistInset() {
-  // Side view of the torso: front is to the left, back to the right.
-  return (
-    <g transform="translate(126 40)">
-      <rect x="0" y="0" width="94" height="132" rx="12" fill="#fff" stroke="#c8dac2" />
-      <text x="8" y="14" fontSize="8" fontWeight="700" fill="currentColor">Side view</text>
-      <path d="M 30 22 C 22 40 20 60 24 78 C 26 90 26 100 30 116 L 66 116 C 68 98 70 86 70 70 C 70 50 66 34 62 22 Z" fill="#e7f2e1" stroke="#1f4a2c" strokeWidth="1.2" />
-      <line x1="47" y1="20" x2="47" y2="122" stroke="#5d8c2e" strokeWidth="1" strokeDasharray="3 3" />
-      <text x="47" y="129" fontSize="6.5" textAnchor="middle" fill="currentColor">mid-axillary line</text>
-      <path d="M 26 50 C 38 56 56 56 68 52" fill="none" stroke="#1f4a2c" strokeWidth="1.1" />
-      <text x="72" y="49" fontSize="6.8" fill="currentColor">lowest</text>
-      <text x="72" y="57" fontSize="6.8" fill="currentColor">rib</text>
-      <path d="M 28 96 C 38 90 56 90 68 94" fill="none" stroke="#1f4a2c" strokeWidth="1.1" />
-      <text x="72" y="93" fontSize="6.8" fill="currentColor">top of</text>
-      <text x="72" y="101" fontSize="6.8" fill="currentColor">hip bone</text>
-      <line x1="22" y1="73" x2="72" y2="73" stroke="#c6e46f" strokeWidth="3.2" />
-      <circle cx="47" cy="73" r="2.4" fill="#1f4a2c" />
-      <text x="72" y="76" fontSize="6.8" fontWeight="700" fill="currentColor">midpoint</text>
-    </g>
-  );
-}
-
 export function MeasureFigure({ kind, alt, sex = "female" }: { kind: GuideId; alt: string; sex?: FigureSex }) {
   const { w, h } = BODY[sex];
-  const width = kind === "waist" ? 226 : kind === "neck" ? 182 : 150;
+  const width = kind === "neck" ? 182 : 150;
   return (
     <svg viewBox={`0 0 ${width} 220`} role="img" aria-label={alt} width={width * 0.78} height={220 * 0.78} style={{ color: "#13261a", flex: "none" }}>
       <title>{alt}</title>
@@ -115,7 +92,6 @@ export function MeasureFigure({ kind, alt, sex = "female" }: { kind: GuideId; al
       {kind === "neck" ? <Tape y={38} rx={6.5} label="below Adam's apple" /> : null}
       {kind === "waist" ? <Tape y={96} rx={w + 1.5} /> : null}
       {kind === "hip" ? <Tape y={126} rx={h + 1.5} label="widest part" /> : null}
-      {kind === "waist" ? <WaistInset /> : null}
       <line x1="10" y1="212" x2="100" y2="212" stroke="#c8dac2" strokeWidth="1.2" />
     </svg>
   );

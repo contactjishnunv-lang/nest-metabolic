@@ -205,3 +205,37 @@
 .deleteAll{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
 .deleteAll small{color:var(--nest-text-muted);font-size:.75rem}
 @media print{.saveCard,.deleteAll,.savedTable td:last-child,.savedSection .segmented{display:none}}
+.guideFigures{display:flex;align-items:flex-start;gap:.5rem;flex-wrap:wrap;justify-content:center}
+.guideAnatomy{width:130px;height:auto;border-radius:12px;border:1px solid var(--nest-border);background:#fff}
+.guideDialog .guideAnatomy,.guideSection .guideAnatomy{width:170px}
+@media(max-width:520px){.guideAnatomy{width:min(46%,150px)}}
+
+/* BMR / TDEE */
+.select{width:100%;min-height:46px;padding:.6rem .8rem;border:1px solid var(--nest-border);border-radius:12px;background:#fff;color:var(--nest-text);font-size:.95rem}
+.select:focus{outline:3px solid color-mix(in srgb,var(--nest-lime) 70%,transparent);border-color:var(--nest-primary)}
+.estimateTag{padding:.2rem .55rem;border-radius:999px;background:var(--nest-surface-muted);border:1px solid var(--nest-border);font-size:.72rem;font-weight:700;color:var(--nest-primary)}
+.energyGauge{width:100%;max-width:300px;height:auto;margin-inline:auto;display:block}
+.footnote{font-size:.75rem;line-height:1.45;font-style:italic;color:var(--nest-text-muted);padding-top:.5rem;border-top:1px dashed var(--nest-border)}
+.tdeeBar{display:flex;height:38px;border-radius:12px;overflow:hidden;background:var(--nest-surface-muted)}
+.tdeeBar span{display:flex;align-items:center;justify-content:center;min-width:3.2rem;transition:width .35s ease}
+.tdeeBar b{font-size:.78rem}
+.tdeeBmr{background:#1f4a2c;color:#fff}
+.tdeeActivity{background:#c6e46f;color:#0f2a1d;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.3) 0 4px,transparent 4px 8px)}
+.legend li i.tdeeBmr,.legend li i.tdeeActivity{width:12px;height:12px;border-radius:3px}
+
+/* Launcher placement (15 Dec): never cover page content.
+   Tablet/desktop: a slim tab docked to the right edge, inside the page gutter.
+   Phone: sits inside the sticky "Book Assessment" bar, which reserves its own space. */
+.fab{top:50%;bottom:auto;right:0;transform:translateY(-50%);flex-direction:column;gap:.55rem;min-height:0;width:44px;padding:.6rem .35rem .8rem;border-radius:16px 0 0 16px;border-right:0;font-size:.8rem}
+.fab:hover{transform:translateY(-50%) translateX(-2px)}
+.fabIcon{width:32px;height:32px}
+.fabIcon svg{width:18px;height:18px}
+.fabLabel{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;letter-spacing:.02em}
+@media(max-width:720px){
+  .fab{top:auto;right:.75rem;bottom:calc(.7rem + env(safe-area-inset-bottom));transform:none;width:48px;height:48px;padding:0;justify-content:center;border-radius:50%;border-right:1px solid rgba(255,255,255,.18);z-index:46}
+  .fab:hover{transform:none}
+  .fab .fabLabel{display:none}
+  .fabIcon{width:40px;height:40px}
+}
+.fab{transition:transform .3s ease,opacity .3s ease,box-shadow .2s ease}
+@media(min-width:721px){.fabHidden{transform:translate(110%,-50%);opacity:0;pointer-events:none}}

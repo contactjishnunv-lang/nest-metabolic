@@ -202,7 +202,7 @@ function DetailView({ view, profile }: { view: Exclude<ViewId, "overview">; prof
     if (view === "nutrition") return profile.services.filter((item) => item.title.toLowerCase().includes("diet"));
     if (view === "fitness") return profile.services.filter((item) => item.title.toLowerCase().includes("fitness"));
     if (view === "pharmacist") return profile.services.filter((item) => item.title.toLowerCase().includes("pharmac"));
-    if (view === "billing") return [{ title: "Assessment credit", detail: profile.creditNote, state: profile.credit }, { title: "Membership prices", detail: "Nest Start ₹3,999 and Nest Progress ₹10,999. No credit assumed.", state: "Full price" }, { title: "Current balance", detail: "No verified payment data is connected.", state: "Demo only" }];
+    if (view === "billing") return [{ title: "Assessment credit", detail: profile.creditNote, state: profile.credit }, { title: "Membership prices", detail: "ObeNext Start ₹3,999 and ObeNext Progress ₹10,999. No credit assumed.", state: "Full price" }, { title: "Current balance", detail: "No verified payment data is connected.", state: "Demo only" }];
     if (view === "messages") return [];
     return [{ title: "Communication preferences", detail: "Email and portal notifications", state: "Not connected" }, { title: "Privacy controls", detail: "Account access and consent settings", state: "Not connected" }];
   }, [profile, view]);

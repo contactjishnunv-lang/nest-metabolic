@@ -103,7 +103,7 @@ const storySteps: StoryStep[] = [
     number: "08",
     chapter: "Staying supported",
     title: "Optional continuing care",
-    description: "Choose Nest Start, Nest Progress or continue without membership. A prescription never depends on joining.",
+    description: "Choose ObeNext Start, ObeNext Progress or continue without membership. A prescription never depends on joining.",
     image: "/nest-consultation.png",
     alt: "A patient using a private digital care service at home",
     icon: HeartHandshake,

@@ -24,7 +24,7 @@ export const initialConsultation = {
 export const carePlans: CarePlan[] = [
   {
     id: "start",
-    name: "Nest Start",
+    name: "ObeNext Start",
     duration: "1 month",
     price: 3999,
     monthlyEquivalent: 3999,
@@ -42,7 +42,7 @@ export const carePlans: CarePlan[] = [
   },
   {
     id: "progress",
-    name: "Nest Progress",
+    name: "ObeNext Progress",
     duration: "3 months",
     price: 10999,
     monthlyEquivalent: 3666.33,
