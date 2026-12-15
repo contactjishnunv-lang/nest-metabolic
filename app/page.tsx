@@ -6,6 +6,7 @@ import { MetabolicEcosystem } from "@/components/metabolic-ecosystem";
 import { CarePathSection, SocialProofSection } from "@/components/home-editorial";
 import { CarePlanCards, PatientJourneyChoice } from "@/components/care-plans";
 import { ProgrammesPreview } from "@/components/programmes-preview";
+import { KynLauncher } from "@/components/know-your-numbers/kyn-launcher";
 import { faqs } from "@/lib/content";
 
 const carePrinciples = [
@@ -42,6 +43,7 @@ export default function Home() {
         <p className="hero-image-statement">Care for the life<br/>you&apos;re building.</p>
         <p className="hero-image-caption">Nutrition&nbsp;&nbsp;·&nbsp;&nbsp; Movement&nbsp;&nbsp;·&nbsp;&nbsp; Sleep&nbsp;&nbsp;·&nbsp;&nbsp; Clinical care</p>
       </div>
+      <KynLauncher home />
       </section>
 
       <section className="trust-strip" aria-label="Care principles">
