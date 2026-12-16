@@ -3869,20 +3869,22 @@ body{font-size:var(--type-body)}
   align-items:stretch;
   overflow:hidden;
   padding:clamp(1.7rem,2.6vw,2.45rem);
-  border:1px solid rgb(155 220 220 / .18);
+  border:1px solid #a7bf90;
   border-radius:24px;
   background:
-    radial-gradient(circle at 112% 112%,transparent 0 33%,rgb(190 226 222 / .36) 33.2% 33.45%,transparent 33.7% 43%,rgb(190 226 222 / .22) 43.2% 43.45%,transparent 43.7%),
-    linear-gradient(145deg,#0a430e,#0d5d12 72%,#0e5f11);
-  color:#fff;
-  box-shadow:0 24px 52px rgb(4 59 67 / .2);
+    radial-gradient(ellipse at 8% 0%,rgb(255 255 255 / .9),transparent 54%),
+    radial-gradient(circle at 111% 109%,transparent 0 29%,rgb(255 255 255 / .58) 29.3% 29.8%,transparent 30.1% 39%,rgb(82 122 60 / .15) 39.3% 40%,transparent 40.3%),
+    linear-gradient(145deg,rgb(244 249 236 / .94),rgb(224 236 207 / .92) 56%,rgb(177 202 148 / .93));
+  color:#18321d;
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .96),inset 0 -2px 0 rgb(85 121 60 / .18),0 18px 38px rgb(36 67 36 / .16);
+  backdrop-filter:blur(10px);
   transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
 }
 .home-premium-31 .patient-pathway-card:hover,
 .home-premium-31 .patient-pathway-card:focus-within{
   transform:translateY(-5px);
-  border-color:rgb(27 111 124 / .3);
-  box-shadow:0 27px 58px rgb(13 55 64 / .15);
+  border-color:#799d66;
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .96),inset 0 -2px 0 rgb(85 121 60 / .18),0 26px 48px rgb(36 67 36 / .21);
 }
 .home-premium-31 .patient-pathway-icon{
   width:68px;
@@ -3891,9 +3893,9 @@ body{font-size:var(--type-body)}
   flex:0 0 auto;
   place-items:center;
   border-radius:18px;
-  background:linear-gradient(145deg,#f0fdef,#cbf2cd);
-  color:#0d5d14;
-  box-shadow:inset 0 1px 0 rgb(255 255 255 / .75);
+  background:radial-gradient(ellipse at 24% 10%,#fafff3,transparent 70%),linear-gradient(145deg,#e6eed9,#add190);
+  color:#23582c;
+  box-shadow:inset 0 1px 1px #fff,inset 0 -2px 2px rgb(73 114 53 / .2),0 5px 12px rgb(36 67 36 / .14);
 }
 .home-premium-31 .patient-pathway-copy{
   display:block;
@@ -3902,7 +3904,7 @@ body{font-size:var(--type-body)}
 .home-premium-31 .patient-pathway-copy h3{
   max-width:17ch;
   margin:0;
-  color:#fff;
+  color:inherit;
   font-size:clamp(1.55rem,2.05vw,2rem);
   font-weight:720;
   letter-spacing:-.035em;
@@ -3912,7 +3914,7 @@ body{font-size:var(--type-body)}
   --pathway-price-size:clamp(2.55rem,3.6vw,3.55rem);
   display:block;
   margin:.85rem 0 1rem;
-  color:#fff;
+  color:inherit;
   font-family:var(--font-mono),monospace;
   font-size:calc(var(--pathway-price-size) - 2pt);
   font-weight:760;
@@ -3921,7 +3923,7 @@ body{font-size:var(--type-body)}
 }
 .home-premium-31 .patient-pathway-copy p{
   margin:1.75rem 0 0;
-  color:rgb(255 255 255 / .92);
+  color:#2d4931;
   font-size:clamp(.98rem,1.2vw,1.12rem);
   line-height:1.52;
 }
@@ -3929,7 +3931,7 @@ body{font-size:var(--type-body)}
 .home-premium-31 .patient-pathway-copy small{
   display:block;
   margin-top:.8rem;
-  color:rgb(208 237 235 / .82);
+  color:#285a31;
   font-size:.98rem;
   font-weight:700;
   line-height:1.4;
@@ -3937,7 +3939,7 @@ body{font-size:var(--type-body)}
 .home-premium-31 .patient-pathway-copy .patient-pathway-disclaimer{
   margin-top:.85rem;
   padding-top:.65rem;
-  border-top:1px solid rgb(208 237 235 / .32);
+  border-top:1px solid #9ab389;
   font-size:.8125rem;
 }
 .home-premium-31 .patient-pathway-cta{
@@ -3947,10 +3949,10 @@ body{font-size:var(--type-body)}
   justify-content:center;
   margin-top:auto;
   padding:1rem clamp(.9rem,1.6vw,1.4rem);
-  border:1px solid #f8f5ef;
+  border:1px solid #21492c;
   border-radius:999px;
-  background:#f8f5ef;
-  color:var(--nest-primary-dark);
+  background:#21492c;
+  color:#fff;
   font-size:clamp(.78rem,1vw,.96rem);
   white-space:nowrap;
 }
@@ -3958,7 +3960,7 @@ body{font-size:var(--type-body)}
 .home-premium-31 .patient-pathway-cta:hover svg,
 .home-premium-31 .patient-pathway-cta:focus-visible svg{transform:translateX(4px)}
 .home-premium-31 .patient-pathway-cta:focus-visible{
-  outline:3px solid #c4f077;
+  outline:3px solid #285a31;
   outline-offset:4px;
 }
 .home-premium-31 .patient-pathways-disclosure{
@@ -4121,7 +4123,7 @@ body:has(.kyn-guide-dialog) [data-slot="dialog-overlay"]{z-index:89}
 .home-premium.home-premium-31 .metabolic-factor:focus-visible .factor-node,
 .home-premium.home-premium-31 .metabolic-factor.is-active .factor-node{color:#103622;background:#bfe5cc;border-color:#d3eedb}
 .home-premium.home-premium-31 .metabolic-artwork{filter:drop-shadow(0 10px 30px rgba(70,145,102,.25))}
-.home-premium.home-premium-31 .ecosystem-core{background:#135922;color:#fff;border:1px solid #73ad83}
+.home-premium.home-premium-31 .ecosystem-core{background:#000;color:#fff;border:1px solid #3d3d3d}
 .home-premium.home-premium-31 .metabolic-helper{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .home-premium.home-premium-31 .metabolic-factor-detail{color:#f3faf5;background:#143825;border-color:#609473;box-shadow:0 16px 40px rgba(5,22,13,.3);backdrop-filter:none}
 .home-premium.home-premium-31 .metabolic-factor-detail .detail-icon{background:#24583c;color:#d1ebd9}

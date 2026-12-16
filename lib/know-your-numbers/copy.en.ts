@@ -11,7 +11,7 @@ export type GuideId = "waist" | "hip" | "neck" | "height" | "weight";
 
 export type Guide = {
   title: string;
-  summary: string;
+  summary?: string;
   steps: string[];
   keyPoints: string[];
   imageAlt: string;
@@ -244,7 +244,6 @@ export const KYN_COPY = {
     },
     height: {
       title: "Height",
-      summary: "Measure standing against a wall without shoes.",
       steps: [
         "Remove shoes; stand with heels, buttocks and shoulders against the wall.",
         "Look straight ahead with your chin level.",
@@ -256,7 +255,6 @@ export const KYN_COPY = {
     },
     weight: {
       title: "Weight",
-      summary: "Weigh yourself on a flat floor without shoes.",
       steps: [
         "Place the scale on a hard, flat floor.",
         "Remove shoes and heavy clothing.",

@@ -1,9 +1,10 @@
 "use client";
 
 import { Info } from "lucide-react";
+import Image from "next/image";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { KYN_COPY as T, type GuideId } from "@/lib/know-your-numbers/copy.en";
+import { KYN_COPY as T, type Guide, type GuideId } from "@/lib/know-your-numbers/copy.en";
 import { MeasureFigure, type FigureSex } from "./measure-figure";
 import styles from "./kyn.module.css";
 
@@ -11,21 +12,27 @@ export const GUIDE_ORDER: GuideId[] = ["waist", "hip", "neck", "height", "weight
 const TAPE_GUIDES: GuideId[] = ["waist", "hip", "neck"];
 
 /** The full content of one guide: illustration, summary, steps, key points, common rules. */
-export function GuideContent({ id, sex = "female", headingLevel = 3, showTitle = false, showSummary = true }: { id: GuideId; sex?: FigureSex; headingLevel?: 2 | 3; showTitle?: boolean; showSummary?: boolean }) {
-  const guide = T.guides[id];
+export function GuideContent({ id, sex = "female", headingLevel = 3, showTitle = false }: { id: GuideId; sex?: FigureSex; headingLevel?: 2 | 3; showTitle?: boolean }) {
+  const guide: Guide = T.guides[id];
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <div className={styles.guide}>
       <div className={styles.guideFigures}>
         <MeasureFigure kind={id} alt={guide.imageAlt} sex={sex} />
         {id === "waist" ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img className={styles.guideAnatomy} src="/waist-front-view.webp" width={600} height={800} loading="lazy" decoding="async" alt={T.waistFrontViewAlt} />
+          <Image
+            className={styles.guideAnatomy}
+            src="/waist-front-view-large.png"
+            width={1153}
+            height={1364}
+            sizes="220px"
+            alt={T.waistFrontViewAlt}
+          />
         ) : null}
       </div>
       <div className={styles.guideText}>
         {showTitle ? <Heading className={styles.guideTitle}>{guide.title}</Heading> : null}
-        {showSummary ? <p className={styles.guideSummary}>{guide.summary}</p> : null}
+        {guide.summary ? <p className={styles.guideSummary}>{guide.summary}</p> : null}
         <ol>{guide.steps.map((step) => <li key={step}>{step}</li>)}</ol>
         <div className={styles.keyPoints}>
           <b>Key points</b>
@@ -61,13 +68,13 @@ export function GuideToggle({
   returnFocusTo?: () => HTMLElement | null | undefined;
 }) {
   const isMobile = useIsMobile();
-  const guide = T.guides[id];
+  const guide: Guide = T.guides[id];
 
   if (isMobile) {
     return (
       <details className={styles.howTo} open={open} onToggle={(e) => onOpenChange((e.currentTarget as HTMLDetailsElement).open)}>
         <summary><Info size={14} aria-hidden="true" /> {T.howToMeasure}</summary>
-        <GuideContent id={id} sex={sex} showSummary={id !== "weight"} />
+        <GuideContent id={id} sex={sex} />
         <a className={styles.guidePageLink} href="/measurement-guide">{T.guidePageLink}</a>
       </details>
     );
@@ -90,8 +97,8 @@ export function GuideToggle({
           }}
         >
           <DialogTitle>{T.howToMeasure}: {guide.title.toLowerCase()}</DialogTitle>
-          <DialogDescription className={styles.srOnly}>{guide.summary}</DialogDescription>
-          <GuideContent id={id} sex={sex} showSummary={id !== "weight"} />
+          <DialogDescription className={styles.srOnly}>{guide.summary ?? guide.steps[0]}</DialogDescription>
+          <GuideContent id={id} sex={sex} />
           <a className={styles.guidePageLink} href="/measurement-guide">{T.guidePageLink}</a>
         </DialogContent>
       </Dialog>

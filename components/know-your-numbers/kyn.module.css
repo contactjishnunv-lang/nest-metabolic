@@ -210,9 +210,8 @@
 .deleteAll small{color:var(--nest-text-muted);font-size:.75rem}
 @media print{.saveCard,.deleteAll,.savedTable td:last-child,.savedSection .segmented{display:none}}
 .guideFigures{display:flex;align-items:flex-start;gap:.5rem;flex-wrap:wrap;justify-content:center}
-.guideAnatomy{width:130px;height:auto;border-radius:12px;border:1px solid var(--nest-border);background:#fff}
-.guideDialog .guideAnatomy,.guideSection .guideAnatomy{width:170px}
-@media(max-width:520px){.guideAnatomy{width:min(46%,150px)}}
+.guideAnatomy{width:180px;max-width:100%;height:auto;border-radius:12px;border:1px solid var(--nest-border);background:#fff}
+.guideDialog .guideAnatomy,.guideSection .guideAnatomy{width:220px}
 
 /* BMR / TDEE */
 .select{width:100%;min-height:46px;padding:.6rem .8rem;border:1px solid var(--nest-border);border-radius:12px;background:#fff;color:var(--nest-text);font-size:.95rem}
