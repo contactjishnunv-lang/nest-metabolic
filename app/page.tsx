@@ -32,7 +32,7 @@ const welcomeStages = [
 export default function Home() {
   return <div className="home-premium home-premium-31">
     <div className="home-opening-story">
-      <section className="hero hero-editorial section-shell">
+      <section className="hero hero-editorial">
       <div className="hero-copy reveal">
         <p className="eyebrow">Doctor-led metabolic care</p>
         <h1>Metabolic care, <em>built around you.</em></h1>
