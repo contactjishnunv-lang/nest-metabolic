@@ -34,7 +34,7 @@ export const carePlans: CarePlan[] = [
     inclusions: [
       "1 Doctor consultation",
       "1 Dietitian consultation and personalised nutrition plan",
-      "2 Online fitness consultations and a general exercise plan",
+      "2 Online fitness consultations and a personalised exercise plan",
       "4 Clinical pharmacist follow-ups",
       "Optional digital check-ins and care coordination",
       "One-time ObeNext welcome kit",
