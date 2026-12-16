@@ -12,18 +12,16 @@ const initialAssessmentInclusions = [
 
 const patientPathways = [
   {
-    id: "glp1-review",
     icon: Pill,
     title: "Metabolic & GLP-1 Review",
     price: "₹99",
     description: "A guided questionnaire and a short clinical pharmacist discussion on metabolic health and GLP-1 therapy considerations, to help you prepare for a doctor consultation.",
     supportingText: "Prepare for your next step.",
-    disclaimer: "This is not a doctor consultation. It does not determine treatment eligibility, provide a prescription or guarantee access to medication. Any medicine is provided only after a doctor's consultation and prescription.",
+    disclaimer: "The review does not determine treatment eligibility, provide a prescription or guarantee access to medication. Any medicine is provided only after a doctor's consultation and prescription.",
     href: "/glp1-review",
     cta: "Start Your Review",
   },
   {
-    id: "doctor-consultation",
     icon: Stethoscope,
     title: "Initial Doctor Consultation",
     price: "₹499",
@@ -33,7 +31,6 @@ const patientPathways = [
     cta: "Book Doctor Consultation",
   },
   {
-    id: "prescription-assistance",
     icon: FileText,
     title: "I already have a prescription",
     description: "Get independent licensed-pharmacy review and quotation support for a valid prescription, including GLP-1 and other metabolic or endocrine medicines, without purchasing an ObeNext care membership.",
@@ -170,14 +167,14 @@ export function PatientJourneyChoice() {
         <div className="patient-pathways-intro">
           <p className="eyebrow">ObeNext · Getting Started</p>
           <h2 id="patient-journeys-title">Not sure where to begin?</h2>
-          <p className="lede">Get the right guidance for your metabolic and endocrine health goals. From initial assessments and doctor consultations to lifestyle support and treatment guidance, take your next step with confidence.</p>
+          <p className="lede">Explore the right care for your metabolic and endocrine health goals. From initial assessments and doctor consultations to lifestyle support and treatment guidance. Take your next step with confidence.</p>
           <ul className="patient-pathways-tags" aria-label="Areas of care"><li>Metabolic</li><li>Endocrine</li><li>GLP-1</li></ul>
         </div>
         <div className="patient-pathways-grid">
           {patientPathways.map((pathway) => {
             const Icon = pathway.icon;
             return (
-              <article className="patient-pathway-card patient-pathway-card--standard" key={pathway.id}>
+              <article className="patient-pathway-card" key={pathway.href}>
                 <span className="patient-pathway-icon" aria-hidden="true"><Icon size={34} strokeWidth={1.7} /></span>
                 <div className="patient-pathway-copy">
                   <h3>{pathway.title}</h3>
