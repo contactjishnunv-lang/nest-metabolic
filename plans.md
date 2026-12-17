@@ -222,3 +222,9 @@ Routes inspected: home, How It Works, GLP-1 Care, Science, Medical Team, Pricing
 - [x] Local preview restored on `http://127.0.0.1:5177`.
 - [ ] DOCX visual rendering is pending because LibreOffice and Word rendering are unavailable in this environment; section, style and placeholder audits passed.
 - [ ] No Vercel deployment or configuration change was performed.
+
+## Consultation payments before launch
+
+- [ ] Connect the merchant account and settlement bank account for the ₹99 clinical pharmacist review and ₹499 doctor consultation.
+- [ ] Replace simulated payment in `/glp1-review` with hosted checkout. Verify payment on the server before unlocking the remaining questions or creating a payment or booking record.
+- [ ] Test successful, failed, cancelled, and duplicate payment callbacks for both services. Confirm the refund process if a consultation cannot proceed.

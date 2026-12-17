@@ -174,6 +174,12 @@ export function classifyBmi(bmi: number, classification: Classification): Band {
   return findBand(classification.bands, bmi);
 }
 
+export function calculateWaistToHeight(waistCm: number, heightCm: number, config: KynConfig, muted: boolean): WhtrCard {
+  const value = round(round(waistCm, config.precision.measurement) / heightCm, config.precision.ratio);
+  const { scale, bands, markers } = config.whtr;
+  return { value, gauge: gauge(value, scale, bands, muted), markers };
+}
+
 function collectWarnings(input: KynInput, config: KynConfig): KynWarning[] {
   const warnings: KynWarning[] = [];
   const checks: [KynField, number | undefined, { min: number; max: number }][] = [
@@ -265,8 +271,7 @@ export function calculateKyn(input: KynInput, config: KynConfig): KynResult {
 
   const waist = waistCm === null ? null : cutoffCard(waistCm, config.waist.cutoffCm[sex], config.waist.scale, suppressed);
   const whr = waistCm === null || hipCm === null ? null : cutoffCard(round(waistCm / hipCm, p.ratio), config.whr.cutoff[sex], config.whr.scale, suppressed);
-  const whtrValue = waistCm === null ? null : round(waistCm / heightCm, p.ratio);
-  const whtr = whtrValue === null ? null : { value: whtrValue, gauge: gauge(whtrValue, config.whtr.scale, config.whtr.bands, suppressed), markers: config.whtr.markers };
+  const whtr = waistCm === null ? null : calculateWaistToHeight(waistCm, heightCm, config, suppressed);
   const neck = neckCm === null ? null : cutoffCard(neckCm, config.neck.cutoffCm[sex], config.neck.scale, suppressed);
   const goal = present(input.goalKg) ? goalCard(weightKg, input.goalKg, heightCm, config) : null;
 

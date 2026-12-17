@@ -104,6 +104,7 @@ export const KYN_CONFIG = {
 
   whtr: {
     source: "NICE guideline, adults with BMI under 35",
+    adultBmiLimit: 35,
     scale: { min: 0.35, max: 0.75 },
     markers: [0.4, 0.5, 0.6],
     bands: [

@@ -18,6 +18,7 @@ export const GLP1_REVIEW_SERVICE = {
 
 export const DIRECT_CONSULTATION = {
   name: "Direct Doctor Consultation",
+  price: 499,
   includes: [
     "One-to-one consultation with a qualified doctor (15 minutes)",
     "Medical assessment of weight management concerns",
@@ -73,20 +74,30 @@ export const ABOUT_YOU: QuestionGroup[] = [{
     { kind: "number", id: "goal-weight", label: "What is your goal weight?", unit: "kg", ...MEASUREMENT_LIMITS.weight, required: true },
     multi("goal-unsure", "Goal weight preference", [UNSURE_GOAL]),
     { kind: "number", id: "waist", label: "What is your waist circumference?", unit: "cm", min: 1, hint: "Optional" },
-    single("visit-reason", "What brings you to ObeNext today?", [
+  ],
+}];
+
+export const VISIT_AND_GOALS: QuestionGroup[] = [{
+  questions: [
+    { ...multi("visit-reason", "What brings you to ObeNext today?", [
       "I am exploring a medically supervised weight management programme.",
       "I would like to know more about GLP-1 medications.",
       "I would like a doctor’s consultation for a new health concern.",
       "I would like a second opinion.",
       OTHER,
-    ], undefined, "Choose the one that best describes you."),
+    ]), required: true, hint: "Select all that apply." },
     details("visit-other", "Please specify why you are visiting", "visit-reason", OTHER),
-    single("health-goal", "What is your main health goal?", [
+    { ...multi("health-goal", "What are your health goals?", [
       "Fat Loss",
       "Improve my metabolic health (blood sugar, cholesterol, blood pressure)",
       "Manage a health condition linked to weight (for example diabetes, PCOS, thyroid problems, fatty liver)",
       "I am not sure, I would like the doctor’s advice",
-    ], undefined, "Choose the one that matters most to you."),
+    ]), required: true, hint: "Select all that apply." },
+  ],
+}];
+
+export const WEIGHT_MANAGEMENT_HISTORY: QuestionGroup[] = [{
+  questions: [
     { ...multi("methods", "Which weight management methods have you tried before?", [
       "Dietary changes",
       "Intermittent fasting",
@@ -207,10 +218,16 @@ export function isQuestionVisible(question: Question, answers: QuestionnaireAnsw
   return !question.when || selectedAnswers(answers, question.when.id).includes(question.when.answer);
 }
 
-export function calculateQuestionnaireBmi(height: string, weight: string) {
+export function questionnaireHeightCm(height: string) {
   const heightCm = Number(height);
+  return Number.isFinite(heightCm) && heightCm >= MEASUREMENT_LIMITS.height.min && heightCm <= MEASUREMENT_LIMITS.height.max
+    ? heightCm
+    : null;
+}
+
+export function calculateQuestionnaireBmi(height: string, weight: string) {
+  const heightCm = questionnaireHeightCm(height);
   const weightKg = Number(weight);
-  if (!Number.isFinite(heightCm) || heightCm < MEASUREMENT_LIMITS.height.min || heightCm > MEASUREMENT_LIMITS.height.max
-      || !Number.isFinite(weightKg) || weightKg < MEASUREMENT_LIMITS.weight.min || weightKg > MEASUREMENT_LIMITS.weight.max) return null;
+  if (heightCm === null || !Number.isFinite(weightKg) || weightKg < MEASUREMENT_LIMITS.weight.min || weightKg > MEASUREMENT_LIMITS.weight.max) return null;
   return weightKg / (heightCm / 100) ** 2;
 }
