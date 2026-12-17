@@ -1,0 +1,77 @@
+.hero {
+  background: #fbfcfb;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(24rem, 34vw, 34rem);
+  align-items: center;
+  column-gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.copy {
+  width: min(100%, 30rem);
+  justify-self: center;
+  padding: clamp(2.5rem, 4vw, 4.5rem) 0 clamp(2.5rem, 4vw, 4.5rem) var(--page-gutter);
+}
+
+.copy :global(.eyebrow) {
+  margin-bottom: 2rem;
+}
+
+.copy h1 {
+  max-width: 12.5ch;
+  font-size: var(--type-page-hero);
+  line-height: 1.02;
+  letter-spacing: -.055em;
+}
+
+.copy :global(.lede) {
+  max-width: 43ch;
+  margin-top: 2rem;
+  font-size: clamp(1.08rem, 1.45vw, 1.35rem);
+  line-height: 1.55;
+}
+
+.portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(to right, transparent, #000 24%);
+}
+
+@media (max-width: 920px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .copy {
+    width: 100%;
+    padding: clamp(2.25rem, 6vw, 3.75rem) var(--page-gutter) 1.5rem;
+  }
+
+  .copy :global(.eyebrow) {
+    margin-bottom: 1.35rem;
+  }
+
+  .copy h1 {
+    max-width: 17ch;
+    line-height: 1.04;
+  }
+
+  .copy :global(.lede) {
+    max-width: 36ch;
+    margin-top: 1.4rem;
+    font-size: 1rem;
+  }
+
+  .portrait {
+    width: min(100%, 26rem);
+    justify-self: center;
+    mask-image:
+      linear-gradient(to bottom, transparent, #000 10%, #000 96%, transparent),
+      linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-composite: intersect;
+  }
+}

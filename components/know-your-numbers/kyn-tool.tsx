@@ -14,13 +14,13 @@ import styles from "./kyn.module.css";
 
 export const KYN_STORAGE_KEY = "obenext.know-your-numbers.v1";
 
-type NumericField = Exclude<KynField, "sex">;
+type NumericField = Exclude<KynField, "sex" | "hipCm" | "neckCm">;
 type FormState = Record<NumericField, string> & { sex: "" | Sex; pregnant: "" | "yes" | "no"; activity: string };
 
-const EMPTY: FormState = { age: "", sex: "", heightCm: "", weightKg: "", goalKg: "", waistCm: "", hipCm: "", neckCm: "", pregnant: "", activity: "" };
+const EMPTY: FormState = { age: "", sex: "", heightCm: "", weightKg: "", goalKg: "", waistCm: "", pregnant: "", activity: "" };
 const REQUIRED: NumericField[] = ["age", "heightCm", "weightKg"];
-const OPTIONAL: NumericField[] = ["waistCm", "hipCm", "neckCm", "goalKg"];
-const GUIDE_FOR: Partial<Record<NumericField, GuideId>> = { heightCm: "height", weightKg: "weight", waistCm: "waist", hipCm: "hip", neckCm: "neck" };
+const OPTIONAL: NumericField[] = ["waistCm", "goalKg"];
+const GUIDE_FOR: Partial<Record<NumericField, GuideId>> = { heightCm: "height", weightKg: "weight", waistCm: "waist" };
 
 const num = (value: string) => {
   if (!value.trim()) return undefined;
@@ -39,8 +39,6 @@ function toInput(form: FormState): KynInput {
     weightKg: num(form.weightKg),
     goalKg: num(form.goalKg),
     waistCm: num(form.waistCm),
-    hipCm: num(form.hipCm),
-    neckCm: num(form.neckCm),
     pregnant: form.sex === "female" && form.pregnant === "yes",
     activity: form.activity || undefined,
   };
@@ -56,7 +54,12 @@ export function KynTool({ variant = "panel" }: { variant?: "panel" | "page" }) {
   useEffect(() => {
     try {
       const saved = window.sessionStorage.getItem(KYN_STORAGE_KEY);
-      if (saved) setForm({ ...EMPTY, ...JSON.parse(saved) });
+      if (saved) {
+        const restored = { ...JSON.parse(saved) };
+        delete restored.hipCm;
+        delete restored.neckCm;
+        setForm({ ...EMPTY, ...restored });
+      }
     } catch {
       /* storage unavailable: start empty */
     }
@@ -94,7 +97,8 @@ export function KynTool({ variant = "panel" }: { variant?: "panel" | "page" }) {
     }
   };
 
-  const warningFor = (field: KynField) => result.warnings.filter((w) => w.field === field);
+  const warningFor = (field: KynField) =>
+    result.warnings.filter((warning) => warning.kind === "range").filter((warning) => warning.field === field);
 
   const field = (name: NumericField) => {
     const meta = T.fields[name];
@@ -186,7 +190,7 @@ export function KynTool({ variant = "panel" }: { variant?: "panel" | "page" }) {
             >
               <option value="">{T.activity.placeholder}</option>
               {KYN_CONFIG.energy.activityLevels.map((a) => (
-                <option key={a.id} value={a.id}>{a.label} — {a.description} (× {a.factor})</option>
+                <option key={a.id} value={a.id}>{a.label} — {a.description}</option>
               ))}
             </select>
             <p className={styles.hint}>{T.activity.hint}</p>
@@ -238,7 +242,7 @@ function Results({ result, input, focusField, focusActivity, variant }: { result
     );
   }
 
-  const { bmi, waist, whr, whtr, neck, goal, sex, suppressed } = result;
+  const { bmi, waist, whtr, goal, sex, suppressed } = result;
   const sexWord = T.sexWord[sex];
   const summary = buildSummary(result);
 
@@ -279,16 +283,6 @@ function Results({ result, input, focusField, focusActivity, variant }: { result
         </article>
       ) : <AddPrompt title={T.waist.title} label={T.waist.add} field="waistCm" focusField={focusField} />}
 
-      {whr ? (
-        <article className={styles.card}>
-          <header><h3>{T.whr.title}</h3><strong className={styles.bigValue}>{f2(whr.value)}</strong></header>
-          <Status text={whr.atOrAbove ? T.whr.above : T.whr.below} tone={whr.gauge.band ? (whr.atOrAbove ? "high" : "ok") : null} />
-          <RangeScale gauge={whr.gauge} format={f2} />
-          <p className={styles.cutoff}>{T.whr.cutoffLine(whr.cutoff, sexWord)}</p>
-          <p className={styles.explain}>{T.whr.explain}</p>
-        </article>
-      ) : <AddPrompt title={T.whr.title} label={T.whr.add} field={waist ? "hipCm" : "waistCm"} focusField={focusField} />}
-
       {whtr ? (
         <article className={styles.card}>
           <header><h3>{T.whtr.title}</h3><strong className={styles.bigValue}>{f2(whtr.value)}</strong></header>
@@ -297,16 +291,6 @@ function Results({ result, input, focusField, focusActivity, variant }: { result
           <p className={styles.explain}>{T.whtr.explain}</p>
         </article>
       ) : <AddPrompt title={T.whtr.title} label={T.whtr.add} field="waistCm" focusField={focusField} />}
-
-      {neck ? (
-        <article className={styles.card}>
-          <header><h3>{T.neck.title}</h3><strong className={styles.bigValue}>{f1(neck.value)} <small>cm</small></strong></header>
-          <Status text={neck.atOrAbove ? T.neck.above : T.neck.below} tone={neck.gauge.band ? (neck.atOrAbove ? "high" : "ok") : null} />
-          <RangeScale gauge={neck.gauge} format={fInt} unit="cm" />
-          <p className={styles.cutoff}>{T.neck.cutoffLine(neck.cutoff, sexWord)}</p>
-          <p className={styles.explain}>{T.neck.explain}</p>
-        </article>
-      ) : <AddPrompt title={T.neck.title} label={T.neck.add} field="neckCm" focusField={focusField} />}
 
       {goal ? <GoalCardView goal={goal} suppressed={suppressed} /> : <AddPrompt title={T.goal.title} label={T.goal.add} field="goalKg" focusField={focusField} />}
 

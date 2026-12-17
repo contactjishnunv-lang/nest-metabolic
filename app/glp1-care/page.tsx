@@ -9,6 +9,7 @@ import {
   Stethoscope,
 } from "lucide-react";
 import { FAQAccordion } from "@/components/site-components";
+import styles from "./hero.module.css";
 
 export const metadata: Metadata = {
   title: "GLP-1 care",
@@ -114,22 +115,21 @@ function EducationalCard({
 export default function Page() {
   return (
     <main className="glp1-page">
-      <section className="glp1-hero" aria-labelledby="glp1-hero-title">
-        <div className="section-shell glp1-hero-grid">
-          <div className="glp1-hero-copy reveal">
+      <section className={styles.hero} aria-labelledby="glp1-hero-title">
+        <div className={styles.layout}>
+          <div className={`${styles.copy} reveal`}>
             <p className="eyebrow">GLP-1 care</p>
             <h1 id="glp1-hero-title">Understand the pathway before considering treatment.</h1>
             <p className="lede">A plain-language guide to how GLP-1 signalling works, why clinical review matters and what supported care may involve.</p>
           </div>
-        </div>
-        <div className="glp1-hero-media">
           <Image
-            src="/glp1-care-pathway-hero.png"
+            className={styles.portrait}
+            src="/glp1-care-portrait.png"
             alt="Illustration showing connected brain, stomach and digestive pathways"
-            width={1672}
-            height={941}
+            width={1136}
+            height={1384}
             fetchPriority="high"
-            sizes="(max-width: 608px) 182vw, (max-width: 920px) 1106px, (max-width: 1512px) 100vw, 1513px"
+            sizes="(max-width: 416px) 100vw, (max-width: 920px) 416px, (max-width: 1130px) 384px, (max-width: 1600px) 34vw, 544px"
           />
         </div>
       </section>

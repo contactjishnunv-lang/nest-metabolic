@@ -5,7 +5,7 @@ import { KYN_COPY as T } from "@/lib/know-your-numbers/copy.en";
 
 export const metadata: Metadata = {
   title: "Know Your Numbers",
-  description: "Check your BMI, waist, waist-to-hip and waist-to-height ratios and neck circumference against standard and Asian Indian reference values.",
+  description: "Check your BMI, waist circumference and waist-to-height ratio against standard and Asian Indian reference values.",
 };
 
 export default function KnowYourNumbersPage() {

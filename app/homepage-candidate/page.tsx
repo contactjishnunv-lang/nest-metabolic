@@ -77,7 +77,7 @@ export default function HomepageCandidatePage() {
     <section className={styles.platform}>
       <div className={styles.platformCopy}><p className={styles.eyebrow}>Patient platform</p><h2>Your care, organised in one protected place.</h2><p>Review appointments, reports, care plans, progress and prescription requests through a calm, connected workspace.</p><Link href="/portal/dashboard">Explore the demo portal <ArrowRight size={16}/></Link></div>
       <div className={styles.portalFrame}>
-        <aside><b>N</b><span>Overview</span><span>Care plan</span><span>Progress</span><span>Reports</span></aside>
+        <aside><b aria-hidden="true">O</b><span>Overview</span><span>Care plan</span><span>Progress</span><span>Reports</span></aside>
         <div><div className={styles.portalHeader}><span>Good morning, Ananya<small>Illustrative patient view</small></span><i>A</i></div><article><small>Current stage</small><h3>Initial consultation complete</h3><span><Check size={15}/> Summary available</span></article><div className={styles.portalRows}><span>Upcoming appointments <b>None scheduled</b></span><span>Lab reports <b>No new results</b></span><span>Continuing care <b>Your choice</b></span></div></div>
       </div>
     </section>

@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const INTAKE_NOTICE_VERSION = "assessment-preview-v1";
-export const INTAKE_NOTICE = "I agree that my fictional profile and assessment answers will be stored in the Nest Metabolic development database and made available to authorized operations staff and assigned reviewers for testing. This is not a medical consultation, emergency service, appointment or payment.";
+export const INTAKE_NOTICE = "I agree that my fictional profile and assessment answers will be stored in the ObeNext development database and made available to authorized operations staff and assigned reviewers for testing. This is not a medical consultation, emergency service, appointment or payment.";
 
 export const onboardingSchema = z.object({
   fullName: z.string().trim().min(2).max(100),

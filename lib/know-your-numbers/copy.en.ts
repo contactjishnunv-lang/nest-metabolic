@@ -7,7 +7,7 @@ import type { KynField, KynResult, KynWarning } from "./calculate";
 
 type ReadyResult = Extract<KynResult, { state: "ready" }>;
 
-export type GuideId = "waist" | "hip" | "neck" | "height" | "weight";
+export type GuideId = "waist" | "height" | "weight";
 
 export type Guide = {
   title: string;
@@ -15,7 +15,6 @@ export type Guide = {
   steps: string[];
   keyPoints: string[];
   imageAlt: string;
-  note?: string;
 };
 
 const lower = (label: string) => label.toLowerCase();
@@ -37,7 +36,7 @@ export const KYN_COPY = {
   guidePage: {
     eyebrow: "Measure accurately",
     title: "Measurement guide",
-    intro: "Waist, hip and neck results are only reliable when the measurement is taken in the right place. Each guide shows where and how to measure.",
+    intro: "Learn how to measure your waist, height and weight.",
     figureToggle: "Show figure",
     back: "Back to Know Your Numbers",
   },
@@ -52,9 +51,7 @@ export const KYN_COPY = {
     weightKg: { label: "Current weight", unit: "kg" },
     goalKg: { label: "Goal weight", unit: "kg" },
     waistCm: { label: "Waist circumference", unit: "cm" },
-    hipCm: { label: "Hip circumference", unit: "cm" },
-    neckCm: { label: "Neck circumference", unit: "cm" },
-  } satisfies Record<KynField, { label: string; unit: string }>,
+  } satisfies Record<Exclude<KynField, "hipCm" | "neckCm">, { label: string; unit: string }>,
   sexOptions: { male: "Male", female: "Female" },
   incomplete: "Enter your age, gender, height and weight to see your results.",
   underMinimumAge: "This tool is not designed for children under 5. Please speak with a paediatrician about your child's growth.",
@@ -82,26 +79,10 @@ export const KYN_COPY = {
     cutoffLine: (cutoff: number, sex: string) => `Cut-off for ${sex}: ${cutoff} cm or more`,
     add: "Add your waist measurement",
   },
-  whr: {
-    title: "Waist-to-hip ratio",
-    explain: "Compares your waist with your hips to show where fat is stored.",
-    below: "Below increased-risk level",
-    above: "Increased risk",
-    cutoffLine: (cutoff: number, sex: string) => `Increased risk for ${sex}: ${cutoff.toFixed(2)} or more`,
-    add: "Add your waist and hip measurements",
-  },
   whtr: {
     title: "Waist-to-height ratio",
     explain: "Keep your waist to less than half your height.",
     add: "Add your waist measurement",
-  },
-  neck: {
-    title: "Neck circumference",
-    explain: "A larger neck can be a sign of extra upper-body fat.",
-    below: "Below cut-off",
-    above: "At or above cut-off, may indicate increased upper-body fat",
-    cutoffLine: (cutoff: number, sex: string) => `Cut-off for ${sex}: ${cutoff} cm or more`,
-    add: "Add your neck measurement",
   },
   activity: {
     label: "Physical activity level",
@@ -126,7 +107,7 @@ export const KYN_COPY = {
     explain:
       "TDEE (Total Daily Energy Expenditure) is the estimated total calories your body uses in a day, including your BMR plus the energy used for daily activity and exercise.",
     footnote: "Estimated value based on BMR and the selected activity level. Not a measured rate. Individual needs may vary. Consult your healthcare provider.",
-    activityLine: (label: string, factor: number) => `Activity level: ${label} (multiplier × ${factor})`,
+    activityLine: (label: string) => `Activity level: ${label}`,
     bmrPart: "BMR (at rest)",
     activityPart: "Daily activity and exercise",
     add: "Choose your activity level",
@@ -163,7 +144,7 @@ export const KYN_COPY = {
     viewTrend: "View your saved results and trend",
     noticeTitle: "Privacy notice — please read before saving",
     notice: [
-      "What we store: the measurements you entered (age, gender, height, weight, and any goal weight, waist, hip and neck values and your pregnancy answer) with the date you choose. Results are recalculated from these numbers whenever you view them.",
+      "What we store: your age, gender, height, weight, pregnancy answer, and any goal weight or waist measurement you enter, with the date you choose. Results are recalculated from these numbers whenever you view them.",
       "Why: only so you can look back at your own numbers and see how they change. They are not used for diagnosis, treatment decisions or advertising.",
       "Who can see them: only you, when signed in. They are not shown to ObeNext clinicians or staff in the portal, and they are not sold or shared.",
       "How long: until you delete them or close your account. You can delete one entry or everything, at any time, from the Know Your Numbers page. Deletion is permanent.",
@@ -178,7 +159,7 @@ export const KYN_COPY = {
     single: "Save again on another date to see your trend.",
     signedOut: "Sign in to see the results you have saved.",
     metrics: { weightKg: "Weight", bmi: "BMI", waistCm: "Waist", whtr: "Waist-to-height" },
-    table: { date: "Date", weight: "Weight (kg)", bmi: "BMI", waist: "Waist (cm)", whr: "WHR", whtr: "WHtR", neck: "Neck (cm)" },
+    table: { date: "Date", weight: "Weight (kg)", bmi: "BMI", waist: "Waist (cm)", whtr: "WHtR" },
     noData: "No saved values for this measurement yet.",
     deleteOne: "Delete",
     confirmDelete: "Confirm",
@@ -190,10 +171,8 @@ export const KYN_COPY = {
   },
   sexWord: { male: "men", female: "women" },
   addPrompt: "Measure with a tape and add it above.",
-  warning: (w: KynWarning, label: string) =>
-    w.kind === "hipSmallerThanWaist"
-      ? "Your hip measurement is smaller than your waist. Please re-check both measurements."
-      : `Please re-check your ${lower(label)} — it is outside the usual range (${w.min}–${w.max}).`,
+  warning: (w: Extract<KynWarning, { kind: "range" }>, label: string) =>
+    `Please re-check your ${lower(label)} — it is outside the usual range (${w.min}–${w.max}).`,
   disclaimer:
     "Know Your Numbers is an educational and screening tool designed to help you understand selected body measurements and potential health risks. These results do not constitute a medical diagnosis or replace an individual clinical assessment. Please consult a qualified healthcare professional for interpretation and further guidance.",
   disclaimerExtra: "BMI and body measurements may not be accurate for athletes, people with high muscle mass, older adults or pregnant women.",
@@ -216,31 +195,6 @@ export const KYN_COPY = {
       ],
       keyPoints: ["Keep the tape level all around.", "No bulky clothing.", "Do not hold your breath."],
       imageAlt: "Side view of a standing person with a tape measure at the midpoint between the lowest rib and the top of the hip bone.",
-    },
-    hip: {
-      title: "Hip circumference",
-      summary: "Measure around the widest part of your buttocks.",
-      steps: [
-        "Stand upright with feet together and weight evenly balanced.",
-        "Wrap the tape around the fullest part of your buttocks.",
-        "Check the tape is level all around and snug against the body.",
-        "Read the measurement in cm.",
-      ],
-      keyPoints: ["Keep the tape parallel to the floor.", "Do not pull it tight.", "Empty your pockets."],
-      imageAlt: "Side view of a standing person with a tape measure around the widest part of the buttocks.",
-    },
-    neck: {
-      title: "Neck circumference",
-      summary: "Measure around the middle of your neck, just below the Adam's apple.",
-      steps: [
-        "Sit or stand upright, head level, eyes looking straight ahead, shoulders relaxed.",
-        "Place the tape just below the Adam's apple (the bump at the front of the throat).",
-        "Keep the tape level at the front and back; it may slope slightly down at the front.",
-        "Read the measurement without shrugging or leaning forward.",
-      ],
-      keyPoints: ["Do not hunch your shoulders.", "The tape touches the skin without pressing in.", "Remove chains or collars."],
-      imageAlt: "Front view of a neck with a tape measure placed just below the Adam's apple.",
-      note: "Pending clinical team confirmation.",
     },
     height: {
       title: "Height",

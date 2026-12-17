@@ -15,8 +15,6 @@ export const kynSaveEntrySchema = z.object({
   weightKg: measurement(10, 400),
   goalKg: optionalMeasurement(10, 400),
   waistCm: optionalMeasurement(20, 300),
-  hipCm: optionalMeasurement(20, 300),
-  neckCm: optionalMeasurement(10, 100),
   pregnant: z.boolean(),
   thresholdsVersion: z.string().min(1).max(64),
   consentVersion: z.literal(KYN_SAVE_NOTICE_VERSION, { errorMap: () => ({ message: "Please agree to the privacy notice before saving." }) }),
@@ -40,8 +38,6 @@ export type SavedKynResult = {
   weightKg: number;
   goalKg: number | null;
   waistCm: number | null;
-  hipCm: number | null;
-  neckCm: number | null;
   pregnant: boolean;
   thresholdsVersion: string;
   consentVersion: string;
@@ -60,8 +56,6 @@ export function toKynInput(entry: SavedKynResult): KynInput {
     weightKg: Number(entry.weightKg),
     goalKg: entry.goalKg === null ? undefined : Number(entry.goalKg),
     waistCm: entry.waistCm === null ? undefined : Number(entry.waistCm),
-    hipCm: entry.hipCm === null ? undefined : Number(entry.hipCm),
-    neckCm: entry.neckCm === null ? undefined : Number(entry.neckCm),
     pregnant: entry.pregnant,
   };
 }

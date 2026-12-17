@@ -37,14 +37,12 @@ function armPaths(sex: FigureSex) {
   ];
 }
 
-function Tape({ y, rx, label }: { y: number; rx: number; label?: string }) {
+function Tape({ y, rx }: { y: number; rx: number }) {
   return (
     <g>
       <path d={`M ${C - rx} ${y} A ${rx} 3.6 0 0 1 ${C + rx} ${y}`} fill="none" stroke="#9cb84a" strokeWidth="2.4" strokeDasharray="2 2" />
       <path d={`M ${C - rx} ${y} A ${rx} 3.6 0 0 0 ${C + rx} ${y}`} fill="none" stroke="#c6e46f" strokeWidth="3.4" />
       <path d={`M ${C - rx} ${y} A ${rx} 3.6 0 0 0 ${C + rx} ${y}`} fill="none" stroke="#1f4a2c" strokeWidth="1" strokeDasharray="1 3" />
-      {label ? <line x1={C + rx + 2} y1={y} x2="96" y2={y} stroke="currentColor" strokeWidth=".8" /> : null}
-      {label ? <text x="98" y={y + 3} fontSize="8.5" fontWeight="700" fill="currentColor">{label}</text> : null}
     </g>
   );
 }
@@ -68,10 +66,9 @@ function Person({ sex }: { sex: FigureSex }) {
 }
 
 export function MeasureFigure({ kind, alt, sex = "female" }: { kind: GuideId; alt: string; sex?: FigureSex }) {
-  const { w, h } = BODY[sex];
-  const width = kind === "neck" ? 182 : 150;
+  const { w } = BODY[sex];
   return (
-    <svg viewBox={`0 0 ${width} 220`} role="img" aria-label={alt} width={width * 0.78} height={220 * 0.78} style={{ color: "#13261a", flex: "none" }}>
+    <svg viewBox="0 0 150 220" role="img" aria-label={alt} width={150 * 0.78} height={220 * 0.78} style={{ color: "#13261a", flex: "none" }}>
       <title>{alt}</title>
       {kind === "height" ? (
         <g>
@@ -89,9 +86,7 @@ export function MeasureFigure({ kind, alt, sex = "female" }: { kind: GuideId; al
         </g>
       ) : null}
       <Person sex={sex} />
-      {kind === "neck" ? <Tape y={38} rx={6.5} label="below Adam's apple" /> : null}
       {kind === "waist" ? <Tape y={96} rx={w + 1.5} /> : null}
-      {kind === "hip" ? <Tape y={126} rx={h + 1.5} label="widest part" /> : null}
       <line x1="10" y1="212" x2="100" y2="212" stroke="#c8dac2" strokeWidth="1.2" />
     </svg>
   );

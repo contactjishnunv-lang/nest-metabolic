@@ -6,7 +6,7 @@ import { ProgrammeCard } from "@/components/programme-card";
 import { programmes } from "@/lib/programmes";
 
 export const metadata: Metadata = {
-  title: "Other Programmes | ObeNext",
+  title: "Other Programmes",
   description: "Explore the clinician-led endocrine and metabolic care programmes ObeNext is planning for the future.",
 };
 

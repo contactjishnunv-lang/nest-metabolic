@@ -84,7 +84,7 @@ export function PatientDashboard({ status = "ready" }: { status?: DashboardStatu
     </header>
 
     <aside id="patient-navigation" className={`${styles.sidebar} ${mobileNavOpen ? styles.sidebarOpen : ""}`}>
-      <div className={styles.desktopBrand}><span aria-hidden="true">N</span><Wordmark className={styles.brand} /></div>
+      <div className={styles.desktopBrand}><span aria-hidden="true">O</span><Wordmark className={styles.brand} /></div>
       <nav aria-label="Patient portal navigation">
         {navGroups.map((group) => <div className={styles.navGroup} key={group.label}>
           <p className={styles.navLabel}>{group.label}</p>

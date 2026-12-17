@@ -8,8 +8,7 @@ import { KYN_COPY as T, type Guide, type GuideId } from "@/lib/know-your-numbers
 import { MeasureFigure, type FigureSex } from "./measure-figure";
 import styles from "./kyn.module.css";
 
-export const GUIDE_ORDER: GuideId[] = ["waist", "hip", "neck", "height", "weight"];
-const TAPE_GUIDES: GuideId[] = ["waist", "hip", "neck"];
+export const GUIDE_ORDER: GuideId[] = ["waist", "height", "weight"];
 
 /** The full content of one guide: illustration, summary, steps, key points, common rules. */
 export function GuideContent({ id, sex = "female", headingLevel = 3, showTitle = false }: { id: GuideId; sex?: FigureSex; headingLevel?: 2 | 3; showTitle?: boolean }) {
@@ -38,13 +37,12 @@ export function GuideContent({ id, sex = "female", headingLevel = 3, showTitle =
           <b>Key points</b>
           <ul>{guide.keyPoints.map((point) => <li key={point}>{point}</li>)}</ul>
         </div>
-        {TAPE_GUIDES.includes(id) ? (
+        {id === "waist" ? (
           <div className={styles.commonRulesBox}>
             <b>For every tape measurement</b>
             <ul className={styles.commonRules}>{T.commonRules.map((rule) => <li key={rule}>{rule}</li>)}</ul>
           </div>
         ) : null}
-        {"note" in guide && guide.note ? <p className={styles.guideNote}>{guide.note}</p> : null}
       </div>
     </div>
   );

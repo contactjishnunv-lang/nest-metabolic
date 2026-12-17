@@ -60,7 +60,6 @@
 .keyPoints{padding:.55rem .7rem;border-radius:10px;background:var(--nest-surface-muted)}
 .keyPoints ul,.commonRules{margin:.25rem 0 0;padding-left:1rem}
 .commonRules{margin-top:.5rem;color:var(--nest-text-muted)}
-.guideNote{margin-top:.4rem;font-style:italic;color:var(--nest-text-muted)}
 @media(max-width:520px){.guide{grid-template-columns:1fr}.guide svg{margin-inline:auto}}
 .formActions{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding-top:.75rem;border-top:1px solid var(--nest-border)}
 .privacy{font-size:.75rem;color:var(--nest-text-muted)}

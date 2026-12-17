@@ -13,15 +13,6 @@ export const metadata: Metadata = {
 function EditorialHero() {
   return (
     <section className="how-hero" aria-labelledby="how-hero-title">
-      <div className="how-hero-media" aria-hidden="true">
-        <Image
-          src="/understanding-leads-to-progress.png"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-        />
-      </div>
       <div className="how-hero-scrim" aria-hidden="true" />
       <div className="how-hero-inner">
         <div className="how-hero-copy reveal">
@@ -33,6 +24,16 @@ function EditorialHero() {
             <Link className="button secondary" href="/glp1-care">Learn About GLP-1 Care</Link>
           </div>
         </div>
+      </div>
+      <div className="how-hero-media" aria-hidden="true">
+        <Image
+          src="/understanding-leads-to-progress.png"
+          alt=""
+          width={1858}
+          height={846}
+          fetchPriority="high"
+          sizes="(max-width: 672px) 218vw, (max-width: 1100px) 1461px, (max-width: 1366px) and (hover: none) and (pointer: coarse) 1461px, 100vw"
+        />
       </div>
     </section>
   );

@@ -66,7 +66,7 @@ export function EnergyCards({ energy, pregnant, onChooseActivity }: { energy: En
             <h3>{T.tdee.title}</h3>
             <strong className={styles.bigValue}>{kcal(tdee.value)} <small>{T.tdee.unit}</small></strong>
           </header>
-          <p className={styles.classLine}>{T.tdee.activityLine(tdee.activity.label, tdee.activity.factor)}</p>
+          <p className={styles.classLine}>{T.tdee.activityLine(tdee.activity.label)}</p>
           <div
             className={styles.tdeeBar}
             role="img"

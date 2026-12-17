@@ -125,8 +125,6 @@ export function SaveResultsCard({ input, variant }: { input: KynInput; variant: 
           weightKg: input.weightKg as number,
           goalKg: input.goalKg ?? null,
           waistCm: input.waistCm ?? null,
-          hipCm: input.hipCm ?? null,
-          neckCm: input.neckCm ?? null,
           pregnant: Boolean(input.pregnant),
           thresholdsVersion: KYN_CONFIG.version,
           consentVersion: KYN_SAVE_NOTICE_VERSION,
@@ -189,19 +187,17 @@ type Row = {
   entry: SavedKynResult;
   bmi: number | null;
   asianLabel: string | null;
-  whr: number | null;
   whtr: number | null;
 };
 
 function rowsFrom(results: SavedKynResult[]): Row[] {
   return results.map((entry) => {
     const result = calculateKyn(toKynInput(entry), KYN_CONFIG);
-    if (result.state !== "ready") return { entry, bmi: null, asianLabel: null, whr: null, whtr: null };
+    if (result.state !== "ready") return { entry, bmi: null, asianLabel: null, whtr: null };
     return {
       entry,
       bmi: result.bmi.value,
       asianLabel: result.bmi.asianIndian.band?.label ?? null,
-      whr: result.whr?.value ?? null,
       whtr: result.whtr?.value ?? null,
     };
   });
@@ -313,8 +309,8 @@ export function SavedResultsView() {
               <thead>
                 <tr>
                   <th scope="col">{T.trend.table.date}</th><th scope="col">{T.trend.table.weight}</th><th scope="col">{T.trend.table.bmi}</th>
-                  <th scope="col">{T.trend.table.waist}</th><th scope="col">{T.trend.table.whr}</th><th scope="col">{T.trend.table.whtr}</th>
-                  <th scope="col">{T.trend.table.neck}</th><th scope="col"><span className={styles.srOnly}>Actions</span></th>
+                  <th scope="col">{T.trend.table.waist}</th><th scope="col">{T.trend.table.whtr}</th>
+                  <th scope="col"><span className={styles.srOnly}>Actions</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -324,9 +320,7 @@ export function SavedResultsView() {
                     <td>{Number(row.entry.weightKg).toFixed(1)}</td>
                     <td>{row.bmi?.toFixed(1) ?? "—"}{row.asianLabel ? <small> {row.asianLabel}</small> : null}</td>
                     <td>{row.entry.waistCm === null ? "—" : Number(row.entry.waistCm).toFixed(1)}</td>
-                    <td>{row.whr?.toFixed(2) ?? "—"}</td>
                     <td>{row.whtr?.toFixed(2) ?? "—"}</td>
-                    <td>{row.entry.neckCm === null ? "—" : Number(row.entry.neckCm).toFixed(1)}</td>
                     <td>
                       {confirmId === row.entry.id ? (
                         <span className={styles.confirmRow}>
