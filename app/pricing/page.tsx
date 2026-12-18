@@ -59,7 +59,6 @@ export default function Page() {
 
     <section className="section pricing-plans-section" aria-labelledby="care-plans-title">
       <Image className="pricing-plans-background" src="/pricing-care-options-background.png" alt="" fill sizes="100vw" />
-      <Image className="pricing-plans-dumbbells" src="/pricing-care-dumbbells-overlay.png" alt="" width={578} height={337} sizes="(max-width: 1170px) 118px, (max-width: 1770px) 20vw, 300px" />
       <div className="pricing-plans-overlay" aria-hidden="true" />
       <div className="section-shell pricing-plans-shell">
         <div className="pricing-section-heading">
