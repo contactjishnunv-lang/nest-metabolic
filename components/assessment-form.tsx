@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Activity, ArrowLeft, ArrowRight, Check, CheckCircle2, CircleHelp, HeartPulse, LockKeyhole, Scale, ShieldAlert, ShieldCheck, Target, UserRound, type LucideIcon } from "lucide-react";
-import type { CarePlan } from "@/lib/care-plans";
+import { CARE_PLAN_SUPPORT, type CarePlan } from "@/lib/care-plans";
 import { LabReportStep, type LabReportPreparation } from "@/components/lab-report-step";
 import { BmiIndicator } from "@/components/bmi-indicator";
 import { getBmiResult } from "@/lib/bmi";
@@ -120,7 +120,7 @@ export function AssessmentForm({ initialPlan, consultationMode = false, profile 
   const visualTheme = step===0 ? " is-personal" : step===3 ? (safetyQuestion===0 ? " is-clinical-safety" : " is-reproductive") : [1,4].includes(step) ? " is-warm" : " is-clinical";
 
   return <section className={`section-shell assessment-shell${isWideStep?" is-wide":""}${step===3?" is-safety":""}${visualTheme}`}>
-    {(consultationMode||initialPlan)&&<div className="assessment-plan-context"><span><ShieldCheck size={18}/></span><div><small>{initialPlan?"Care plan interest":"Intended next step"}</small><b>{initialPlan?`${initialPlan.name} at ₹${initialPlan.price.toLocaleString("en-IN")}`:"Initial Metabolic Assessment at ₹499"}</b><p>This context is informational. Screening does not guarantee appointment availability, treatment or create a payment.</p></div></div>}
+    {(consultationMode||initialPlan)&&<div className="assessment-plan-context"><span><ShieldCheck size={18}/></span><div><small>{initialPlan?"Care plan interest":"Intended next step"}</small><b>{initialPlan?`${initialPlan.name} at ₹${initialPlan.price.toLocaleString("en-IN")} · ${CARE_PLAN_SUPPORT}`:"Initial Metabolic Assessment at ₹499"}</b><p>This context is informational. Screening does not guarantee appointment availability, treatment or create a payment.</p></div></div>}
     <div className="form-card" ref={top} tabIndex={-1}>
       <div className="assessment-progress-head"><div><small>Metabolic assessment</small><b>{stepLabels[step]}</b></div><span>{step===3?`Step 4 of 8 · Question ${safetyQuestion+1} of 2`:`Step ${Math.min(step+1,8)} of 8 · ${progressPercent}%`}</span></div>
       <div className="progress-bar" role="progressbar" aria-label={`Assessment progress, ${stepLabels[step]}, step ${step+1} of 8`} aria-valuemin={0} aria-valuemax={8} aria-valuenow={progressValue}><span style={{width:`${progressPercent}%`}}/></div>

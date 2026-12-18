@@ -1,4 +1,5 @@
 export type CarePlanId = "start" | "progress";
+export const CARE_PLAN_SUPPORT = "24/7 support";
 
 export type CarePlan = {
   id: CarePlanId;
@@ -36,6 +37,7 @@ export const carePlans: CarePlan[] = [
       "1 Dietitian consultation and personalised nutrition plan",
       "2 Online fitness consultations and a personalised exercise plan",
       "4 Clinical pharmacist follow-ups",
+      CARE_PLAN_SUPPORT,
       "Optional digital check-ins and care coordination",
       "One-time ObeNext welcome kit",
     ],
@@ -54,6 +56,7 @@ export const carePlans: CarePlan[] = [
       "3 Dietitian consultations and updated nutrition plans",
       "6 Online fitness consultations and an updated exercise plan",
       "12 Clinical pharmacist follow-ups",
+      CARE_PLAN_SUPPORT,
       "Optional digital check-ins and care coordination",
       "One-time ObeNext welcome kit",
     ],

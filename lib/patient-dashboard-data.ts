@@ -1,3 +1,5 @@
+import { CARE_PLAN_SUPPORT } from "./care-plans";
+
 export type PatientProfileId = "consultation" | "start" | "progress" | "prescription";
 
 export type PatientProfile = {
@@ -43,8 +45,8 @@ export const patientProfiles: Record<PatientProfileId, PatientProfile> = {
       { title: "Initial assessment", detail: "Appointment completed", state: "Episode open" },
       { title: "Investigations", detail: "Clinician-issued fictional request", state: "Patient arranging" },
       { title: "Lab reports", detail: "Two fictional records", state: "Review pending" },
-      { title: "ObeNext Start", detail: "Optional one-month program", state: "Explore" },
-      { title: "ObeNext Progress", detail: "Optional three-month program", state: "Explore" },
+      { title: "ObeNext Start", detail: `Optional one-month program · ${CARE_PLAN_SUPPORT}`, state: "Explore" },
+      { title: "ObeNext Progress", detail: `Optional three-month program · ${CARE_PLAN_SUPPORT}`, state: "Explore" },
     ],
     tasks: [
       { title: "Wait for clinician results review", due: "No promised timeframe in demo", state: "pending" },
@@ -54,7 +56,7 @@ export const patientProfiles: Record<PatientProfileId, PatientProfile> = {
   start: {
     id: "start", shortLabel: "ObeNext Start", label: "ObeNext Start patient",
     plan: "ObeNext Start", status: "One-month program active",
-    summary: "Your care team has mapped the first month of coordinated support.",
+    summary: `Your care team has mapped the first month of coordinated support. Your plan includes ${CARE_PLAN_SUPPORT}.`,
     credit: "Not applied", creditNote: "Membership shown at full price; legacy credit policy is unresolved",
     nextAppointment: { day: "18", month: "OCT", time: "10:30 AM", title: "Dietitian consultation", clinician: "Care team demo" },
     metrics: [
@@ -80,7 +82,7 @@ export const patientProfiles: Record<PatientProfileId, PatientProfile> = {
   progress: {
     id: "progress", shortLabel: "ObeNext Progress", label: "ObeNext Progress patient",
     plan: "ObeNext Progress", status: "Three-month program active",
-    summary: "Your twelve-week care timeline is active with coordinated reviews.",
+    summary: `Your twelve-week care timeline is active with coordinated reviews. Your plan includes ${CARE_PLAN_SUPPORT}.`,
     credit: "Not applied", creditNote: "Membership shown at full price; consultations follow the active plan allowance",
     nextAppointment: { day: "21", month: "OCT", time: "4:00 PM", title: "Doctor consultation", clinician: "Care team demo" },
     metrics: [

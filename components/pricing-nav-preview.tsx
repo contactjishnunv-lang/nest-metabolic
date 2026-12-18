@@ -10,7 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
-import { carePlans, initialConsultation } from "@/lib/care-plans";
+import { CARE_PLAN_SUPPORT, carePlans, initialConsultation } from "@/lib/care-plans";
 
 type PricingNavPreviewProps = {
   active?: boolean;
@@ -43,7 +43,7 @@ const PREVIEW_OPTIONS: PreviewOption[] = [
     name: startPlan.name,
     price: startPlan.price,
     duration: startPlan.duration,
-    description: "One month of coordinated metabolic care.",
+    description: `One month of coordinated metabolic care with ${CARE_PLAN_SUPPORT}.`,
     href: "/pricing#care-plans-title",
     icon: Sprout,
   },
@@ -51,7 +51,7 @@ const PREVIEW_OPTIONS: PreviewOption[] = [
     name: progressPlan.name,
     price: progressPlan.price,
     duration: progressPlan.duration,
-    description: "Three months of structured multidisciplinary support.",
+    description: `Three months of structured multidisciplinary care with ${CARE_PLAN_SUPPORT}.`,
     href: "/pricing#care-plans-title",
     icon: ChartNoAxesCombined,
   },

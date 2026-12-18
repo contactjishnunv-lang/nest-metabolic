@@ -15,6 +15,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { CARE_PLAN_SUPPORT } from "@/lib/care-plans";
 
 type StoryStep = {
   id: string;
@@ -103,7 +104,7 @@ const storySteps: StoryStep[] = [
     number: "08",
     chapter: "Staying supported",
     title: "Optional continuing care",
-    description: "Choose ObeNext Start, ObeNext Progress or continue without membership. A prescription never depends on joining.",
+    description: `Choose ObeNext Start or ObeNext Progress, both with ${CARE_PLAN_SUPPORT}, or continue without membership. A prescription never depends on joining.`,
     image: "/nest-consultation.png",
     alt: "A patient using a private digital care service at home",
     icon: HeartHandshake,

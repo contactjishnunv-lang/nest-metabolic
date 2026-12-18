@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, ClipboardPlus, FileText, Info, Leaf, Pill, ShieldCheck, Sprout, Stethoscope } from "lucide-react";
-import { carePlanExclusions, carePlans, initialConsultation } from "@/lib/care-plans";
+import { CARE_PLAN_SUPPORT, carePlanExclusions, carePlans, initialConsultation } from "@/lib/care-plans";
 
 const initialAssessmentInclusions = [
   "Doctor-led review of your health",
@@ -67,7 +67,7 @@ export function CarePlanCards({ compact = false, homepage = false, pricingShowca
                 <h3>{plan.name}</h3>
                 <p>{plan.id === "start" ? "A focused first month to begin your personalised metabolic care journey." : "Three months of structured support to help you build momentum and see meaningful progress."}</p>
                 <ul className="care-plan-inclusions">
-                  {plan.inclusions.slice(0, isRecommended ? 6 : 4).map((item) => <li key={item}><Check size={16} aria-hidden="true" />{item}</li>)}
+                  {(isRecommended ? plan.inclusions : plan.inclusions.slice(0, 5)).map((item) => <li key={item}><Check size={16} aria-hidden="true" />{item}</li>)}
                 </ul>
                 <Link className={`button ${isRecommended ? "primary" : "secondary"}`} href="/initial-consultation">Get Started <ArrowRight size={17} aria-hidden="true" /></Link>
               </article>
@@ -105,7 +105,7 @@ export function CarePlanCards({ compact = false, homepage = false, pricingShowca
                 <div className="care-plan-showcase-price"><strong>₹{plan.price.toLocaleString("en-IN")}</strong><span>/ {plan.duration}</span></div>
                 <p>{plan.summary}</p>
                 <ul>
-                  {plan.inclusions.slice(0, 4).map((item) => <li key={item}><Check size={15} aria-hidden="true" />{item}</li>)}
+                  {plan.inclusions.slice(0, 5).map((item) => <li key={item}><Check size={15} aria-hidden="true" />{item}</li>)}
                 </ul>
                 <Link className={`button ${isPopular ? "primary" : "secondary"}`} href="/initial-consultation">{isPopular ? "Start ObeNext Start" : "Continue With ObeNext Progress"} <ArrowRight size={16} aria-hidden="true" /></Link>
               </article>
@@ -138,7 +138,7 @@ export function CarePlanCards({ compact = false, homepage = false, pricingShowca
             {plan.id === "progress" && (
               <p className="care-plan-equivalent">Equivalent to ₹{plan.monthlyEquivalent.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} per month</p>
             )}
-            {!compact && (
+            {compact ? <p>{CARE_PLAN_SUPPORT}</p> : (
               <ul className="care-plan-inclusions">
                 {plan.inclusions.map((item) => <li key={item}><Check size={17} aria-hidden="true" />{item}</li>)}
               </ul>

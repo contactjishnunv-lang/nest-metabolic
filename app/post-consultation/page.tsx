@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check, FileCheck2, ShieldCheck } from "lucide-react";
-import { carePlans } from "@/lib/care-plans";
+import { CARE_PLAN_SUPPORT, carePlans } from "@/lib/care-plans";
 import { AssessmentEpisodeDemo } from "@/components/assessment-episode-demo";
 
 export const metadata: Metadata = { title: "Assessment next steps" };
@@ -19,7 +19,7 @@ export default function Page() {
     <div className="post-membership-heading" id="membership"><p className="eyebrow">Optional continuing care</p><h2>Continuing care remains your choice.</h2><p>The full membership prices are shown below. No clinical pharmacist review or doctor-consultation credit is assumed.</p></div>
     <div className="post-choice-grid">
       {carePlans.map((plan) => <article className="post-choice-card" key={plan.id}>
-        <div className="post-choice-heading"><span>{plan.duration}</span><h2>{plan.name}</h2><p>{plan.summary}</p></div>
+        <div className="post-choice-heading"><span>{plan.duration}</span><h2>{plan.name}</h2><p>{plan.summary} Includes {CARE_PLAN_SUPPORT}.</p></div>
         <div className="post-choice-calculation">
           <span><small>Full program price</small><strong>₹{plan.price.toLocaleString("en-IN")}</strong></span>
           <span><small>Consultation credit assumed</small><b>₹0</b></span>

@@ -1,5 +1,7 @@
 .hero {
-  background: #fbfcfb;
+  background:
+    radial-gradient(ellipse at 18% 24%, #e3f1df, transparent 62%),
+    linear-gradient(105deg, #eef6ed, #edf5f4 50%, #e1edf4 74%, #f8fafb);
 }
 
 .layout {
@@ -41,6 +43,10 @@
 }
 
 @media (max-width: 920px) {
+  .hero {
+    background: linear-gradient(180deg, #e5f1e2, #eaf4f0 36%, #e5eff4 68%, #fbfcfb);
+  }
+
   .layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;

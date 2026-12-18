@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { CARE_PLAN_SUPPORT } from "@/lib/care-plans";
 import {
   Activity,
   AlertTriangle,
@@ -391,7 +392,7 @@ function moduleRows(section: string, snapshot: PortalSnapshot, patientName: (id:
     ...(role === "nutritionist" ? [] : snapshot.fitnessPlans).map((item) => ({ id: item.id, eyebrow: "Activity", title: patientName(item.patientId), detail: item.followUp ?? item.title, status: item.status })),
     ...snapshot.referrals.filter(item => section === "care" || item.discipline === role).map((item) => ({ id: item.id, eyebrow: "Referral", title: patientName(item.patientId), detail: item.discipline.replace("-", " "), status: item.status })),
   ];
-  if (section === "membership" || section === "memberships") return snapshot.memberships.map((item) => ({ id: item.id, eyebrow: section === "memberships" ? patientName(item.patientId) : item.startsOn, title: item.plan, detail: `Runs until ${item.endsOn}.`, status: item.status }));
+  if (section === "membership" || section === "memberships") return snapshot.memberships.map((item) => ({ id: item.id, eyebrow: section === "memberships" ? patientName(item.patientId) : item.startsOn, title: item.plan, detail: `Runs until ${item.endsOn}.${item.status === "active" ? ` Includes ${CARE_PLAN_SUPPORT}.` : ""}`, status: item.status }));
   if (section === "progress") return snapshot.patients.map(patient => ({ id: patient.id, eyebrow: "Saved patient profile", title: `${patient.weightKg} kg`, detail: `${patient.heightCm} cm · BMI ${bmi(patient.weightKg, patient.heightCm)}`, status: "Recorded" }));
   if (["prescription", "verification", "fulfilment", "incidents"].includes(section)) {
     return snapshot.prescriptionRequests.filter((item) => {

@@ -3,6 +3,7 @@
 import { ChevronDown, FileCheck2, ReceiptIndianRupee, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import { useState, type CSSProperties } from "react";
+import { CARE_PLAN_SUPPORT } from "@/lib/care-plans";
 
 type MedicinePriceRow = {
   id: string;
@@ -10,25 +11,24 @@ type MedicinePriceRow = {
   note?: string;
   ingredient: string;
   manufacturer: string;
-  weeklyCost: string;
   fourWeekCost: string;
   fourWeekCostRupees: number;
 };
 
 const medicinePriceRows: MedicinePriceRow[] = [
-  { id: "semanat", medicine: "Semanat", ingredient: "Semaglutide", manufacturer: "Natco Pharma", weeklyCost: "~₹325", fourWeekCost: "₹1,290", fourWeekCostRupees: 1290 },
-  { id: "glipiq", medicine: "GLIPIQ", ingredient: "Semaglutide", manufacturer: "Glenmark Pharma", weeklyCost: "₹325", fourWeekCost: "₹1,300", fourWeekCostRupees: 1300 },
-  { id: "semasize", medicine: "Semasize", ingredient: "Semaglutide", manufacturer: "Alkem Laboratories", weeklyCost: "₹450", fourWeekCost: "₹1,800", fourWeekCostRupees: 1800 },
-  { id: "obeda", medicine: "Obeda", ingredient: "Semaglutide", manufacturer: "Dr. Reddy’s Laboratories", weeklyCost: "₹1,050", fourWeekCost: "₹4,200", fourWeekCostRupees: 4200 },
-  { id: "ozempic", medicine: "Ozempic", ingredient: "Semaglutide", manufacturer: "Novo Nordisk", weeklyCost: "₹1,415", fourWeekCost: "₹5,660", fourWeekCostRupees: 5660 },
-  { id: "wegovy", medicine: "Wegovy", note: "1.7 mg example", ingredient: "Semaglutide", manufacturer: "Novo Nordisk", weeklyCost: "₹3,000", fourWeekCost: "₹12,000", fourWeekCostRupees: 12000 },
-  { id: "mounjaro", medicine: "Mounjaro", ingredient: "Tirzepatide", manufacturer: "Eli Lilly", weeklyCost: "~₹3,281", fourWeekCost: "₹13,125", fourWeekCostRupees: 13125 },
+  { id: "semanat", medicine: "Semanat", ingredient: "Semaglutide", manufacturer: "Natco Pharma", fourWeekCost: "₹1,290", fourWeekCostRupees: 1290 },
+  { id: "glipiq", medicine: "GLIPIQ", ingredient: "Semaglutide", manufacturer: "Glenmark Pharma", fourWeekCost: "₹1,300", fourWeekCostRupees: 1300 },
+  { id: "semasize", medicine: "Semasize", ingredient: "Semaglutide", manufacturer: "Alkem Laboratories", fourWeekCost: "₹1,800", fourWeekCostRupees: 1800 },
+  { id: "obeda", medicine: "Obeda", ingredient: "Semaglutide", manufacturer: "Dr. Reddy’s Laboratories", fourWeekCost: "₹4,200", fourWeekCostRupees: 4200 },
+  { id: "ozempic", medicine: "Ozempic", ingredient: "Semaglutide", manufacturer: "Novo Nordisk", fourWeekCost: "₹5,660", fourWeekCostRupees: 5660 },
+  { id: "wegovy", medicine: "Wegovy", note: "1.7 mg example", ingredient: "Semaglutide", manufacturer: "Novo Nordisk", fourWeekCost: "₹12,000", fourWeekCostRupees: 12000 },
+  { id: "mounjaro", medicine: "Mounjaro", ingredient: "Tirzepatide", manufacturer: "Eli Lilly", fourWeekCost: "₹13,125", fourWeekCostRupees: 13125 },
 ];
 
 const careOptions = [
   { id: "assessment", name: "Initial Assessment", detail: "One-time assessment", priceRupees: 499, medicinePeriods: 1 },
-  { id: "nest-start", name: "ObeNext Start", detail: "1-month care program", priceRupees: 3999, medicinePeriods: 1 },
-  { id: "nest-progress", name: "ObeNext Progress", detail: "3-month care program", priceRupees: 10999, medicinePeriods: 3 },
+  { id: "nest-start", name: "ObeNext Start", detail: `1-month care program · ${CARE_PLAN_SUPPORT}`, priceRupees: 3999, medicinePeriods: 1 },
+  { id: "nest-progress", name: "ObeNext Progress", detail: `3-month care program · ${CARE_PLAN_SUPPORT}`, priceRupees: 10999, medicinePeriods: 3 },
 ] as const;
 
 const informationCards = [
@@ -69,18 +69,18 @@ export function MedicinePriceComparison() {
 
         <div className="medicine-price-table-wrap">
           <table className="medicine-price-table" aria-describedby="medicine-price-safety-note">
-            <caption>Historical weekly and four-week GLP-1 medicine cost references</caption>
-            <thead><tr><th scope="col">Medicine</th><th scope="col">Active ingredient</th><th scope="col">Manufacturer</th><th scope="col">Weekly cost <small>Approx.</small></th><th scope="col">4-week cost <small>Approx.</small></th></tr></thead>
+            <caption>Historical four-week GLP-1 medicine cost references</caption>
+            <thead><tr><th scope="col">Medicine</th><th scope="col">Active ingredient</th><th scope="col">Manufacturer</th><th scope="col">4-week cost <small>Approx.</small></th></tr></thead>
             <tbody>{medicinePriceRows.map((row, index) => <tr key={row.medicine} style={{ "--medicine-row": index } as CSSProperties}>
               <th scope="row"><span>{row.medicine}</span>{row.note && <small>{row.note}</small>}</th>
-              <td>{row.ingredient}</td><td>{row.manufacturer}</td><td className="medicine-weekly-cost">{row.weeklyCost}</td><td><strong>{row.fourWeekCost}</strong></td>
+              <td>{row.ingredient}</td><td>{row.manufacturer}</td><td><strong>≈ {row.fourWeekCost}</strong></td>
             </tr>)}</tbody>
           </table>
 
           <div className="medicine-price-mobile-list" aria-label="Historical medicine price comparison">
             {medicinePriceRows.map((row, index) => <article key={row.medicine} style={{ "--medicine-row": index } as CSSProperties}>
-              <header><div><span>{row.medicine}</span>{row.note && <small>{row.note}</small>}</div><strong>{row.fourWeekCost}<small>per 4 weeks</small></strong></header>
-              <dl><div><dt>Active ingredient</dt><dd>{row.ingredient}</dd></div><div><dt>Manufacturer</dt><dd>{row.manufacturer}</dd></div><div><dt>Weekly cost</dt><dd>{row.weeklyCost}</dd></div></dl>
+              <header><div><span>{row.medicine}</span>{row.note && <small>{row.note}</small>}</div><strong>≈ {row.fourWeekCost}<small>per 4 weeks</small></strong></header>
+              <dl><div><dt>Active ingredient</dt><dd>{row.ingredient}</dd></div><div><dt>Manufacturer</dt><dd>{row.manufacturer}</dd></div></dl>
             </article>)}
           </div>
         </div>

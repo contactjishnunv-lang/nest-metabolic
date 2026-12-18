@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Calculator, FlaskConical, LockKeyhole, PackageCheck, Pill, ReceiptIndianRupee, ShieldCheck, Truck } from "lucide-react";
-import { carePlans, type CarePlanId } from "@/lib/care-plans";
+import { CARE_PLAN_SUPPORT, carePlans, type CarePlanId } from "@/lib/care-plans";
 import { calculateCareBudget, formatPaise, rupeesToPaise } from "@/lib/medicine-costs";
 
 type CostMode = "none" | "hypothetical" | "verified";
@@ -41,7 +41,7 @@ export function TotalCareBudgetCalculator() {
         <legend>Choose a care program</legend>
         {carePlans.map((item) => <label className={planId === item.id ? "is-selected" : ""} key={item.id}>
           <input type="radio" name="budget-program" value={item.id} checked={planId === item.id} onChange={() => setPlanId(item.id)}/>
-          <span><small>{item.duration}</small><b>{item.name}</b></span><strong>₹{item.price.toLocaleString("en-IN")}</strong>
+          <span><small>{item.duration} · {CARE_PLAN_SUPPORT}</small><b>{item.name}</b></span><strong>₹{item.price.toLocaleString("en-IN")}</strong>
         </label>)}
       </fieldset>
 
